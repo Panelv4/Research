@@ -1,0 +1,2439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Project Exodus • Masterbook 3</title>
+    <style>
+      :root {
+        --c: #ffbd80;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        background: #f8f7f0;
+        color: #152e37;
+        font:
+          18px/1.64 system-ui,
+          sans-serif;
+      }
+      header,
+      .lab {
+        background: #102431;
+        color: #f8f7f0;
+      }
+      main,
+      nav,
+      .head {
+        max-width: 840px;
+        margin: auto;
+        padding: 0 6%;
+      }
+      @media (min-width: 950px) {
+        main,
+        nav,
+        .head {
+          padding: 0 40px;
+        }
+      }
+      .head {
+        display: flex;
+        align-items: center;
+        padding-block: 42px;
+        gap: 10px;
+      }
+      .head div {
+        flex: 1;
+      }
+      svg {
+        width: 31%;
+        color: var(--c);
+      }
+      small,
+      b.label,
+      nav,
+      label,
+      button,
+      output {
+        font: bold 14px/1.6 monospace;
+      }
+      small,
+      .label {
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+      }
+      small,
+      output,
+      header b {
+        color: var(--c);
+      }
+      h1,
+      h2 {
+        font:
+          normal clamp(36px, 6vw, 60px)/1.07 Georgia,
+          serif;
+        letter-spacing: -1.5px;
+        margin: 16px 0;
+      }
+      h2 {
+        font-size: clamp(30px, 5vw, 42px);
+      }
+      h3 {
+        font-size: 21px;
+        line-height: 1.35;
+        margin: 28px 0 6px;
+      }
+      p {
+        margin: 10px 0 17px;
+      }
+      nav {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-block: 18px;
+        border-bottom: 1px solid #bcc7c6;
+      }
+      a {
+        color: #006660;
+        text-underline-offset: 4px;
+      }
+      section {
+        margin: 42px 0;
+      }
+      .label {
+        color: #50686e;
+      }
+      aside,
+      details {
+        background: #e6ede8;
+        padding: 15px 21px;
+        border-left: 4px solid #227971;
+        margin: 20px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .lab {
+        padding: 24px;
+        border-radius: 12px;
+        margin: 28px 0;
+      }
+      .lab h3 {
+        margin-top: 4px;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: var(--c);
+        color: #102431;
+        padding: 9px 16px;
+        border-radius: 5px;
+        margin: 5px 6px 5px 0;
+      }
+      input[type="range"] {
+        display: block;
+        width: 100%;
+        accent-color: var(--c);
+      }
+      output {
+        display: block;
+        font-size: 16px;
+        margin: 16px 0;
+        white-space: pre-wrap;
+      }
+      pre {
+        background: #e5ebe8;
+        padding: 16px;
+        font: 15px/1.6 monospace;
+        overflow: auto;
+      }
+      li {
+        margin: 10px 0;
+      }
+      .row {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        width: 130px;
+        gap: 3px;
+        margin: 8px 0;
+      }
+      .grid > * {
+        background: #37505e;
+        border-radius: 2px;
+        aspect-ratio: 1;
+        margin: 0;
+        padding: 0;
+      }
+      .grid .on {
+        background: var(--c);
+      }
+      .bar {
+        height: 14px;
+        background: #37505e;
+        margin-bottom: 10px;
+      }
+      .bar i {
+        display: block;
+        background: var(--c);
+        height: 100%;
+      }
+      footer {
+        padding: 30px 0;
+        border-top: 1px solid #bcc7c6;
+        font-size: 15px;
+      }
+      @media (max-width: 620px) {
+        .head {
+          display: block;
+          padding-block: 25px;
+        }
+        svg {
+          width: 145px;
+          display: block;
+          margin: auto;
+        }
+        body {
+          font-size: 17px;
+        }
+        .lab {
+          padding: 16px;
+        }
+      }
+      @media print {
+        body {
+          font-size: 11pt;
+        }
+        header,
+        .lab {
+          background: white;
+          color: black;
+        }
+        small,
+        output,
+        header b {
+          color: #145;
+        }
+        svg,
+        nav,
+        button,
+        input {
+          display: none;
+        }
+        details > * {
+          display: block !important;
+        }
+        pre,
+        .lab,
+        aside,
+        h2,
+        h3 {
+          break-inside: avoid;
+        }
+        h2,
+        h3 {
+          break-after: avoid;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+      }
+      nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 18px;
+        padding-block: 26px;
+      }
+      nav span {
+        color: #51696d;
+      }
+      nav a {
+        text-decoration: none;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      .wide {
+        grid-column: 1/-1;
+      }
+      .links,
+      #progress {
+        margin-top: 10px;
+      }
+      .chapter {
+        border-top: 2px solid #9fb8b7;
+        padding-top: 30px;
+        scroll-margin-top: 12px;
+      }
+      h2 {
+        line-height: 1.14;
+      }
+      .math {
+        padding: 14px 18px;
+        background: #153642;
+        color: white;
+        border-radius: 7px;
+        margin: 20px 0;
+        overflow-wrap: anywhere;
+      }
+      .math strong {
+        color: var(--c);
+        font-size: 1.1em;
+      }
+      .math div {
+        margin-top: 6px;
+        font-size: 0.94em;
+      }
+      article {
+        padding: 18px 0;
+        border-top: 1px solid #bfc9c6;
+      }
+      article details {
+        margin: 7px 0;
+        padding: 8px 14px;
+        font-size: 16px;
+      }
+      form input {
+        max-width: 56%;
+        padding: 10px;
+        border: 1px solid #587678;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+      .answer {
+        margin-top: 6px;
+      }
+      .answer output {
+        color: #00584a;
+        margin: 0;
+        white-space: normal;
+      }
+      .answer output.bad {
+        color: #913f13;
+      }
+      .finish {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 15px;
+      }
+      .finish a {
+        margin-left: auto;
+      }
+      .finish label,
+      .finish input {
+        cursor: pointer;
+      }
+      .practice {
+        font: bold 15px monospace;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #006660;
+        margin-top: 38px;
+      }
+      dt {
+        font-weight: bold;
+      }
+      dd {
+        margin: 2px 0 13px;
+      }
+      select {
+        padding: 5px;
+      }
+      pre {
+        line-height: 1.5;
+      }
+      .lab input[type="checkbox"] {
+        width: 17px;
+        height: 17px;
+      }
+      output {
+        overflow-wrap: anywhere;
+      }
+      summary {
+        line-height: 1.45;
+      }
+      .chapter > p {
+        overflow-wrap: anywhere;
+      }
+      button:hover {
+        filter: brightness(0.94);
+      }
+      :focus-visible {
+        outline: 3px solid #d37326;
+        outline-offset: 3px;
+      }
+      @media (max-width: 530px) {
+        nav {
+          font-size: 13px;
+          gap: 10px;
+        }
+        h1 {
+          font-size: 34px;
+        }
+        .finish {
+          gap: 5px;
+        }
+        .grid {
+          width: 110px;
+        }
+      }
+      @media print {
+        .chapter {
+          break-before: page;
+        }
+        nav {
+          display: grid;
+        }
+        .finish,
+        .answer,
+        #progress,
+        #saved {
+          display: none;
+        }
+        article {
+          break-inside: avoid;
+        }
+        pre {
+          white-space: pre-wrap;
+        }
+        details {
+          break-inside: avoid;
+        }
+        .grid button {
+          display: block;
+        }
+        .lab {
+          break-inside: auto;
+        }
+        a {
+          color: inherit;
+        }
+        .math {
+          background: #eee;
+          color: black;
+        }
+        .math strong {
+          color: black;
+        }
+        main {
+          padding: 0;
+        }
+        body {
+          background: white;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="head">
+        <div>
+          <small>Research masterbook / 03 of 03</small>
+          <h1>Project<br />Exodus</h1>
+          <b>Can we visit another star and send evidence home?</b>
+          <p>
+            Plan a robotic flyby, take charge of its decisions and calculate what changes when the
+            passengers need water every day.
+          </p>
+        </div>
+        <svg viewBox="0 0 280 240" aria-hidden="true" fill="none" stroke="currentColor">
+          <circle cx="42.0" cy="151.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="88.0" cy="175.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="82.0" cy="102.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="234.0" cy="216.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="225.0" cy="119.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="234.0" cy="211.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="130.0" cy="62.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="96.0" cy="154.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="189.0" cy="204.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="251.0" cy="55.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="110.0" cy="98.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="46.0" cy="196.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="44.0" cy="204.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="229.0" cy="178.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="278.0" cy="164.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="154.0" cy="98.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="178.0" cy="96.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="221.0" cy="44.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="173.0" cy="45.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="196.0" cy="171.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="191.0" cy="189.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="109.0" cy="232.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="135.0" cy="200.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="22.0" cy="133.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="30.0" cy="230.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="200.0" cy="109.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="94.0" cy="137.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="100.0" cy="17.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="276.0" cy="111.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="212.0" cy="162.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="145.0" cy="134.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="180.0" cy="197.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="78.0" cy="154.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="227.0" cy="172.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="175.0" cy="115.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="103.0" cy="170.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="176.0" cy="113.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="180.0" cy="15.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="212.0" cy="45.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="262.0" cy="224.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="156.0" cy="55.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="266.0" cy="148.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="75.0" cy="153.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="51.0" cy="104.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="23.0" cy="2.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="166.0" cy="231.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="276.0" cy="40.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="9.0" cy="233.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="213.0" cy="2.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="258.0" cy="76.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="107.0" cy="95.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="191.0" cy="27.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="208.0" cy="213.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="118.0" cy="62.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="262.0" cy="108.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="107.0" cy="101.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="146.0" cy="204.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="269.0" cy="227.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="156.0" cy="68.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="91.0" cy="13.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="76.0" cy="30.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="211.0" cy="210.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="90.0" cy="207.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="50.0" cy="116.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="210.0" cy="80.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="236.0" cy="161.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="168.0" cy="123.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="269.0" cy="108.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="106.0" cy="59.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="135.0" cy="153.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="94.0" cy="167.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="26.0" cy="177.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="201.0" cy="18.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="82.0" cy="226.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="102.0" cy="133.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="215.0" cy="230.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="178.0" cy="213.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="165.0" cy="120.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="61.0" cy="66.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="145.0" cy="78.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="41.0" cy="57.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="62.0" cy="26.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="227.0" cy="55.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="78.0" cy="183.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="160.0" cy="3.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="79.0" cy="201.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="258.0" cy="216.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="53.0" cy="137.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="174.0" cy="129.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="143.0" cy="29.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="256.0" cy="83.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="143.0" cy="80.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="239.0" cy="198.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="43.0" cy="66.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="181.0" cy="9.0" r="0.6" fill="currentColor"></circle>
+          <circle cx="166.0" cy="36.0" r="0.6" fill="currentColor"></circle>
+          <g transform="rotate(-27 140 120)">
+            <circle cx="140" cy="120" r="70" fill="#102431"></circle>
+            <path d="M119.7 53.0L160.3 53.0" opacity="0.6"></path>
+            <path d="M107.5 58.0L172.5 58.0" opacity="0.6"></path>
+            <path d="M99.4 63.0L180.6 63.0" opacity="0.6"></path>
+            <path d="M93.1 68.0L186.9 68.0" opacity="0.6"></path>
+            <path d="M88.1 73.0L191.9 73.0" opacity="0.6"></path>
+            <path d="M84.0 78.0L196.0 78.0" opacity="0.6"></path>
+            <path d="M80.6 83.0L199.4 83.0" opacity="0.6"></path>
+            <path d="M77.7 88.0L202.3 88.0" opacity="0.6"></path>
+            <path d="M75.4 93.0L204.6 93.0" opacity="0.6"></path>
+            <path d="M73.5 98.0L206.5 98.0" opacity="0.6"></path>
+            <path d="M72.1 103.0L207.9 103.0" opacity="0.6"></path>
+            <path d="M71.0 108.0L209.0 108.0" opacity="0.6"></path>
+            <path d="M70.4 113.0L209.6 113.0" opacity="0.6"></path>
+            <path d="M70.0 118.0L210.0 118.0" opacity="0.6"></path>
+            <path d="M70.1 123.0L209.9 123.0" opacity="0.6"></path>
+            <path d="M70.5 128.0L209.5 128.0" opacity="0.6"></path>
+            <path d="M71.2 133.0L208.8 133.0" opacity="0.6"></path>
+            <path d="M72.4 138.0L207.6 138.0" opacity="0.6"></path>
+            <path d="M73.9 143.0L206.1 143.0" opacity="0.6"></path>
+            <path d="M75.8 148.0L204.2 148.0" opacity="0.6"></path>
+            <path d="M78.3 153.0L201.7 153.0" opacity="0.6"></path>
+            <path d="M81.2 158.0L198.8 158.0" opacity="0.6"></path>
+            <path d="M84.8 163.0L195.2 163.0" opacity="0.6"></path>
+            <path d="M89.0 168.0L191.0 168.0" opacity="0.6"></path>
+            <path d="M94.3 173.0L185.7 173.0" opacity="0.6"></path>
+            <path d="M100.8 178.0L179.2 178.0" opacity="0.6"></path>
+            <path d="M109.5 183.0L170.5 183.0" opacity="0.6"></path>
+            <path d="M123.4 188.0L156.6 188.0" opacity="0.6"></path>
+            <path d="M74 94 C-95 121 372 181 207 94"></path>
+            <path d="M74 100 C-95 127 372 187 207 100"></path>
+            <path d="M74 104 C-95 131 372 191 207 104"></path>
+            <path d="M74 106 C-95 133 372 193 207 106"></path>
+          </g>
+          <circle cx="218.0" cy="33.0" r="8" fill="currentColor"></circle>
+        </svg>
+      </div>
+    </header>
+    <nav id="contents" aria-label="Book contents">
+      <div class="wide">
+        <b class="label">Contents · choose any chapter</b>
+        <div id="progress"></div>
+        <div id="saved"></div>
+      </div>
+      <a href="#scale"><span>01</span> Units and scale</a
+      ><a href="#s1"><span>02</span> Detecting planets</a
+      ><a href="#orbits"><span>03</span> Gravity and orbits</a
+      ><a href="#climate"><span>04</span> Reading atmospheres</a
+      ><a href="#s2"><span>05</span> Propulsion and energy</a
+      ><a href="#journey"><span>06</span> Time and braking</a
+      ><a href="#s3"><span>07</span> Autonomous decisions</a
+      ><a href="#signals"><span>08</span> Signals and data</a
+      ><a href="#s4"><span>09</span> Water and survival</a
+      ><a href="#habitat"><span>10</span> Habitat engineering</a
+      ><a href="#s5"><span>11</span> Mission review</a
+      ><a href="#final"><span>12</span> Final investigation</a>
+      <div class="wide links">
+        <a href="#workshop">Coding basics</a> · <a href="#terms">Glossary</a> ·
+        <a href="#refs">Sources</a>
+      </div>
+    </nav>
+    <main>
+      <aside>
+        <b>Try it first:</b> <a href="#v">Double the speed of a probe</a>. Does the energy it needs
+        double too? The experiments work offline.
+      </aside>
+      <details>
+        <summary>How to use this book</summary>
+        <p>
+          Start anywhere. If a word slows you down, the <a href="#terms">glossary</a> links back to
+          the lesson. All practice data are invented unless a source is given. No lab equipment or
+          coding background needed.
+        </p>
+        <p>
+          For a calculation, write down the units first. Enter a number using a decimal point,
+          without units or commas. Check your answer or open the worked solution. For open
+          questions, several answers may be good; compare the reasoning.
+        </p>
+        <p>
+          Mark chapters you’ve finished or bookmark one to return to. This page tries to save those
+          choices in this browser only. Local file storage depends on browser settings. Your answers
+          and experiment states reset on reload. Keep your own notebook for results. Print from the
+          browser to include the worked solutions.
+        </p>
+      </details>
+
+      <section id="scale" class="chapter">
+        <b class="label">Chapter 01 / Units and scale</b>
+        <h2>How do you think in trillions?</h2>
+        <p>
+          Write the distance from your desk to a door as 3 metres. You could also call it 300
+          centimetres. The trip did not get longer. Numbers without units can fool you into thinking
+          it did. Space travel mixes seconds and years, grams and tonnes, metres and light-years. A
+          habit that catches many mistakes is to carry the units through every line.
+        </p>
+        <div class="math">
+          <strong>Distance = speed × time</strong>
+          <div>
+            At 12 kilometres per second for 5 seconds, the seconds cancel: 12 km/s × 5 s = 60 km.
+            Rearrange the same equation to find speed or time by dividing both sides.
+          </div>
+        </div>
+        <h3>Build a light-year yourself</h3>
+        <p>
+          Light in a vacuum moves at roughly 300,000 km/s. There are 60 × 60 × 24 = 86,400 seconds
+          in a day. Using a year of 365.25 days gives 31,557,600 seconds. Multiply by 300,000 km/s
+          to get about 9,467,280,000,000 km. Using the more precise speed of light gives about 9.46
+          trillion km.
+        </p>
+        <p>
+          Scientific notation shortens this to 9.46 × 10¹² km. A positive exponent moves the decimal
+          point right. A negative one moves it left: 1 gram is 10⁻³ kilograms, or 0.001 kg.
+          Calculators often show 9.46e12 and 1e−3.
+        </p>
+        <h3>Put the nearest stars on a playground</h3>
+        <p>
+          One astronomical unit, or AU, is roughly the Earth–Sun distance: about 150 million km. A
+          light-year is about 63,200 AU. If one AU is a centimetre on your map, a light-year becomes
+          about 632 metres. A star 4.24 light-years away is nearly 2.68 kilometres down the road.
+          Drawing the planets and the stars on the same page creates a scale problem, not a lack of
+          paper.
+        </p>
+        <aside>
+          <b>Try it · </b>Draw the Sun and Earth one centimetre apart. On the same scale mark an
+          orbit at 5 AU. Name a landmark roughly 2.7 km away for the nearest star. Keep actual
+          distances and map distances in separate columns.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >01.1 &nbsp; At 300,000 km/s, how many seconds does light take to cross 150 million
+            km?</b
+          >
+          <form class="answer" data-key="500">
+            <input
+              aria-label="Answer for 01.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Divide kilometres by kilometres per second.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            150,000,000 ÷ 300,000 = 500 s, or 8 minutes 20 seconds.
+          </details>
+        </article>
+        <article>
+          <b>01.2 &nbsp; Convert a 25 gram payload to kilograms.</b>
+          <form class="answer" data-key="0.025">
+            <input
+              aria-label="Answer for 01.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            One kilogram contains 1,000 grams.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            25 ÷ 1,000 = 0.025 kg. Using 25 kg would inflate every mass-based energy estimate by
+            1,000.
+          </details>
+        </article>
+        <article>
+          <b
+            >01.3 &nbsp; If a headline says a spacecraft is “five light-years fast”, what is
+            missing?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            Compare kilometres with kilometres per hour.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            A light-year measures distance. Speed would need a time denominator, such as light-years
+            per year.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="s1" class="chapter">
+        <b class="label">Chapter 02 / Detecting planets</b>
+        <h2>Choose a question before a destination</h2>
+
+        <p>
+          You get one photograph from a planet orbiting another star. Would you ask for its sunlit
+          side, its dark side or its thin edge against the light? The right choice depends on what
+          you want to learn. If the question is whether there is an atmosphere, light passing
+          through the edge could carry clues about gases. A pretty surface picture might tell you
+          less.
+        </p>
+        <p>
+          An <b>exoplanet</b> is a planet outside our Solar System. It is usually much fainter than
+          its star. Two clever methods use the star as the measuring instrument.
+          <a href="https://science.nasa.gov/exoplanets/facts/">[1]</a>
+        </p>
+        <h3>Measure a shadow</h3>
+        <p>
+          When the orbit lines up just right, a planet passes in front of its star. This is a
+          <b>transit</b>. Plot time horizontally and brightness vertically. Look for regular dips.
+          For a small, dark planet crossing fully in front of an evenly bright star, the fractional
+          dip is approximately the area of the planet’s disc divided by that of the star. Because
+          area grows as radius squared, a planet with one tenth the star’s radius blocks about one
+          hundredth of the light.
+        </p>
+        <pre>
+Practice data · invented, no measurement noise
+Day          0   1   2   3   4   5   6   7   8
+Light (%)  100  99 100 100  99 100 100  99 100</pre>
+        <details>
+          <summary>Estimate the period and the radius ratio.</summary>
+          Dips at days 1, 4 and 7 suggest a period of 3 days. A 1% dip means a radius ratio of √0.01
+          = 0.1. This cannot give a radius in kilometres without the star’s size. Real observations
+          require checking for other causes such as eclipsing pairs of stars.
+        </details>
+        <h3>Measure a wobble</h3>
+        <p>
+          A star and planet both orbit their shared centre of mass. When the star moves towards us
+          its light shifts slightly towards shorter wavelengths, and when it recedes the opposite
+          happens. Measuring this <b>radial velocity</b> reveals a repeating tug. Without knowing
+          the orbital tilt it usually gives a minimum mass, not an exact mass.
+          <a href="https://science.nasa.gov/exoplanets/facts/">[1]</a>
+        </p>
+        <p>
+          Proxima Centauri b was discovered by radial velocity. Its year is about 11.2 Earth days.
+          NASA lists its radius as an estimate, so do not treat it like the result of our practice
+          transit.
+          <a href="https://science.nasa.gov/exoplanet-catalog/proxima-centauri-b/">[2]</a> The
+          <b>habitable zone</b> is a range of distances where liquid surface water could be possible
+          given a suitable atmosphere. Radiation from the star and the planet’s history of water
+          loss matter. A spot in that zone does not establish oceans, life, or breathable air.
+          <a href="https://ntrs.nasa.gov/citations/20230001214">[3]</a>
+        </p>
+        <aside>
+          <b>First real data task.</b> Open the NASA Exoplanet Archive at the end. Search for
+          Proxima Cen b and a transiting planet such as TRAPPIST-1 e. Copy the discovery method,
+          period and radius with units. Mark missing data as unknown, not zero. What is the source
+          for each number? <a href="https://exoplanetarchive.ipac.caltech.edu/">[4]</a>
+        </aside>
+        <h3>How a shadow becomes a radius</h3>
+        <p>
+          Area grows with the square of radius. To undo a square, use a square root: √0.04 = 0.2
+          because 0.2 × 0.2 = 0.04. A four per cent dip does not imply a planet four per cent as
+          wide as its star.
+        </p>
+        <div class="math">
+          <strong>Planet radius ≈ star radius × √(fraction of light blocked)</strong>
+          <div>
+            For a star of radius 400,000 km and a 0.25% dip, the fraction is 0.0025. Its square root
+            is 0.05. The inferred radius is about 20,000 km under the simple shadow assumptions.
+          </div>
+        </div>
+        <p>
+          A faint neighbouring star can add light to your measurement. That extra light makes the
+          same planet’s shadow look shallower. A planet crossing only the edge of its star can have
+          a similar effect. Measurements and the assumptions behind them belong together.
+        </p>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >02.1 &nbsp; A transit blocks 1% of a star’s light. If the star’s radius is 600,000 km,
+            estimate the planet radius in km.</b
+          >
+          <form class="answer" data-key="60000">
+            <input
+              aria-label="Answer for 02.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Take the square root of 0.01.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            √0.01 = 0.1. Multiply by 600,000 km to obtain 60,000 km.
+          </details>
+        </article>
+        <article>
+          <b
+            >02.2 &nbsp; Equally spaced dips occur on days 2, 7, 12 and 17. What period do they
+            suggest in days?</b
+          >
+          <form class="answer" data-key="5">
+            <input
+              aria-label="Answer for 02.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            There are three intervals across four observations.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            (17 − 2) ÷ 3 = 5 days. If some dips were missed, a shorter period might fit too.
+          </details>
+        </article>
+        <article>
+          <b>02.3 &nbsp; Does a star with no recorded transits have no planets?</b>
+          <details>
+            <summary>Hint</summary>
+            Picture an orbit seen from above.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            A planet can circle without ever crossing the face of the star from our viewpoint.
+            Observations might also be too short or too noisy.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="orbits" class="chapter">
+        <b class="label">Chapter 03 / Gravity and orbits</b>
+        <h2>Why does an orbiting planet keep missing its star?</h2>
+        <p>
+          Throw a ball sideways and it falls while moving forwards. Imagine doing this above the
+          atmosphere with enough sideways speed that the ground curves away as fast as the ball
+          falls. That is the idea of an orbit: continuous free fall around a body. Astronauts in
+          orbit feel weightless because their surroundings fall with them, not because gravity has
+          vanished.
+        </p>
+        <h3>From distance to orbital period</h3>
+        <p>
+          An ellipse is a stretched circle. Half its long width is the semi-major axis, written a.
+          For a circular orbit this is simply the radius. Kepler’s third law relates this length to
+          the time P needed to go around once. The compact form below uses AU, Earth years and the
+          star’s mass M in units of our Sun’s mass. It assumes the planet is much lighter than the
+          star.
+        </p>
+        <div class="math">
+          <strong>P² ≈ a³ ÷ M</strong>
+          <div>
+            For a star like the Sun and an orbit at 4 AU: 4³ = 64, so P = √64 = 8 years. At the same
+            distance around a star four times as massive the period is √(64/4) = 4 years.
+          </div>
+        </div>
+        <p>
+          A larger orbit has a longer path and, for a given star, a lower average orbital speed for
+          a circular orbit. Doubling the distance therefore more than doubles the period. Always
+          check the units: a period supplied in days must be converted to years first.
+        </p>
+        <h3>How much starlight arrives?</h3>
+        <p>
+          The same total light spreads over a larger sphere as it travels away from a star. A
+          sphere’s area grows with distance squared. Luminosity L means total light power compared
+          to the Sun. Flux F means received power per unit area compared to what Earth receives from
+          the Sun.
+        </p>
+        <div class="math">
+          <strong>F = L ÷ a² for a circular orbit</strong>
+          <div>
+            A star shining at 1% of the Sun’s power gives Earth-like incoming flux at 0.1 AU: 0.01 ÷
+            0.1² = 1. Equal flux does not imply equal surface temperature.
+          </div>
+        </div>
+        <aside>
+          <b>Try it · </b>Invent two planets with the same incoming flux but different years. Set
+          one at 1 AU around a Sun-like star. Give the other L = 0.01, M = 0.1 and a = 0.1 AU. Treat
+          these as classroom inputs, not a measured star.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b>03.1 &nbsp; In that second system, what is the orbital period in Earth years?</b>
+          <form class="answer" data-key="0.1">
+            <input
+              aria-label="Answer for 03.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Cube 0.1, divide by 0.1, then take the square root.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            P² = 0.001 ÷ 0.1 = 0.01. Therefore P = 0.1 years, about 36.5 days.
+          </details>
+        </article>
+        <article>
+          <b
+            >03.2 &nbsp; What multiple of Earth’s flux reaches a planet at 2 AU around a star with
+            luminosity 8 Suns?</b
+          >
+          <form class="answer" data-key="2">
+            <input
+              aria-label="Answer for 03.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Divide by distance squared.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            8 ÷ 2² = 2. The planet receives twice Earth’s incoming flux.
+          </details>
+        </article>
+        <article>
+          <b
+            >03.3 &nbsp; Why is the same formula insufficient for the temperature of an actual
+            surface?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            Consider clouds and the atmosphere.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Some light is reflected. Air can absorb outgoing heat and transport it around the
+            planet. Rotation, oceans and internal heat also matter.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="climate" class="chapter">
+        <b class="label">Chapter 04 / Reading atmospheres</b>
+        <h2>How would you investigate an invisible atmosphere?</h2>
+        <p>
+          A prism sorts visible light by colour. A scientific instrument called a spectrograph does
+          something similar over a measured range of wavelengths. A wavelength is the distance
+          between repeating peaks of a wave. Different molecules absorb certain bands of wavelengths
+          more strongly than others.
+        </p>
+        <p>
+          During a transit, a little starlight may pass through the planet’s atmosphere. At
+          wavelengths where gas absorbs more, the planet appears slightly larger. Comparing transit
+          depths across wavelengths gives a <b>transmission spectrum</b>. It is a pattern of light
+          measurements, not a photograph of an ocean.
+        </p>
+        <h3>Spot a weak signal</h3>
+        <p>
+          In the invented measurements below, depth is in parts per million of the star’s light, or
+          ppm. A depth of 10,000 ppm is 1%. The ± sign gives a typical uncertainty of one
+          measurement, not a guaranteed boundary.
+        </p>
+        <pre>
+Band            Left    Middle   Right
+Depth (ppm)     1000     1060     1000
+Uncertainty       20       20       20</pre>
+        <p>
+          The average of the two outer bands is 1,000 ppm. The centre is 60 ppm deeper. Comparing 60
+          with 20 is tempting, but the outer-band average is also uncertain. For independent random
+          errors, add the squares of the uncertainties and then take the square root. Averaging two
+          equally uncertain measurements reduces their uncertainty by √2.
+        </p>
+        <div class="math">
+          <strong>Uncertainty of this difference ≈ √(20² + 20²/2) ≈ 24.5 ppm</strong>
+          <div>
+            The feature is about 60/24.5 ≈ 2.45 times this uncertainty. That makes it worth
+            checking. It does not identify a molecule by itself.
+          </div>
+        </div>
+        <h3>Look for other explanations</h3>
+        <p>
+          A patchy star can imprint a pattern on the measurement. Instruments can drift. Clouds can
+          hide features. Several gases may absorb in overlapping bands. Repeat observations, inspect
+          other bands and compare competing models. A possible sign of biological activity is called
+          a biosignature; finding a gas that life can produce does not rule out geology or
+          sunlight-driven chemistry.
+        </p>
+        <aside>
+          <b>Try it · </b>Redraw the spectrum with the middle measurement at 1,020 ppm. Then imagine
+          that every band was measured 50 ppm too high. Which change alters the contrast? Which
+          changes the overall depth?
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b>04.1 &nbsp; Convert 2,500 ppm into a percentage.</b>
+          <form class="answer" data-key="0.25">
+            <input
+              aria-label="Answer for 04.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Divide by one million, then multiply by 100.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            2,500/1,000,000 = 0.0025 = 0.25%.
+          </details>
+        </article>
+        <article>
+          <b
+            >04.2 &nbsp; If each observation has independent random uncertainty 20 ppm, what
+            uncertainty in ppm would the average of four have?</b
+          >
+          <form class="answer" data-key="10">
+            <input
+              aria-label="Answer for 04.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Divide the original uncertainty by the square root of the number of observations.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            20 ÷ √4 = 10 ppm. A shared instrument bias would not disappear this way.
+          </details>
+        </article>
+        <article>
+          <b>04.3 &nbsp; Can a flat transmission spectrum prove a planet has no atmosphere?</b>
+          <details>
+            <summary>Hint</summary>
+            Consider what clouds could hide.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            No. An atmosphere with high clouds, weak features or signals below the measurement noise
+            can also look flat.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="s2" class="chapter">
+        <b class="label">Chapter 05 / Propulsion and energy</b>
+        <h2>Why “get there faster” is expensive</h2>
+
+        <p>
+          A light-year is a distance: how far light travels in a year, roughly 9.46 trillion
+          kilometres. Use 4.24 light-years as our rounded distance to Proxima. Write the speed of
+          light as <b>c</b>. At 1% of c, a spacecraft covers 0.01 light-years per year, so the trip
+          takes 4.24 ÷ 0.01 = 424 years. The signal home still needs 4.24 years.
+        </p>
+        <h3>What actually pushes the craft?</h3>
+        <p>
+          <b>Chemical rockets</b> throw exhaust backwards. Imagine standing on a skateboard and
+          throwing a ball backwards. You roll forwards. The same idea works in space, where there’s
+          no air to push against. The quantity that balances out is called <b>momentum</b>. At
+          everyday speeds it equals mass times velocity (speed with a direction). A rocket also has
+          to carry and speed up the fuel it will need later. A launch system that works well near
+          Earth is not automatically a practical interstellar engine.
+        </p>
+        <p>
+          <b>Electric propulsion</b> uses electrical energy to accelerate charged particles. It can
+          get a lot of momentum change from a small amount of expelled mass, but available power
+          limits the push. A small force acting for a long time can produce a significant speed
+          change. Ask where the electricity comes from far from a star.
+        </p>
+        <p>
+          <b>Light sails</b> get a tiny push when they reflect light. Each packet of light, called a
+          <b>photon</b>, carries momentum. A solar sail uses sunlight, not the solar wind. Double
+          the distance from the Sun and sunlight spreads over four times the area, so the push on
+          the same face-on sail drops to roughly a quarter. NASA’s ACS3 project tests lightweight
+          sail technology near Earth.
+          <a
+            href="https://www.nasa.gov/general/nasa-next-generation-solar-sail-boom-technology-ready-for-launch/"
+            >[5]</a
+          >
+        </p>
+        <p>
+          <b>Beamed sails</b> would receive light from a remote source. Breakthrough Starshot
+          proposed a fast flyby by tiny probes, targeting roughly 0.2c (20% of light speed).
+          <a href="https://breakthroughinitiatives.org/about">[6]</a> That is a research goal, not
+          an available ticket. Keeping a sail cool and stable, surviving interstellar dust,
+          returning a signal and slowing down are distinct unsolved challenges for this mission
+          concept.
+        </p>
+        <div class="lab">
+          <small>Experiment 03A / cruise calculator</small>
+          <h3>When will the first encounter data arrive?</h3>
+          <label
+            >Speed: <span id="velocity"></span> of light speed<input
+              id="v"
+              type="range"
+              min="1"
+              max="200"
+              value="100"
+              oninput="calc()" /></label
+          ><label
+            >Moving mass
+            <select id="mass" onchange="calc()">
+              <option value="0.001">1 gram</option>
+              <option value="1">1 kilogram</option>
+              <option value="1000">1 tonne</option>
+            </select></label
+          ><output id="flight" aria-live="polite"></output>Times measured by clocks on Earth · fixed
+          distance 4.24 light-years · instant acceleration · no braking · immediate transmission ·
+          no losses.
+        </div>
+        <script>
+          const $ = (s) => document.getElementById(s);
+          function calc() {
+            let b = $("v").value / 1000,
+              t = 4.24 / b,
+              m = +$("mass").value,
+              c = 299792458,
+              E = (1 / Math.sqrt(1 - b * b) - 1) * m * c * c;
+            $("velocity").textContent = (100 * b).toFixed(1) + "%";
+            $("flight").textContent =
+              `Cruise: ${t.toFixed(2)} years\nFirst encounter signal: ${(t + 4.24).toFixed(2)} years after launch\nKinetic energy: ${E.toExponential(3)} joules\nTime to cross 1 million km: ${(1e9 / (b * c)).toFixed(1)} seconds`;
+          }
+          calc();
+        </script>
+        <h3>Read the energy number</h3>
+        <p>
+          A joule is a unit of energy. A 1-watt device uses 1 joule each second. The notation
+          4.53e+11 means 4.53 × 10¹¹, or about 453 billion. At low speeds, kinetic energy is
+          approximately ½ × mass × speed² with kilograms and metres per second. Doubling speed
+          roughly quadruples energy while halving travel time.
+        </p>
+        <p>
+          The calculator uses the more accurate relativistic formula
+          <b>E = (1/√(1 − b²) − 1)mc²</b>, where b is speed divided by c and m is mass. Try 10% and
+          20% with one gram. Energy grows slightly more than fourfold. That is energy in the moving
+          probe, not the electricity bill for its propulsion system.
+        </p>
+        <details>
+          <summary>At 10% of c, can we receive encounter data in 43 years?</summary>
+          No. Cruise alone takes 42.4 years. Adding the light delay gives 46.64 years, before
+          allowing time to collect or transmit the data. A larger antenna may help detect a faint
+          message, but it cannot make the message outrun light.
+        </details>
+        <p>
+          A <b>flyby</b> races past the target. To stay nearby, the spacecraft must shed most of its
+          speed relative to that system. That energy must go somewhere. Do not assume arriving,
+          entering orbit and landing are the same mission.
+        </p>
+        <h3>Energy versus power</h3>
+        <p>
+          Energy measures how much work can be done. Power measures how fast energy is supplied or
+          used. A small solar panel could collect a large amount over a long time. It could not
+          necessarily deliver it all at once without a storage device.
+        </p>
+        <div class="math">
+          <strong>Energy in joules = power in watts × seconds</strong>
+          <div>
+            A 5 W instrument operating for 120 seconds needs 600 J. If only half the energy drawn
+            from a battery reaches it, the battery must supply 1,200 J.
+          </div>
+        </div>
+        <p>
+          For a moving spacecraft, gaining more speed also means more energy must be removed or
+          transferred if you want to stop. A beamed sail shifts some equipment off the spacecraft,
+          but that alone gives no matching source of braking at the destination.
+        </p>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >05.1 &nbsp; At a constant 0.05c, how many Earth years does the ideal cruise over 4.24
+            light-years take?</b
+          >
+          <form class="answer" data-key="84.8">
+            <input
+              aria-label="Answer for 05.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            At this speed you cover 0.05 light-years each year.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            4.24 ÷ 0.05 = 84.8 years. This excludes the signal home.
+          </details>
+        </article>
+        <article>
+          <b
+            >05.2 &nbsp; At ordinary speeds, what is the kinetic energy of a 2 kg cart moving at 6
+            m/s, in joules?</b
+          >
+          <form class="answer" data-key="36">
+            <input
+              aria-label="Answer for 05.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Use half the mass times speed squared.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            0.5 × 2 × 6² = 36 J. Squaring the whole product would give the wrong units.
+          </details>
+        </article>
+        <article>
+          <b
+            >05.3 &nbsp; A design cuts the payload mass in half. Must it halve the whole mission’s
+            energy use?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            Look at what stays behind and what travels.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            At a fixed speed the payload’s own kinetic energy halves. Other moving parts,
+            instruments and conversion losses may not shrink with it.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="journey" class="chapter">
+        <b class="label">Chapter 06 / Time and braking</b>
+        <h2>Why a cruise estimate is a lower bound</h2>
+        <p>
+          A distance divided by a top speed assumes the ship moves that fast for the entire journey.
+          A vehicle starting and ending at rest must spend some time below that speed. A speed–time
+          graph makes the missing distance visible. The area under the line is distance: speed times
+          a little time gives a little distance.
+        </p>
+        <pre>
+Speed
+  v      _________
+        /         \
+  0 ___/           \___ time
+       speed up    slow down</pre>
+        <h3>Two triangles and a rectangle</h3>
+        <p>
+          Take a fictional route of 12,000 km. Speed rises evenly from zero to 10 km/s over 200
+          seconds, then eventually falls evenly back to zero over 200 seconds. Each ramp has average
+          speed 5 km/s, so each covers 1,000 km. The remaining 10,000 km takes 1,000 seconds to
+          cruise. The entire trip takes 1,400 seconds, not 1,200.
+        </p>
+        <div class="math">
+          <strong>Total time = cruise distance ÷ top speed + both ramp times</strong>
+          <div>
+            If the two ramps would cover more than the entire route, the ship never reaches that top
+            speed. Rebuild the graph with a lower peak instead of using a negative cruise time.
+          </div>
+        </div>
+        <h3>Two clocks on an interstellar cruise</h3>
+        <p>
+          Special relativity predicts that a clock carried on a fast-moving spacecraft accumulates
+          less time during a constant-speed cruise than the time between the same two events
+          measured in Earth’s frame. If b is speed divided by c, the following equation converts
+          Earth-frame cruise time to the ship’s elapsed time for that leg.
+        </p>
+        <div class="math">
+          <strong>Ship time = Earth time × √(1 − b²)</strong>
+          <div>
+            At 0.6c, √(1 − 0.36) = 0.8. If Earth’s frame measures 10 years, a ship clock records 8.
+            This speed is a thought experiment, not a demonstrated spacecraft capability.
+          </div>
+        </div>
+        <p>
+          The smaller ship time does not bring an image to Earth earlier. To predict the date of
+          first reception, use Earth-frame flight time and add the light travel time back. The two
+          clocks answer different questions.
+        </p>
+        <aside>
+          <b>Try it · </b>Draw speed–time graphs for a 1,000-second cruise with and without braking.
+          Label the units on both axes. Shade the region that represents extra distance during
+          braking.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >06.1 &nbsp; A craft accelerates uniformly from 0 to 8 km/s in 50 s. How far does it go
+            in km?</b
+          >
+          <form class="answer" data-key="200">
+            <input
+              aria-label="Answer for 06.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            For this straight ramp the average is halfway between the two speeds.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            Average speed = 4 km/s. Distance = 4 × 50 = 200 km.
+          </details>
+        </article>
+        <article>
+          <b>06.2 &nbsp; At 0.8c, how many years pass aboard during 15 Earth-frame cruise years?</b>
+          <form class="answer" data-key="9">
+            <input
+              aria-label="Answer for 06.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Square 0.8 before subtracting from 1.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            √(1 − 0.64) = 0.6. Multiplying by 15 gives 9 years aboard.
+          </details>
+        </article>
+        <article>
+          <b
+            >06.3 &nbsp; If the spreadsheet reports a negative cruise distance, is the trip
+            impossible?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            Which assumption failed?
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            It may be impossible to reach the chosen peak speed with those ramps on that route. A
+            lower peak or another flight profile could work.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="s3" class="chapter">
+        <b class="label">Chapter 07 / Autonomous decisions</b>
+        <h2>Make a decision before Earth can reply</h2>
+
+        <p>
+          At the target, asking Earth a question and getting a reply costs at least 8.48 years.
+          Compare that with the calculator’s time to cross a million kilometres. Even within our
+          Solar System, NASA’s Perseverance rover has used onboard terrain maps to plan around rocks
+          while pursuing a destination chosen on Earth.
+          <a href="https://www.jpl.nasa.gov/images/pia26073-perseverance-autonav-avoids-a-boulder/"
+            >[7]</a
+          >
+        </p>
+        <p>
+          <b>Autonomy</b> means making some decisions locally. It does not require a human-like
+          mind. A finite-state machine is a list of modes and rules for switching between them. A
+          probe might sleep during cruise, wake near the predicted encounter, observe, save data and
+          finally transmit. If power falls too low it should switch to a reduced-power mode.
+        </p>
+        <h3>Play mission control on paper</h3>
+        <p>
+          Your probe has 10 energy units, room for two images and six ticks. At each tick it sees a
+          preview score for the current scene. A photo costs 3 energy units. Sending all saved
+          photos together costs 4 units and takes a separate tick. Waiting costs nothing. You cannot
+          send until tick 6, and only images sent count. These are invented rules, not a spacecraft
+          specification.
+        </p>
+        <pre>
+Tick           1   2   3   4   5   6
+Preview A      2   3   9   8   1   —
+Preview B      7   6   1   2   1   —</pre>
+        <p>
+          Cover future columns with paper. Compare “take the first two” against “take only scores of
+          8 or more”. For both, keep at least 4 units for the final transmission. Count delivered
+          points, not images taken.
+        </p>
+        <details>
+          <summary>Which policy wins?</summary>
+          On A, first-two scores 5 and threshold scores 17. On B, first-two scores 13 and threshold
+          scores 0. A policy tuned to A can fail on B. An empty camera with a perfectly preserved
+          battery did not achieve the mission.
+        </details>
+        <p>
+          Try a third rule: take scores of 6 or more and fill any remaining slots when the remaining
+          photo opportunities equal the empty slots. Ask a friend to write three new sequences
+          before you score this policy. This is a <b>held-out test</b>: the examples used for
+          judging were not used for designing. Add a transmission failure and explain what
+          information you would save first.
+        </p>
+        <h3>What if the sensor is wrong?</h3>
+        <p>
+          A controller may see a bright spot and think a planet is in view. A second observation
+          could prevent wasting the last image slot, but it costs time. One way to compare the
+          choices is to use expected value: multiply each possible result by its probability and add
+          the products.
+        </p>
+        <div class="math">
+          <strong
+            >Expected score = chance of success × reward + chance of failure × failure score</strong
+          >
+          <div>
+            A risky image gives 10 points with probability 0.6 and zero otherwise. Its average is 6.
+            A guaranteed image worth 5 has a lower average but cannot leave you empty-handed.
+          </div>
+        </div>
+        <p>
+          An average is not a mission requirement. If a single failed delivery ruins the purpose of
+          the mission, the guaranteed data may be the better choice. Write both a minimum
+          requirement and a goal to maximise after meeting the minimum.
+        </p>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >07.1 &nbsp; With 10 energy units, 5 reserved for sending and 3 per photo, how many
+            whole photos can you afford?</b
+          >
+          <form class="answer" data-key="1">
+            <input
+              aria-label="Answer for 07.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            You cannot send a fraction of a photo under these rules.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            5 units remain available. One costs 3, two cost 6. The camera can store two, but energy
+            allows only one.
+          </details>
+        </article>
+        <article>
+          <b
+            >07.2 &nbsp; An image is worth 12 points with probability 0.75 and 0 otherwise. Find the
+            expected score.</b
+          >
+          <form class="answer" data-key="9">
+            <input
+              aria-label="Answer for 07.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Weight the two outcomes by their probabilities.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            12 × 0.75 + 0 × 0.25 = 9. A single image will not actually earn 9.
+          </details>
+        </article>
+        <article>
+          <b>07.3 &nbsp; Why keep a small, low-quality version of the best image?</b>
+          <details>
+            <summary>Hint</summary>
+            Suppose communication time is shorter than planned.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            A small preview can be sent first. It may preserve some scientific value if the full
+            transmission is interrupted.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="signals" class="chapter">
+        <b class="label">Chapter 08 / Signals and data</b>
+        <h2>Your probe made it. Can anyone hear it?</h2>
+        <p>
+          A picture stored aboard a distant spacecraft has to survive three separate limits. The
+          probe must record the bits, transmit them and wait for the signal to cross space. A good
+          camera cannot fix a missing radio link.
+        </p>
+        <p>
+          A <b>bit</b> is a binary choice. Eight bits make one byte. An 8-bit grey image can
+          represent 256 brightness levels per pixel. An uncompressed 100 × 100 image at that depth
+          needs 80,000 bits. At 100 bits per second it takes 800 seconds to send, ignoring headers
+          and error correction.
+        </p>
+        <div class="math">
+          <strong>Sending time = total bits ÷ usable bits per second</strong>
+          <div>
+            Propagation delay is different. The first bit may take years to arrive. The last bit
+            follows about one sending time later if the rate and path stay constant.
+          </div>
+        </div>
+        <div class="lab">
+          <small>Communication laboratory</small>
+          <p>Uncompressed square image · 8 bits per pixel</p>
+          <label
+            >Side length
+            <select id="side">
+              <option>128</option>
+              <option selected="">256</option>
+              <option>512</option>
+              <option>1024</option>
+            </select></label
+          >
+          <p>
+            <label
+              >Rate in bits per second
+              <select id="bps">
+                <option>0.5</option>
+                <option>1</option>
+                <option>10</option>
+                <option selected="">100</option>
+                <option>1000</option>
+              </select></label
+            >
+          </p>
+          <label><input type="checkbox" id="repeat" /> Send each bit three times</label
+          ><output id="sendout" aria-live="polite"></output>Sending duration only. Add the signal’s
+          travel time separately.
+        </div>
+        <script>
+          (() => {
+            let item = (id) => document.getElementById(id);
+            function send() {
+              let bits = item("side").value ** 2 * 8 * (item("repeat").checked ? 3 : 1),
+                sec = bits / item("bps").value;
+              item("sendout").textContent =
+                `${bits} transmitted bits\n${sec.toFixed(2)} seconds\n${(sec / 86400).toFixed(3)} days`;
+            }
+            for (let id of ["side", "bps", "repeat"]) item(id).onchange = send;
+            send();
+          })();
+        </script>
+        <h3>What distance does to a signal</h3>
+        <p>
+          Imagine drawing a cone around the outgoing signal. At twice the distance the cone’s
+          cross-section has four times the area. With unchanged spreading and receiving area, a
+          receiver catches roughly a quarter of the original power. This inverse-square comparison
+          alone does not give a data rate. You also need the background noise, pointing accuracy and
+          receiver design. The rates in the calculator are hypothetical inputs.
+        </p>
+        <h3>Why send extra bits on purpose?</h3>
+        <p>
+          A tiny example: send 0 as 000 and 1 as 111. If you receive 101, a majority vote picks 1.
+          This code can correct one flipped bit in each group but triples the number of transmitted
+          bits. With two wrong bits in a group the majority is wrong. Actual communication systems
+          use more efficient codes.
+        </p>
+        <aside>
+          <b>Try it · </b>Compare a 256-square image with a 512-square one at the same rate. Then
+          turn on repetition. Decide whether you would send a small preview first and why.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b>08.1 &nbsp; How many bits are in an uncompressed 50 × 50 image at 8 bits per pixel?</b>
+          <form class="answer" data-key="20000">
+            <input
+              aria-label="Answer for 08.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Count pixels, then multiply by depth.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            50 × 50 × 8 = 20,000 bits, or 2,500 bytes.
+          </details>
+        </article>
+        <article>
+          <b
+            >08.2 &nbsp; At 20 bits per second, how many seconds does a 600-bit message take if each
+            bit is sent three times?</b
+          >
+          <form class="answer" data-key="90">
+            <input
+              aria-label="Answer for 08.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            First calculate the transmitted size.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            600 × 3 = 1,800 bits. At 20 bits/s, that takes 90 seconds.
+          </details>
+        </article>
+        <article>
+          <b>08.3 &nbsp; Can doubling the data rate halve the wait for a reply from a star?</b>
+          <details>
+            <summary>Hint</summary>
+            Split the wait into transmission and travel.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            It can halve the time spent putting a fixed message on the link. It cannot halve the
+            distance or make light move faster.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="s4" class="chapter">
+        <b class="label">Chapter 09 / Water and survival</b>
+        <h2>What a crew changes</h2>
+
+        <p>
+          A probe can sleep through most of a voyage. A crew needs a working habitat every day.
+          Think in terms of <b>stocks</b> (how much you have) and <b>flows</b> (how much enters or
+          leaves daily). Recycling moves material around inside the system. Losses must be replaced
+          from stored supplies or local sources.
+        </p>
+        <p>
+          NASA reported a demonstration of 98% water recovery aboard the International Space
+          Station.
+          <a
+            href="https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/"
+            >[8]</a
+          >
+          That is an important engineering result for a particular system. It does not mean a
+          settlement could run for generations without resupply. Let’s isolate one water flow and
+          see why.
+        </p>
+        <div class="lab">
+          <small>Experiment 03B / habitat budget</small>
+          <h3>Can the reserve last one year?</h3>
+          <label
+            >Crew: <span id="people"></span
+            ><input type="range" id="crew" min="1" max="20" value="6" oninput="water()" /></label
+          ><label
+            >Recovery: <span id="pct"></span
+            ><input
+              type="range"
+              id="rate"
+              min="85"
+              max="100"
+              step="0.1"
+              value="98"
+              oninput="water()" /></label
+          ><label
+            >Days with zero recovery this year: <span id="days"></span
+            ><input type="range" id="down" min="0" max="30" value="0" oninput="water()" /></label
+          ><output id="budget" aria-live="polite"></output>Illustrative demand: 4 litres per person
+          daily. Reserve: 200 litres, separate from water already circulating. No outside supply.
+          Excludes farming, leaks and other uses.
+        </div>
+        <script>
+          function water() {
+            let n = +$("crew").value,
+              r = +$("rate").value,
+              d = +$("down").value,
+              f = 4 * n,
+              loss = f * (1 - r / 100),
+              annual = loss * (365 - d) + f * d;
+            $("people").textContent = n;
+            $("pct").textContent = r + "%";
+            $("days").textContent = d;
+            $("budget").textContent =
+              `Normal loss: ${loss.toFixed(3)} L/day\nAnnual replacement needed: ${annual.toFixed(2)} L\n${annual > 200 ? "Shortfall" : "Remaining reserve"}: ${Math.abs(200 - annual).toFixed(2)} L`;
+          }
+          water();
+        </script>
+        <p>
+          Six people circulate 24 litres daily in this model. At 98% recovery the normal loss is 24
+          × 0.02 = 0.48 litres a day, or 175.2 litres per year. A day with no recovery costs an
+          extra 23.52 litres above normal. That distinction prevents counting the normal loss twice.
+        </p>
+        <details>
+          <summary>How many full outage days can the default reserve absorb?</summary>
+          One. With one outage day the requirement is 198.72 litres. With two it is 222.24 litres. A
+          backup system could matter more than a small efficiency gain. This model assumes
+          unrecovered water cannot be processed later.
+        </details>
+        <h3>Beyond water</h3>
+        <p>
+          Draw separate loops for oxygen and carbon dioxide, food and nutrients, power and waste
+          heat. Connect them: a power failure can stop both water processing and air circulation.
+          Two devices sharing one failed power supply are not independent backups. Add spare parts,
+          medical care, radiation exposure, reduced gravity and the skills needed to repair
+          equipment decades later.
+        </p>
+        <p>
+          A settlement also needs fair rules. Who can decide to use emergency reserves? What choices
+          would children born during a voyage have? What evidence about local life would make you
+          delay a landing? A sustainable community requires answers that no engine calculation can
+          provide.
+        </p>
+        <h3>Balance the stock every day</h3>
+        <div class="math">
+          <strong
+            >Tomorrow’s stock = today’s stock + supply + recovered water − total use − leaks</strong
+          >
+          <div>
+            If 20 L are used, 19 L are recovered and 0.5 L leaks away, the stock falls by 1.5 L
+            before any new supply. Do not count the recovered 19 L twice.
+          </div>
+        </div>
+        <p>
+          A daily balance can reveal a failure hidden by a yearly total. Suppose a delivery arrives
+          on day six, but the reserve reaches zero on day four. Even if the annual supply is
+          generous, a plan that allows an empty tank cannot keep a crew supplied continuously.
+        </p>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >09.1 &nbsp; For 8 people using 4 L each day with 95% recovery, how many litres are lost
+            per day?</b
+          >
+          <form class="answer" data-key="1.6">
+            <input
+              aria-label="Answer for 09.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            The fraction lost is 0.05.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            8 × 4 × 0.05 = 1.6 L per day. The rest returns to the loop.
+          </details>
+        </article>
+        <article>
+          <b
+            >09.2 &nbsp; With 60 L in reserve and a constant loss of 1.5 L per day, after how many
+            days is it empty?</b
+          >
+          <form class="answer" data-key="40">
+            <input
+              aria-label="Answer for 09.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Divide a stock by the daily flow.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            60 L ÷ 1.5 L/day = 40 days. This leaves no emergency margin.
+          </details>
+        </article>
+        <article>
+          <b>09.3 &nbsp; Why might 100% in the calculator still be a poor settlement plan?</b>
+          <details>
+            <summary>Hint</summary>
+            Read the list of excluded uses.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Perfect normal recovery in one model excludes repairs, leaks, uneven demand and other
+            systems. Outages can also consume the reserve.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="habitat" class="chapter">
+        <b class="label">Chapter 10 / Habitat engineering</b>
+        <h2>Which failure shuts down the whole settlement?</h2>
+        <p>
+          Draw a box for each service: air, water, food, power, cooling and communication. Draw an
+          arrow from power to every service that requires it. Then draw arrows from cooling to
+          equipment that overheats without it. You have made a dependency map. Look for single
+          failures that interrupt many services at once.
+        </p>
+        <h3>Power is not energy</h3>
+        <p>
+          A watt is one joule per second. A kilowatt is 1,000 watts. A kilowatt-hour, or kWh, is the
+          energy from using one kilowatt for an hour. A habitat that needs 4 kW continuously uses 96
+          kWh in a 24-hour day. A battery might hold enough energy yet fail if it cannot deliver the
+          peak power required to start a pump.
+        </p>
+        <div class="math">
+          <strong>Required stored energy = load × time ÷ usable fraction</strong>
+          <div>
+            For 4 kW over 6 hours you need 24 kWh delivered. If only 80% of stored energy reaches
+            the load, start with 24 ÷ 0.8 = 30 kWh.
+          </div>
+        </div>
+        <h3>Two backups, one hidden weakness</h3>
+        <p>
+          Imagine two pumps. Each has a 10% chance of failing during the mission. If failures are
+          independent, both fail with probability 0.1 × 0.1 = 0.01, or 1%. Now suppose the shared
+          power source has a 5% chance of failing, independent of pump faults. The system fails
+          whenever power fails, or when power works but both pumps fail.
+        </p>
+        <div class="math">
+          <strong>System failure probability = 0.05 + 0.95 × 0.01 = 0.0595</strong>
+          <div>
+            That is 5.95%, much larger than 1%. Independence is a major assumption. Common heat,
+            dust and maintenance errors can affect both pumps together.
+          </div>
+        </div>
+        <h3>Where people enter the diagram</h3>
+        <p>
+          A working pump is no help if nobody can diagnose a fault or reach the spare. A crew needs
+          training, fair access to resources, medical support and time for rest. Recycling water
+          does not automatically recycle nutrients. Producing food needs light, space and reliable
+          power. Removing carbon dioxide and supplying oxygen are separate jobs. Waste heat needs
+          somewhere to go; in a vacuum, a spacecraft can radiate heat but cannot cool itself by
+          blowing outside air over a surface.
+        </p>
+        <aside>
+          <b>Try it · </b>Plan a fictional six-hour outage on paper. Assign energy to essential
+          loads first. List two services that share a dependency. Write a rule for who may change
+          priorities and how everyone else is informed. Do not test outages on real equipment or
+          people.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >10.1 &nbsp; How many kWh must be stored for a 3 kW load over 8 hours at 75% usable
+            energy?</b
+          >
+          <form class="answer" data-key="32">
+            <input
+              aria-label="Answer for 10.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            The battery must start with more than the delivered energy.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            3 × 8 = 24 kWh delivered. 24 ÷ 0.75 = 32 kWh stored.
+          </details>
+        </article>
+        <article>
+          <b
+            >10.2 &nbsp; Two independent backup devices each fail with probability 20%. What is the
+            percentage chance both fail?</b
+          >
+          <form class="answer" data-key="4">
+            <input
+              aria-label="Answer for 10.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Convert each percentage to a fraction first.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            0.2 × 0.2 = 0.04, or 4%. The calculation assumes truly independent failures.
+          </details>
+        </article>
+        <article>
+          <b>10.3 &nbsp; Why would three pumps on one cable be worse than their number suggests?</b>
+          <details>
+            <summary>Hint</summary>
+            Name an event that disables all three.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            A single cable or supply failure could stop them together. Separate failure paths matter
+            as much as the equipment count.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="s5" class="chapter">
+        <b class="label">Chapter 11 / Mission review</b>
+        <h2>Write your first mission review</h2>
+
+        <p>
+          <b>Evidence.</b> Choose two real planets. Make a table of observations, estimates and
+          unknowns. Pick one question an instrument could answer. Explain why a telescope near Earth
+          might be a better first step than a flyby.
+        </p>
+        <p>
+          <b>Physics.</b> For a one-gram payload, compare 1%, 10% and 20% of light speed. Graph
+          calendar years against speed. Include the return signal. Set an imaginary deadline of 50
+          years and calculate the lowest fraction of light speed that would work under ideal
+          conditions: 4.24 ÷ (50 − 4.24) ≈ 0.093. Meeting the number on paper does not prove the
+          propulsion exists.
+        </p>
+        <p>
+          <b>Decisions.</b> Test all three image rules on the same five sequences. Report the worst
+          result as well as the average. Change the transmission cost to 5. Check the energy
+          constraint again before allowing two photos.
+        </p>
+        <p>
+          <b>Recommendation.</b>
+          Write a one-page go/no-go decision for a robotic mission. Attach a separate page
+          explaining why it cannot simply carry humans. Include the largest uncertainty, a test that
+          would change your decision and a dated source for every measured input.
+        </p>
+        <aside>
+          <b>Combine all three projects.</b> Build a virtual explorer that recognises a noisy
+          landmark with the memory network, chooses a move with a Genesis controller and budgets
+          power under Exodus rules. Compare it with a version that ignores landmarks on ten unseen
+          maps. Count successful data deliveries. This is a real software research question even if
+          the spacecraft stays on your screen.
+        </aside>
+        <h3>Review a claim like an engineer</h3>
+        <p>
+          Take the sentence “We can get a useful photograph home in 50 years.” Underline each term
+          that needs a number. How far away? What speed? What is useful: one bright pixel or a
+          resolved shape? Does “home” mean the first bit or a complete image? Turn every vague
+          promise into a requirement that could fail.
+        </p>
+        <p>
+          Separate four kinds of statements in your report. A <b>measurement</b> comes from
+          observations. An <b>assumption</b> is a value you choose to explore. A
+          <b>calculation</b> follows from the assumptions. A <b>decision</b> weighs evidence, costs
+          and uncertainty. A precise calculation cannot turn an assumed engine into a demonstrated
+          one.
+        </p>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >11.1 &nbsp; If the deadline is 50 years and the signal alone takes 4.24 years, how many
+            years remain for ideal travel and all other delays?</b
+          >
+          <form class="answer" data-key="45.76">
+            <input
+              aria-label="Answer for 11.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Subtract the unavoidable delay.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            50 − 4.24 = 45.76. Reserve extra time for data transmission before setting cruise speed.
+          </details>
+        </article>
+        <article>
+          <b>11.2 &nbsp; Why might a telescope be a better choice than sending a probe?</b>
+          <details>
+            <summary>Hint</summary>
+            Which question can be answered from far away?
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Repeated observations could estimate an orbit or test a spectral feature without waiting
+            decades. A close view might be justified for another question, such as small surface
+            features.
+          </details>
+        </article>
+        <article>
+          <b
+            >11.3 &nbsp; A project can survive one failure in a simulation. Is it ready for
+            people?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            Compare model coverage with human needs.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            No. You need credible evidence for interacting faults, recovery, maintenance, health and
+            consent. Testing a simplified model is one step in an argument, not a safety
+            certificate.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="final" class="chapter">
+        <b class="label">Chapter 12 / Final investigation</b>
+        <h2>Can the last bit reach Earth before the deadline?</h2>
+        <p>
+          An imaginary mission board asks for one complete picture from 4.24 light-years away within
+          47 Earth years. You may assume instantaneous acceleration, a stationary target, constant
+          cruise speed and an immediate start to transmission at encounter. Ignore the probe’s later
+          change in distance while sending. These are deliberately optimistic assumptions. The
+          review is about arithmetic feasibility, not launch readiness.
+        </p>
+        <pre>
+Option     Speed   Image width   Link rate
+A          0.10c      512 px      1 bit/s
+B          0.10c     1024 px      1 bit/s
+C          0.08c      512 px     10 bit/s</pre>
+        <p>
+          Each picture is square and uses 8 bits per pixel. Each bit is sent three times. Assume no
+          other overhead, perfect pointing and sufficient energy. Use 31,557,600 seconds per year.
+          The board prefers the highest pixel count among options that meet the deadline. This is a
+          teaching model: more pixels need not mean more actual optical detail.
+        </p>
+        <h3>Do the review in three passes</h3>
+        <p>
+          First, reject any option whose cruise time alone exceeds the deadline. Second, add light
+          travel time to each survivor. Third, calculate the total number of transmitted bits and
+          divide by the rate, then by seconds per year. Add all three times. Keep full precision
+          until the final line.
+        </p>
+        <div class="math">
+          <strong>Last-bit arrival = distance ÷ speed + light delay + sending time</strong>
+          <div>
+            For option A, flight plus light delay is 46.64 years. The remaining 0.36 years is about
+            11.36 million seconds. Fit the coded image into that budget.
+          </div>
+        </div>
+        <aside>
+          <b>Try it · </b>Write your decision before opening the solutions. Include a table with
+          cruise, delay, sending time and margin. Try halving the link rate. Then propose one
+          smaller message that could still be useful. End with one physical capability you would
+          have to demonstrate before believing the model.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b>12.1 &nbsp; How many bits must A send, including repetition?</b>
+          <form class="answer" data-key="6291456">
+            <input
+              aria-label="Answer for 12.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Square the width, multiply by 8 and then by 3.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            512 × 512 × 8 × 3 = 6,291,456 transmitted bits. That takes the same number of seconds at
+            1 bit/s.
+          </details>
+        </article>
+        <article>
+          <b
+            >12.2 &nbsp; At the stated rate, what is A’s last-bit arrival in years after launch,
+            rounded to two decimals?</b
+          >
+          <form class="answer" data-key="46.84">
+            <input
+              aria-label="Answer for 12.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Add 6,291,456 ÷ 31,557,600 to the flight and signal time.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            42.4 + 4.24 + 0.19936… ≈ 46.84 years. There is about 0.16 year of margin before any
+            unmodelled delays.
+          </details>
+        </article>
+        <article>
+          <b>12.3 &nbsp; Which option wins, and what happens if its rate halves?</b>
+          <details>
+            <summary>Hint</summary>
+            B has four times as many pixels as A. C flies more slowly.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            A alone passes. B takes about 47.44 years; C takes 53 years just to arrive. At half rate
+            A takes about 47.04 years and fails. A 256-square preview takes one quarter of A’s
+            original bits. The largest unknowns include achieving the assumed cruise speed and a
+            usable interstellar communication link.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="workshop">
+        <b class="label">Optional workshop</b>
+        <h2>Your first code edit</h2>
+        <p>
+          Make a copy of this file. Open the copy in a plain-text editor, not a word processor. The
+          HTML describes the page, the CSS inside &lt;style&gt; controls its appearance and the
+          JavaScript inside &lt;script&gt; runs the experiment. Find the script by searching for
+          <code>function </code>.
+        </p>
+        <pre>
+let points = 0;
+for (let i = 0; i &lt; 3; i++) {
+  points += 2;
+}</pre>
+        <p>
+          <code>let</code> creates a named value. The loop starts its counter at 0, runs while the
+          counter is below 3, and adds one to the counter after each turn. So
+          <code>points</code> goes 0 → 2 → 4 → 6. A <code>function</code> groups instructions under
+          a name; <code>return</code> hands back an answer. The symbol <code>*</code> means
+          multiply.
+        </p>
+        <aside>
+          <b>Try one change.</b> In water, change f = 4 * n to f = 5 * n. You have increased the
+          assumed daily demand per person. With default settings you should now need 219 litres a
+          year. Update the lab caption to match.
+        </aside>
+        <p>
+          Save, open the copy in your browser and check your prediction. If the display goes blank,
+          undo the change and reload. Keep the original as your comparison. For more practice, try
+          <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
+            >MDN’s JavaScript lessons</a
+          >.
+        </p>
+      </section>
+      <section id="terms">
+        <b class="label">Quick reference</b>
+        <h2>Glossary</h2>
+        <dl>
+          <dt><a href="#journey">Acceleration · 06</a></dt>
+          <dd>How quickly velocity changes, including changes of direction.</dd>
+          <dt><a href="#scale">Astronomical unit · 01</a></dt>
+          <dd>A distance close to the average Earth–Sun separation.</dd>
+          <dt><a href="#s3">Autonomy · 07</a></dt>
+          <dd>Making local decisions without waiting for instructions.</dd>
+          <dt><a href="#signals">Bandwidth and rate · 08</a></dt>
+          <dd>
+            Bandwidth is a range of frequencies. Data rate is the number of bits sent per second.
+            They are related but not identical.
+          </dd>
+          <dt><a href="#habitat">Common cause · 10</a></dt>
+          <dd>One event capable of disabling several apparently separate systems.</dd>
+          <dt><a href="#s3">Expected value · 07</a></dt>
+          <dd>A probability-weighted average over possible outcomes.</dd>
+          <dt><a href="#s4">Flow · 09</a></dt>
+          <dd>How much enters or leaves per unit time.</dd>
+          <dt><a href="#orbits">Flux · 03</a></dt>
+          <dd>Power crossing each unit of area.</dd>
+          <dt><a href="#final">Flyby · 12</a></dt>
+          <dd>An encounter in which the craft passes its target rather than stopping there.</dd>
+          <dt><a href="#s2">Kinetic energy · 05</a></dt>
+          <dd>Energy associated with motion relative to a chosen observer.</dd>
+          <dt><a href="#scale">Light-year · 01</a></dt>
+          <dd>The distance light travels in a vacuum in one year.</dd>
+          <dt><a href="#orbits">Luminosity · 03</a></dt>
+          <dd>Total power an object emits as light across wavelengths.</dd>
+          <dt><a href="#s5">Margin · 11</a></dt>
+          <dd>The difference between what is available and what is required.</dd>
+          <dt><a href="#final">Payload · 12</a></dt>
+          <dd>The equipment or cargo carried to accomplish a mission.</dd>
+          <dt><a href="#signals">Propagation delay · 08</a></dt>
+          <dd>Time a signal needs to cross the distance between sender and receiver.</dd>
+          <dt><a href="#s2">Propulsion · 05</a></dt>
+          <dd>How a vehicle changes its motion by exchanging momentum.</dd>
+          <dt><a href="#s1">Radial velocity · 02</a></dt>
+          <dd>Speed with direction measured along our line of sight.</dd>
+          <dt><a href="#habitat">Redundancy · 10</a></dt>
+          <dd>Providing extra ways to perform a necessary job if one fails.</dd>
+          <dt><a href="#journey">Reference frame · 06</a></dt>
+          <dd>The system of distances and clocks used to describe motion.</dd>
+          <dt><a href="#s5">Requirement · 11</a></dt>
+          <dd>A condition that a design must meet, stated so it can be checked.</dd>
+          <dt><a href="#climate">Spectrum · 04</a></dt>
+          <dd>
+            How light intensity or a measurement such as transit depth varies with wavelength.
+          </dd>
+          <dt><a href="#s4">Stock · 09</a></dt>
+          <dd>The amount stored at a particular moment.</dd>
+          <dt><a href="#s1">Transit · 02</a></dt>
+          <dd>An object passing in front of a star as seen from our position.</dd>
+          <dt><a href="#climate">Uncertainty · 04</a></dt>
+          <dd>A description of how precisely a quantity is known.</dd>
+        </dl>
+        <a href="#contents">Contents ↑</a>
+      </section>
+      <section id="refs">
+        <b class="label">Reading trail</b>
+        <h2>Follow the evidence</h2>
+        <ol>
+          <li>
+            <a href="https://science.nasa.gov/exoplanets/facts/">NASA · Exoplanets in depth</a> —
+            Start with transits and stellar wobble.
+          </li>
+          <li>
+            <a href="https://science.nasa.gov/exoplanet-catalog/proxima-centauri-b/"
+              >NASA · Proxima Centauri b</a
+            >
+            — Look for the word “estimate”.
+          </li>
+          <li>
+            <a href="https://ntrs.nasa.gov/citations/20230001214"
+              >Ribas et al. · The habitability of Proxima Centauri b (2016)</a
+            >
+            — Identify the unknown initial conditions behind the model.
+          </li>
+          <li>
+            <a href="https://exoplanetarchive.ipac.caltech.edu/">NASA Exoplanet Archive</a> — Use
+            the planetary systems table for your own comparison.
+          </li>
+          <li>
+            <a
+              href="https://www.nasa.gov/general/nasa-next-generation-solar-sail-boom-technology-ready-for-launch/"
+              >NASA · Solar sail technology (2024)</a
+            >
+            — Distinguish the deployment test from a proposed interstellar mission.
+          </li>
+          <li>
+            <a href="https://breakthroughinitiatives.org/about"
+              >Breakthrough Initiatives · Starshot</a
+            >
+            — The proponents’ design goal, not independent proof of feasibility.
+          </li>
+          <li>
+            <a
+              href="https://www.jpl.nasa.gov/images/pia26073-perseverance-autonav-avoids-a-boulder/"
+              >NASA JPL · Perseverance AutoNav avoids a boulder (2023)</a
+            >
+            — Watch a real autonomous decision reconstructed from rover data.
+          </li>
+          <li>
+            <a
+              href="https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/"
+              >NASA · ISS water recovery milestone</a
+            >
+            — Trace the water flow through different subsystems.
+          </li>
+        </ol>
+        <h3>Go deeper</h3>
+        <p>
+          <a href="https://openstax.org/books/astronomy-2e/pages/3-1-the-laws-of-planetary-motion"
+            >OpenStax Astronomy · Planetary motion</a
+          >
+          — work through the orbital examples and check the units.
+        </p>
+        <p>
+          <a href="https://openstax.org/books/astronomy-2e/pages/5-3-spectroscopy-in-astronomy"
+            >OpenStax Astronomy · Spectroscopy</a
+          >
+          — how absorption patterns reveal matter.
+        </p>
+        <p>
+          <a href="https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation"
+            >OpenStax University Physics · Time dilation</a
+          >
+          — explore the two clocks more carefully.
+        </p>
+        <p>
+          <a
+            href="https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/"
+            >NASA · Environmental control and life support</a
+          >
+          — trace connections between air and water systems.
+        </p>
+      </section>
+      <footer>
+        Project Exodus • December 2026 &nbsp; / &nbsp; <a href="#">Back to top ↑</a><br />To inspect
+        the experiment, open this file in a text editor and find &lt;script&gt;. Edit a copy, save
+        it as .html and reload it in a browser. Reloading resets the lab; record your results
+        separately.
+      </footer>
+      <script>
+        (() => {
+          const sections = [...document.querySelectorAll(".chapter")],
+            key = "masterbook3",
+            get = (id) => document.getElementById(id);
+          let state = { done: [], mark: null },
+            available = true;
+          try {
+            let stored = JSON.parse(localStorage.getItem(key));
+            if (Array.isArray(stored?.done)) state = stored;
+            localStorage.setItem(key, JSON.stringify(state));
+          } catch {
+            available = false;
+          }
+          function refresh() {
+            try {
+              if (available) localStorage.setItem(key, JSON.stringify(state));
+            } catch {
+              available = false;
+            }
+            get("progress").textContent =
+              `${sections.filter((s) => state.done.includes(s.id)).length} / ${sections.length} chapters marked complete · ${available ? "Saved in this browser" : "Session only — storage unavailable"}`;
+            get("saved").replaceChildren();
+            for (const s of sections) {
+              let done = state.done.includes(s.id),
+                marked = state.mark === s.id;
+              s.querySelector(".finish input").checked = done;
+              s.querySelector(".finish button").textContent = marked
+                ? "Clear bookmark"
+                : "Bookmark";
+              let link = document.querySelector(`nav a[href="#${s.id}"]`);
+              link.querySelector("span").textContent =
+                (done ? "✓ " : "") + s.querySelector("b.label").textContent.slice(8, 10);
+              if (marked) {
+                let a = document.createElement("a");
+                a.href = "#" + s.id;
+                a.textContent = "Resume → " + link.textContent;
+                get("saved").append(a);
+              }
+            }
+          }
+          for (const s of sections) {
+            s.querySelector(".finish input").onchange = (e) => {
+              state.done = state.done.filter((v) => v !== s.id);
+              if (e.target.checked) state.done.push(s.id);
+              refresh();
+            };
+            s.querySelector(".finish button").onclick = () => {
+              state.mark = state.mark === s.id ? null : s.id;
+              refresh();
+            };
+          }
+          refresh();
+          for (const form of document.querySelectorAll(".answer")) {
+            let field = form.querySelector("input"),
+              out = form.querySelector("output");
+            field.oninput = () => (out.textContent = "");
+            form.onsubmit = (e) => {
+              e.preventDefault();
+              let t = field.value.trim().replace("−", "-"),
+                [target, tol = 0] = form.dataset.key.split(",").map(Number),
+                valid = /^[+-]?(?:\d*\.)?\d+(?:e[+-]?\d+)?$/i.test(t),
+                pass = valid && Math.abs(Number(t) - target) <= tol + 1e-10;
+              out.classList.toggle("bad", !pass);
+              out.textContent = !valid
+                ? "Use a number, without units. Example: 0.25"
+                : pass
+                  ? "Correct. Can you explain each step?"
+                  : "Not yet. Check the units and try the hint.";
+            };
+          }
+          let closed = [];
+          addEventListener("beforeprint", () => {
+            closed = [...document.querySelectorAll("details:not([open])")];
+            closed.forEach((el) => (el.open = true));
+          });
+          addEventListener("afterprint", () => closed.forEach((el) => (el.open = false)));
+        })();
+      </script>
+    </main>
+  </body>
+</html>

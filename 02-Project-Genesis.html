@@ -1,0 +1,2331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Project Genesis • Masterbook 2</title>
+    <style>
+      :root {
+        --c: #c6e984;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        background: #f8f7f0;
+        color: #152e37;
+        font:
+          18px/1.64 system-ui,
+          sans-serif;
+      }
+      header,
+      .lab {
+        background: #102431;
+        color: #f8f7f0;
+      }
+      main,
+      nav,
+      .head {
+        max-width: 840px;
+        margin: auto;
+        padding: 0 6%;
+      }
+      @media (min-width: 950px) {
+        main,
+        nav,
+        .head {
+          padding: 0 40px;
+        }
+      }
+      .head {
+        display: flex;
+        align-items: center;
+        padding-block: 42px;
+        gap: 10px;
+      }
+      .head div {
+        flex: 1;
+      }
+      svg {
+        width: 31%;
+        color: var(--c);
+      }
+      small,
+      b.label,
+      nav,
+      label,
+      button,
+      output {
+        font: bold 14px/1.6 monospace;
+      }
+      small,
+      .label {
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+      }
+      small,
+      output,
+      header b {
+        color: var(--c);
+      }
+      h1,
+      h2 {
+        font:
+          normal clamp(36px, 6vw, 60px)/1.07 Georgia,
+          serif;
+        letter-spacing: -1.5px;
+        margin: 16px 0;
+      }
+      h2 {
+        font-size: clamp(30px, 5vw, 42px);
+      }
+      h3 {
+        font-size: 21px;
+        line-height: 1.35;
+        margin: 28px 0 6px;
+      }
+      p {
+        margin: 10px 0 17px;
+      }
+      nav {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-block: 18px;
+        border-bottom: 1px solid #bcc7c6;
+      }
+      a {
+        color: #006660;
+        text-underline-offset: 4px;
+      }
+      section {
+        margin: 42px 0;
+      }
+      .label {
+        color: #50686e;
+      }
+      aside,
+      details {
+        background: #e6ede8;
+        padding: 15px 21px;
+        border-left: 4px solid #227971;
+        margin: 20px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .lab {
+        padding: 24px;
+        border-radius: 12px;
+        margin: 28px 0;
+      }
+      .lab h3 {
+        margin-top: 4px;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: var(--c);
+        color: #102431;
+        padding: 9px 16px;
+        border-radius: 5px;
+        margin: 5px 6px 5px 0;
+      }
+      input[type="range"] {
+        display: block;
+        width: 100%;
+        accent-color: var(--c);
+      }
+      output {
+        display: block;
+        font-size: 16px;
+        margin: 16px 0;
+        white-space: pre-wrap;
+      }
+      pre {
+        background: #e5ebe8;
+        padding: 16px;
+        font: 15px/1.6 monospace;
+        overflow: auto;
+      }
+      li {
+        margin: 10px 0;
+      }
+      .row {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        width: 130px;
+        gap: 3px;
+        margin: 8px 0;
+      }
+      .grid > * {
+        background: #37505e;
+        border-radius: 2px;
+        aspect-ratio: 1;
+        margin: 0;
+        padding: 0;
+      }
+      .grid .on {
+        background: var(--c);
+      }
+      .bar {
+        height: 14px;
+        background: #37505e;
+        margin-bottom: 10px;
+      }
+      .bar i {
+        display: block;
+        background: var(--c);
+        height: 100%;
+      }
+      footer {
+        padding: 30px 0;
+        border-top: 1px solid #bcc7c6;
+        font-size: 15px;
+      }
+      @media (max-width: 620px) {
+        .head {
+          display: block;
+          padding-block: 25px;
+        }
+        svg {
+          width: 145px;
+          display: block;
+          margin: auto;
+        }
+        body {
+          font-size: 17px;
+        }
+        .lab {
+          padding: 16px;
+        }
+      }
+      @media print {
+        body {
+          font-size: 11pt;
+        }
+        header,
+        .lab {
+          background: white;
+          color: black;
+        }
+        small,
+        output,
+        header b {
+          color: #145;
+        }
+        svg,
+        nav,
+        button,
+        input {
+          display: none;
+        }
+        details > * {
+          display: block !important;
+        }
+        pre,
+        .lab,
+        aside,
+        h2,
+        h3 {
+          break-inside: avoid;
+        }
+        h2,
+        h3 {
+          break-after: avoid;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+      }
+      nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 18px;
+        padding-block: 26px;
+      }
+      nav span {
+        color: #51696d;
+      }
+      nav a {
+        text-decoration: none;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      .wide {
+        grid-column: 1/-1;
+      }
+      .links,
+      #progress {
+        margin-top: 10px;
+      }
+      .chapter {
+        border-top: 2px solid #9fb8b7;
+        padding-top: 30px;
+        scroll-margin-top: 12px;
+      }
+      h2 {
+        line-height: 1.14;
+      }
+      .math {
+        padding: 14px 18px;
+        background: #153642;
+        color: white;
+        border-radius: 7px;
+        margin: 20px 0;
+        overflow-wrap: anywhere;
+      }
+      .math strong {
+        color: var(--c);
+        font-size: 1.1em;
+      }
+      .math div {
+        margin-top: 6px;
+        font-size: 0.94em;
+      }
+      article {
+        padding: 18px 0;
+        border-top: 1px solid #bfc9c6;
+      }
+      article details {
+        margin: 7px 0;
+        padding: 8px 14px;
+        font-size: 16px;
+      }
+      form input {
+        max-width: 56%;
+        padding: 10px;
+        border: 1px solid #587678;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+      .answer {
+        margin-top: 6px;
+      }
+      .answer output {
+        color: #00584a;
+        margin: 0;
+        white-space: normal;
+      }
+      .answer output.bad {
+        color: #913f13;
+      }
+      .finish {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 15px;
+      }
+      .finish a {
+        margin-left: auto;
+      }
+      .finish label,
+      .finish input {
+        cursor: pointer;
+      }
+      .practice {
+        font: bold 15px monospace;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #006660;
+        margin-top: 38px;
+      }
+      dt {
+        font-weight: bold;
+      }
+      dd {
+        margin: 2px 0 13px;
+      }
+      select {
+        padding: 5px;
+      }
+      pre {
+        line-height: 1.5;
+      }
+      .lab input[type="checkbox"] {
+        width: 17px;
+        height: 17px;
+      }
+      output {
+        overflow-wrap: anywhere;
+      }
+      summary {
+        line-height: 1.45;
+      }
+      .chapter > p {
+        overflow-wrap: anywhere;
+      }
+      button:hover {
+        filter: brightness(0.94);
+      }
+      :focus-visible {
+        outline: 3px solid #d37326;
+        outline-offset: 3px;
+      }
+      @media (max-width: 530px) {
+        nav {
+          font-size: 13px;
+          gap: 10px;
+        }
+        h1 {
+          font-size: 34px;
+        }
+        .finish {
+          gap: 5px;
+        }
+        .grid {
+          width: 110px;
+        }
+      }
+      @media print {
+        .chapter {
+          break-before: page;
+        }
+        nav {
+          display: grid;
+        }
+        .finish,
+        .answer,
+        #progress,
+        #saved {
+          display: none;
+        }
+        article {
+          break-inside: avoid;
+        }
+        pre {
+          white-space: pre-wrap;
+        }
+        details {
+          break-inside: avoid;
+        }
+        .grid button {
+          display: block;
+        }
+        .lab {
+          break-inside: auto;
+        }
+        a {
+          color: inherit;
+        }
+        .math {
+          background: #eee;
+          color: black;
+        }
+        .math strong {
+          color: black;
+        }
+        main {
+          padding: 0;
+        }
+        body {
+          background: white;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="head">
+        <div>
+          <small>Research masterbook / 02 of 03</small>
+          <h1>Project<br />Genesis</h1>
+          <b>Can a computer world produce life-like behaviour?</b>
+          <p>
+            Give a tiny creature a sensor, a body and a way to leave descendants. Watch what changes
+            when the body stops working as expected.
+          </p>
+        </div>
+        <svg viewBox="0 0 280 240" aria-hidden="true" fill="none" stroke="currentColor">
+          <path d="M-4.0 91.4L84.0 38.6" opacity="0.46"></path>
+          <circle cx="-4.0" cy="91.4" r="2" fill="currentColor"></circle>
+          <circle cx="84.0" cy="38.6" r="3" fill="currentColor"></circle>
+          <path d="M1.7 87.9L87.7 47.1" opacity="0.46"></path>
+          <circle cx="1.7" cy="87.9" r="2" fill="currentColor"></circle>
+          <circle cx="87.7" cy="47.1" r="3" fill="currentColor"></circle>
+          <path d="M9.2 83.5L89.6 56.5" opacity="0.46"></path>
+          <circle cx="9.2" cy="83.5" r="2" fill="currentColor"></circle>
+          <circle cx="89.6" cy="56.5" r="3" fill="currentColor"></circle>
+          <path d="M18.5 78.5L89.7 66.5" opacity="0.46"></path>
+          <circle cx="18.5" cy="78.5" r="2" fill="currentColor"></circle>
+          <circle cx="89.7" cy="66.5" r="3" fill="currentColor"></circle>
+          <path d="M29.4 73.3L88.2 76.7" opacity="0.46"></path>
+          <circle cx="29.4" cy="73.3" r="2" fill="currentColor"></circle>
+          <circle cx="88.2" cy="76.7" r="3" fill="currentColor"></circle>
+          <path d="M41.6 68.1L85.4 86.9" opacity="0.46"></path>
+          <circle cx="41.6" cy="68.1" r="2" fill="currentColor"></circle>
+          <circle cx="85.4" cy="86.9" r="3" fill="currentColor"></circle>
+          <path d="M54.7 63.3L81.7 96.7" opacity="0.46"></path>
+          <circle cx="54.7" cy="63.3" r="2" fill="currentColor"></circle>
+          <circle cx="81.7" cy="96.7" r="3" fill="currentColor"></circle>
+          <path d="M68.5 59.3L77.3 105.7" opacity="0.46"></path>
+          <circle cx="68.5" cy="59.3" r="2" fill="currentColor"></circle>
+          <circle cx="77.3" cy="105.7" r="3" fill="currentColor"></circle>
+          <path d="M82.4 56.3L72.8 113.7" opacity="0.46"></path>
+          <circle cx="82.4" cy="56.3" r="2" fill="currentColor"></circle>
+          <circle cx="72.8" cy="113.7" r="3" fill="currentColor"></circle>
+          <path d="M96.1 54.5L68.5 120.5" opacity="0.46"></path>
+          <circle cx="96.1" cy="54.5" r="2" fill="currentColor"></circle>
+          <circle cx="68.5" cy="120.5" r="3" fill="currentColor"></circle>
+          <path d="M109.2 54.2L64.8 125.8" opacity="0.46"></path>
+          <circle cx="109.2" cy="54.2" r="2" fill="currentColor"></circle>
+          <circle cx="64.8" cy="125.8" r="3" fill="currentColor"></circle>
+          <path d="M121.3 55.5L62.1 129.5" opacity="0.46"></path>
+          <circle cx="121.3" cy="55.5" r="2" fill="currentColor"></circle>
+          <circle cx="62.1" cy="129.5" r="3" fill="currentColor"></circle>
+          <path d="M132.2 58.4L60.6 131.6" opacity="0.46"></path>
+          <circle cx="132.2" cy="58.4" r="2" fill="currentColor"></circle>
+          <circle cx="60.6" cy="131.6" r="3" fill="currentColor"></circle>
+          <path d="M141.4 62.9L60.8 132.1" opacity="0.46"></path>
+          <circle cx="141.4" cy="62.9" r="2" fill="currentColor"></circle>
+          <circle cx="60.8" cy="132.1" r="3" fill="currentColor"></circle>
+          <path d="M148.9 68.9L62.7 131.1" opacity="0.46"></path>
+          <circle cx="148.9" cy="68.9" r="2" fill="currentColor"></circle>
+          <circle cx="62.7" cy="131.1" r="3" fill="currentColor"></circle>
+          <path d="M154.5 76.3L66.5 128.7" opacity="0.46"></path>
+          <circle cx="154.5" cy="76.3" r="2" fill="currentColor"></circle>
+          <circle cx="66.5" cy="128.7" r="3" fill="currentColor"></circle>
+          <path d="M158.2 84.9L72.2 125.1" opacity="0.46"></path>
+          <circle cx="158.2" cy="84.9" r="2" fill="currentColor"></circle>
+          <circle cx="72.2" cy="125.1" r="3" fill="currentColor"></circle>
+          <path d="M159.9 94.3L79.9 120.7" opacity="0.46"></path>
+          <circle cx="159.9" cy="94.3" r="2" fill="currentColor"></circle>
+          <circle cx="79.9" cy="120.7" r="3" fill="currentColor"></circle>
+          <path d="M159.9 104.3L89.3 115.7" opacity="0.46"></path>
+          <circle cx="159.9" cy="104.3" r="2" fill="currentColor"></circle>
+          <circle cx="89.3" cy="115.7" r="3" fill="currentColor"></circle>
+          <path d="M158.4 114.6L100.2 110.4" opacity="0.46"></path>
+          <circle cx="158.4" cy="114.6" r="2" fill="currentColor"></circle>
+          <circle cx="100.2" cy="110.4" r="3" fill="currentColor"></circle>
+          <path d="M155.6 124.7L112.4 105.3" opacity="0.46"></path>
+          <circle cx="155.6" cy="124.7" r="2" fill="currentColor"></circle>
+          <circle cx="112.4" cy="105.3" r="3" fill="currentColor"></circle>
+          <path d="M151.8 134.5L125.6 100.5" opacity="0.46"></path>
+          <circle cx="151.8" cy="134.5" r="2" fill="currentColor"></circle>
+          <circle cx="125.6" cy="100.5" r="3" fill="currentColor"></circle>
+          <path d="M147.5 143.5L139.3 96.5" opacity="0.46"></path>
+          <circle cx="147.5" cy="143.5" r="2" fill="currentColor"></circle>
+          <circle cx="139.3" cy="96.5" r="3" fill="currentColor"></circle>
+          <path d="M142.9 151.4L153.3 93.6" opacity="0.46"></path>
+          <circle cx="142.9" cy="151.4" r="2" fill="currentColor"></circle>
+          <circle cx="153.3" cy="93.6" r="3" fill="currentColor"></circle>
+          <path d="M138.6 158.1L167.0 91.9" opacity="0.46"></path>
+          <circle cx="138.6" cy="158.1" r="2" fill="currentColor"></circle>
+          <circle cx="167.0" cy="91.9" r="3" fill="currentColor"></circle>
+          <path d="M135.0 163.4L180.0 91.6" opacity="0.46"></path>
+          <circle cx="135.0" cy="163.4" r="2" fill="currentColor"></circle>
+          <circle cx="180.0" cy="91.6" r="3" fill="currentColor"></circle>
+          <path d="M132.3 167.0L192.1 93.0" opacity="0.46"></path>
+          <circle cx="132.3" cy="167.0" r="2" fill="currentColor"></circle>
+          <circle cx="192.1" cy="93.0" r="3" fill="currentColor"></circle>
+          <path d="M130.9 169.1L202.9 95.9" opacity="0.46"></path>
+          <circle cx="130.9" cy="169.1" r="2" fill="currentColor"></circle>
+          <circle cx="202.9" cy="95.9" r="3" fill="currentColor"></circle>
+          <path d="M131.1 169.5L212.1 100.5" opacity="0.46"></path>
+          <circle cx="131.1" cy="169.5" r="2" fill="currentColor"></circle>
+          <circle cx="212.1" cy="100.5" r="3" fill="currentColor"></circle>
+          <path d="M133.1 168.4L219.5 106.6" opacity="0.46"></path>
+          <circle cx="133.1" cy="168.4" r="2" fill="currentColor"></circle>
+          <circle cx="219.5" cy="106.6" r="3" fill="currentColor"></circle>
+          <path d="M137.0 166.0L225.0 114.0" opacity="0.46"></path>
+          <circle cx="137.0" cy="166.0" r="2" fill="currentColor"></circle>
+          <circle cx="225.0" cy="114.0" r="3" fill="currentColor"></circle>
+          <path d="M142.8 162.4L228.6 122.6" opacity="0.46"></path>
+          <circle cx="142.8" cy="162.4" r="2" fill="currentColor"></circle>
+          <circle cx="228.6" cy="122.6" r="3" fill="currentColor"></circle>
+          <path d="M150.5 157.9L230.3 132.1" opacity="0.46"></path>
+          <circle cx="150.5" cy="157.9" r="2" fill="currentColor"></circle>
+          <circle cx="230.3" cy="132.1" r="3" fill="currentColor"></circle>
+          <path d="M160.0 152.9L230.2 142.1" opacity="0.46"></path>
+          <circle cx="160.0" cy="152.9" r="2" fill="currentColor"></circle>
+          <circle cx="230.2" cy="142.1" r="3" fill="currentColor"></circle>
+          <path d="M171.0 147.6L228.6 152.4" opacity="0.46"></path>
+          <circle cx="171.0" cy="147.6" r="2" fill="currentColor"></circle>
+          <circle cx="228.6" cy="152.4" r="3" fill="currentColor"></circle>
+          <path d="M183.3 142.5L225.7 162.5" opacity="0.46"></path>
+          <circle cx="183.3" cy="142.5" r="2" fill="currentColor"></circle>
+          <circle cx="225.7" cy="162.5" r="3" fill="currentColor"></circle>
+          <path d="M196.5 137.8L221.9 172.2" opacity="0.46"></path>
+          <circle cx="196.5" cy="137.8" r="2" fill="currentColor"></circle>
+          <circle cx="221.9" cy="172.2" r="3" fill="currentColor"></circle>
+          <path d="M210.2 133.8L217.6 181.2" opacity="0.46"></path>
+          <circle cx="210.2" cy="133.8" r="2" fill="currentColor"></circle>
+          <circle cx="217.6" cy="181.2" r="3" fill="currentColor"></circle>
+          <path d="M224.1 130.9L213.1 189.1" opacity="0.46"></path>
+          <circle cx="224.1" cy="130.9" r="2" fill="currentColor"></circle>
+          <circle cx="213.1" cy="189.1" r="3" fill="currentColor"></circle>
+          <path d="M237.8 129.2L208.8 195.8" opacity="0.46"></path>
+          <circle cx="237.8" cy="129.2" r="2" fill="currentColor"></circle>
+          <circle cx="208.8" cy="195.8" r="3" fill="currentColor"></circle>
+          <path d="M250.8 129.1L205.2 200.9" opacity="0.46"></path>
+          <circle cx="250.8" cy="129.1" r="2" fill="currentColor"></circle>
+          <circle cx="205.2" cy="200.9" r="3" fill="currentColor"></circle>
+          <path d="M262.9 130.5L202.5 204.5" opacity="0.46"></path>
+          <circle cx="262.9" cy="130.5" r="2" fill="currentColor"></circle>
+          <circle cx="202.5" cy="204.5" r="3" fill="currentColor"></circle>
+          <path d="M273.6 133.5L201.2 206.5" opacity="0.46"></path>
+          <circle cx="273.6" cy="133.5" r="2" fill="currentColor"></circle>
+          <circle cx="201.2" cy="206.5" r="3" fill="currentColor"></circle>
+        </svg>
+      </div>
+    </header>
+    <nav id="contents" aria-label="Book contents">
+      <div class="wide">
+        <b class="label">Contents · choose any chapter</b>
+        <div id="progress"></div>
+        <div id="saved"></div>
+      </div>
+      <a href="#s1"><span>01</span> Local rules</a><a href="#patterns"><span>02</span> Emergence</a
+      ><a href="#s2"><span>03</span> Bodies and sensors</a
+      ><a href="#control"><span>04</span> Feedback control</a
+      ><a href="#s3"><span>05</span> Digital evolution</a
+      ><a href="#ecology"><span>06</span> Resources and limits</a
+      ><a href="#learns"><span>07</span> Learning from rewards</a
+      ><a href="#s5"><span>08</span> Memory in action</a
+      ><a href="#networks"><span>09</span> Neural controllers</a
+      ><a href="#s4"><span>10</span> Machine consciousness</a
+      ><a href="#audit"><span>11</span> Reliable experiments</a
+      ><a href="#final"><span>12</span> Final investigation</a>
+      <div class="wide links">
+        <a href="#workshop">Coding basics</a> · <a href="#terms">Glossary</a> ·
+        <a href="#refs">Sources</a>
+      </div>
+    </nav>
+    <main>
+      <aside>
+        <b>Try it first:</b> <a href="#s3">Run 25 generations</a>, reverse the motors and run 25
+        more. Can the creatures adapt when left suddenly means right? The experiments work offline.
+      </aside>
+      <details>
+        <summary>How to use this book</summary>
+        <p>
+          Start anywhere. If a word slows you down, the <a href="#terms">glossary</a> links back to
+          the lesson. All practice data are invented unless a source is given. No lab equipment or
+          coding background needed.
+        </p>
+        <p>
+          For a calculation, write down the units first. Enter a number using a decimal point,
+          without units or commas. Check your answer or open the worked solution. For open
+          questions, several answers may be good; compare the reasoning.
+        </p>
+        <p>
+          Mark chapters you’ve finished or bookmark one to return to. This page tries to save those
+          choices in this browser only. Local file storage depends on browser settings. Your answers
+          and experiment states reset on reload. Keep your own notebook for results. Print from the
+          browser to include the worked solutions.
+        </p>
+      </details>
+
+      <section id="s1" class="chapter">
+        <b class="label">Chapter 01 / Local rules</b>
+        <h2>A moving dot is a good place to start</h2>
+
+        <p>
+          Draw a dot on paper. Slide it towards a pencil. You supplied both the goal and the
+          movement. Now imagine a rule that checks where the pencil is and moves the dot one square
+          closer. You still designed the rule, but the next move now depends on the world. That
+          difference is the beginning of an <b>agent</b>.
+        </p>
+        <p>
+          Artificial life studies how life-like processes can arise in constructed systems. Instead
+          of trying to settle the meaning of “alive” on day one, choose properties you can measure.
+          Does a pattern maintain itself after disturbance? Can it reproduce? Do its descendants
+          inherit differences? Can the population adapt when its surroundings change?
+        </p>
+        <h3>Your first simulation needs only graph paper</h3>
+        <p>
+          Draw a 5 × 5 grid. Colour the middle three squares of the middle row. Use these rules for
+          every square, looking at its eight neighbours, including diagonals. A coloured square
+          stays coloured with two or three coloured neighbours. A blank square becomes coloured with
+          exactly three. Everything else is blank. Treat the outside as blank. Draw the next grid on
+          fresh paper so every update uses the <em>same</em> old grid.
+        </p>
+        <pre>
+Now           Next?
+· · · · ·     · · · · ·
+· · · · ·     · ? ? ? ·
+· ■ ■ ■ ·     · ? ? ? ·
+· · · · ·     · ? ? ? ·
+· · · · ·     · · · · ·</pre>
+        <details>
+          <summary>Where are the three coloured squares after one tick?</summary>
+          In the middle column, rows 2, 3 and 4. The two old ends each had only one neighbour. The
+          centre had two, and the squares above and below it each had three. The next tick brings
+          the original row back.
+        </details>
+        <p>
+          This is the blinker in Conway’s Life, a <b>cellular automaton</b>: many little sites
+          obeying local rules. <a href="https://golly.sourceforge.io/">[1]</a> The two-step rhythm
+          emerges even though no rule says “rotate”. But a repeating pattern alone gives no evidence
+          of inheritance or experience. A clock also repeats.
+        </p>
+        <h3>How many futures can a grid have?</h3>
+        <p>
+          Each square has two possible states. With two squares the possibilities are 00, 01, 10 and
+          11. Adding one square doubles this count because every old arrangement can end in either 0
+          or 1. A raised number means repeated multiplication: 2³ is 2 × 2 × 2.
+        </p>
+        <div class="math">
+          <strong>Number of grids = 2 raised to the number of squares</strong>
+          <div>
+            A 3 × 3 grid has nine squares, so it has 2⁹ = 512 possible arrangements. Most of these
+            do not look organised.
+          </div>
+        </div>
+        <p>
+          If the next state depends only on the current grid and fixed rules, seeing the same grid
+          twice guarantees that the same sequence will follow again. On a finite board you must
+          eventually repeat a state, even if the wait is enormous. This argument stops working if a
+          person changes the board or if new random choices arrive from outside.
+        </p>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b>01.1 &nbsp; How many states can a 2 × 3 grid of binary squares have?</b>
+          <form class="answer" data-key="64">
+            <input
+              aria-label="Answer for 01.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Multiply the dimensions before counting possibilities.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            Six squares give 2⁶ = 64 possible grids, including the empty one.
+          </details>
+        </article>
+        <article>
+          <b>01.2 &nbsp; Does an empty board count as a repeating pattern?</b>
+          <details>
+            <summary>Hint</summary>
+            What happens after one step?
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Yes, in this rule it stays empty. It has period one. That is a fixed point.
+          </details>
+        </article>
+        <article>
+          <b
+            >01.3 &nbsp; What breaks if you erase a dying cell before counting its neighbours’
+            votes?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            Which version of the board are you reading?
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Later cells see a mix of old and new states. The result can depend on whether you scan
+            from the left or right. Keep a second grid for the next state.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="patterns" class="chapter">
+        <b class="label">Chapter 02 / Emergence</b>
+        <h2>Can a shape travel without moving a single cell?</h2>
+        <p>
+          Imagine the crowd wave at a stadium. The wave travels, but the spectators stay in their
+          seats. A travelling pattern in a grid can work the same way. The sites never move. Each
+          switches on or off based on nearby sites. What moves is the arrangement.
+        </p>
+        <p>
+          A <b>still life</b> stays put. An <b>oscillator</b> returns after several steps. A
+          <b>glider</b> returns to its original shape at a different place. To tell the last two
+          apart you need to record both shape and location. Counting coloured squares alone can miss
+          the difference.
+        </p>
+        <h3>Put the rules under your control</h3>
+        <p>
+          The board below uses the rules from the first chapter. The outside is always blank. The
+          middle button advances exactly one generation so you can check every change yourself.
+          Editing a square starts a new count from the board you just made.
+        </p>
+        <div class="lab">
+          <small>Pattern laboratory · 9 × 9</small>
+          <p>Tap any square to change it.</p>
+          <div
+            id="cells"
+            class="grid"
+            style="width: min(100%, 315px); grid-template-columns: repeat(9, 1fr)"
+          ></div>
+          <button id="glide">Glider</button><button id="tick">One step</button
+          ><button id="blink">Blinker</button><button id="wipe">Clear</button
+          ><output aria-live="polite" id="alive"></output>
+        </div>
+        <script>
+          (() => {
+            const get = (id) => document.getElementById(id),
+              board = get("cells");
+            let cells, t;
+            function render() {
+              cells.forEach((v, i) => {
+                let el = board.children[i];
+                el.className = v ? "on" : "";
+                el.setAttribute("aria-pressed", !!v);
+              });
+              get("alive").textContent = `Step ${t} · live sites ${cells.filter(Boolean).length}`;
+            }
+            for (let i = 0; i < 81; i++) {
+              let el = document.createElement("button");
+              el.setAttribute("aria-label", `Row ${1 + Math.floor(i / 9)}, column ${1 + (i % 9)}`);
+              el.onclick = () => {
+                cells[i] = 1 - cells[i];
+                t = 0;
+                render();
+              };
+              board.append(el);
+            }
+            function load(indices) {
+              cells = Array.from({ length: 81 }, (_, i) => +indices.includes(i));
+              t = 0;
+              render();
+            }
+            get("glide").onclick = () => load([11, 21, 28, 29, 30]);
+            get("blink").onclick = () => load([39, 40, 41]);
+            get("wipe").onclick = () => load([]);
+            get("tick").onclick = () => {
+              cells = cells.map((v, i) => {
+                let r = Math.floor(i / 9),
+                  c = i % 9,
+                  n = 0;
+                for (let y = r - 1; y <= r + 1; y++)
+                  for (let x = c - 1; x <= c + 1; x++)
+                    if (x >= 0 && x < 9 && y >= 0 && y < 9 && (y !== r || x !== c))
+                      n += cells[y * 9 + x];
+                return +(n === 3 || (v && n === 2));
+              });
+              t++;
+              render();
+            };
+            get("glide").click();
+          })();
+        </script>
+        <h3>Boundary conditions change the experiment</h3>
+        <p>
+          A fixed blank edge treats the board as an island. A wrapped board connects the right edge
+          to the left and the bottom to the top. The latter has the connections of a doughnut
+          surface, called a torus. Identical patterns can behave differently near an edge. Always
+          describe what happens outside your world.
+        </p>
+        <aside>
+          <b>Try it · </b>Load the glider. Write the row and column of its topmost cell. Advance
+          four times. Compare the new topmost cell and shape. Then follow it to the boundary. Does
+          the motion continue?
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >02.1 &nbsp; A pattern moves one column every four steps. What is its average horizontal
+            speed in columns per step?</b
+          >
+          <form class="answer" data-key="0.25">
+            <input
+              aria-label="Answer for 02.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Speed is displacement divided by elapsed steps.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            1 ÷ 4 = 0.25. This ignores its vertical movement.
+          </details>
+        </article>
+        <article>
+          <b>02.2 &nbsp; The live count is unchanged after one step. Is the state unchanged?</b>
+          <details>
+            <summary>Hint</summary>
+            Try the blinker.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            The blinker has three live sites in both orientations. Compare the whole grid, not just
+            its count.
+          </details>
+        </article>
+        <article>
+          <b>02.3 &nbsp; Can you make a four-cell pattern that never changes under this rule?</b>
+          <details>
+            <summary>Hint</summary>
+            Try a solid square away from an edge.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            A 2 × 2 block works. Each live cell has three neighbours, and no blank cell touches
+            three live cells.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="s2" class="chapter">
+        <b class="label">Chapter 03 / Bodies and sensors</b>
+        <h2>Why the same brain can behave differently</h2>
+
+        <p>
+          Imagine a creature on a number line. It is at 4; food is at 7. A sensor reports only the
+          direction, +1 for right or −1 for left. A controller issues a movement command. The body
+          turns a command into motion. The new position changes the next sensor reading. That circle
+          is a <b>feedback loop</b>.
+        </p>
+        <aside>
+          <b>Trace one loop:</b> food at 7 → sensor says right → command right → position 5 → sensor
+          still says right. With reversed motors the same command puts it at 3. The controller did
+          not change; its relationship with its world did.
+        </aside>
+        <p>
+          <b>Embodiment</b> means the body’s size, sensors and possible actions help determine the
+          problem the controller must solve. A wheeled robot that cannot turn in place needs a
+          different strategy in a narrow corridor from a dot that can change direction instantly.
+          Try drawing the paths. A virtual body lets you study these constraints without buying
+          hardware.
+          <a href="https://doi.org/10.1126/science.1145803">[2]</a>
+        </p>
+        <h3>Four things to keep separate</h3>
+        <p><b>State</b> is what is true now, such as position or battery level.</p>
+        <p><b>Policy</b> is the rule for choosing an action.</p>
+        <p><b>Learning</b> changes the policy during one lifetime.</p>
+        <p>
+          <b>Evolution</b> changes inherited traits across generations. An individual can use a
+          fixed rule its entire life while its population evolves.
+        </p>
+        <p>
+          Suppose the policy is “obey my sensor with probability p, otherwise do the opposite”.
+          Probability 0.8 means about 80 obey commands in 100 decisions on average. It does not
+          promise exactly eight in the next ten. In a normal body the expected progress per step is
+          0.8 × 1 + 0.2 × (−1) = 0.6 squares. A reversed body changes that to −0.6.
+        </p>
+        <details>
+          <summary>Is p = 0.5 a useful control?</summary>
+          Yes. With a perfect direction sensor, following and opposing it equally often gives zero
+          average progress per step before arrival. A random walker can still find nearby food by
+          luck. Compare many lives, not a single dramatic run.
+        </details>
+        <h3>A creature cannot use what it cannot sense</h3>
+        <p>
+          Imagine two corridors that look identical from the entrance. Food is left in one corridor
+          and right in the other. If you remove every clue, a controller that always takes the same
+          action for the same view must fail in one corridor. Making its calculations faster will
+          not create missing information.
+        </p>
+        <p>
+          A coloured sign just before the entrance changes the problem. A creature that remembers
+          the sign can use it after it disappears. A creature with a wider field of view might still
+          see it when choosing. Better memory and a different body can sometimes solve the same
+          problem in different ways.
+        </p>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >03.1 &nbsp; If the creature follows a perfect direction sensor with probability 0.7,
+            what is the expected progress in squares per step with normal motors?</b
+          >
+          <form class="answer" data-key="0.4">
+            <input
+              aria-label="Answer for 03.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Subtract the probability of a wrong step from the probability of a right step.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            0.7 × 1 + 0.3 × (−1) = 0.4. Individual steps are still +1 or −1.
+          </details>
+        </article>
+        <article>
+          <b>03.2 &nbsp; If 6 of 20 movement commands fail, what percentage succeed?</b>
+          <form class="answer" data-key="70">
+            <input
+              aria-label="Answer for 03.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Count successes before dividing.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            14 ÷ 20 × 100 = 70%.
+          </details>
+        </article>
+        <article>
+          <b
+            >03.3 &nbsp; Would a better memory help if the two corridors had identical histories and
+            equally likely food locations?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            What information could the memory hold?
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            No past observation predicts the correct side in that setup. You need a new observation,
+            an informative action or a different goal.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="control" class="chapter">
+        <b class="label">Chapter 04 / Feedback control</b>
+        <h2>Teach a machine to stop at the right place</h2>
+        <p>
+          A delivery robot needs to stop at position 10. You could tell it to move ten metres. But
+          what if the floor is slippery, or it starts a metre closer than expected? A controller can
+          measure the difference between its target and present position. That signed difference is
+          called <b>error</b>.
+        </p>
+        <div class="math">
+          <strong>Error = target − position</strong>
+          <div>
+            If the target is 10 and you are at 12, the error is −2. Its sign tells you which way to
+            move.
+          </div>
+        </div>
+        <div class="math">
+          <strong>Next position = position + gain × error</strong>
+          <div>
+            Gain decides what fraction of the gap to cover. This toy robot moves immediately and has
+            no speed limit or inertia.
+          </div>
+        </div>
+        <p>
+          Start at 0 with gain 0.5. Move 5, then 2.5, then 1.25. Your positions are 5, 7.5, 8.75.
+          The moves get smaller as the target gets closer. Engineers call this proportional control
+          because the command is proportional to the error.
+        </p>
+        <h3>Why stronger control can be worse</h3>
+        <p>
+          At gain 1.5 your positions are 15, 7.5, 11.25. You overshoot, then correct, crossing the
+          goal repeatedly. At gain 2 the robot bounces between 0 and 20 forever. We can predict this
+          without trying every gain.
+        </p>
+        <div class="math">
+          <strong>New error = (1 − gain) × old error</strong>
+          <div>
+            Subtract the next position from the target. The original error remains, minus the part
+            you just corrected. The distance shrinks if the multiplier lies strictly between −1 and
+            1.
+          </div>
+        </div>
+        <p>
+          For this model that means gain must be greater than 0 and less than 2. Real bodies have
+          delays. A robot may still be acting on an old measurement after it has passed the goal. A
+          controller stable on paper can fail in a slightly different body.
+        </p>
+        <aside>
+          <b>Try it · </b>Make a table with columns for step, measured position, actual position and
+          command. Start both positions at zero. Use gain 1 but let the measurement lag by one step.
+          You should reach 10 and then overshoot to 20.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b>04.1 &nbsp; From position 2, target 10 and gain 0.25, what is the next position?</b>
+          <form class="answer" data-key="4">
+            <input
+              aria-label="Answer for 04.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Find the gap first, then add the movement to your starting position.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            The gap is 8. The move is 0.25 × 8 = 2, so the new position is 4.
+          </details>
+        </article>
+        <article>
+          <b>04.2 &nbsp; With a current error of 8 and gain 1.5, what is the next signed error?</b>
+          <form class="answer" data-key="-4">
+            <input
+              aria-label="Answer for 04.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            A negative answer means overshooting.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            (1 − 1.5) × 8 = −4. The distance has halved even though the sign flipped.
+          </details>
+        </article>
+        <article>
+          <b>04.3 &nbsp; Why not tell every real robot to use gain 1?</b>
+          <details>
+            <summary>Hint</summary>
+            List assumptions in the equation.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            The rule assumed perfect measurement, instantaneous movement, no momentum and unlimited
+            speed. A real machine needs testing under delays, limits and changing surfaces.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="s3" class="chapter">
+        <b class="label">Chapter 05 / Digital evolution</b>
+        <h2>Who leaves more descendants?</h2>
+
+        <p>
+          A digital organism can be a program whose instructions are copied with occasional changes.
+          In the Avida experiments reported by Lenski and colleagues, populations of
+          self-replicating programs evolved complex logic operations. Rewarding simpler intermediate
+          functions made a difference; there was no single required route.
+          <a href="https://www.nature.com/articles/nature01568">[3]</a>
+        </p>
+        <p>
+          Our smaller world makes reproduction an explicit rule of the simulation. The creatures do
+          not write their own copying code. Each has just one inherited number, p, its
+          <b>genotype</b>. The resulting pattern of movement is part of its <b>phenotype</b>.
+          Fitness here means expected contribution to the next generation, not strength or
+          intelligence.
+        </p>
+        <h3>Read the rules before running</h3>
+        <p>
+          There are 80 creatures, initially all at p = 0.50. Each starts at 0 with food at +3. It
+          gets 12 steps. Reaching food earns one meal and sends it back to 0. There is no wall. A
+          creature with three meals gets four tickets to become a parent. One with none still gets
+          one ticket. Each of 80 new creatures draws a parent independently, with replacement. The
+          old generation is then gone.
+        </p>
+        <p>
+          With mutation enabled, a child has a 20% chance of adding 0.1 to p and a 20% chance of
+          subtracting 0.1. Values stop at 0 and 1. With selection disabled, all parents get one
+          ticket regardless of food. This allows <b>drift</b>: accidental changes due to random
+          sampling.
+        </p>
+        <div class="lab">
+          <small>Experiment 02 / 80 virtual foragers</small>
+          <h3>Will the population adapt?</h3>
+          <label
+            >Repeatable random seed
+            <select id="seed" onchange="restart()">
+              <option>17</option>
+              <option>42</option>
+              <option>91</option>
+              <option>135</option>
+              <option>706</option>
+            </select></label
+          >
+          <p>
+            <label><input type="checkbox" id="mut" checked="" /> Mutation</label> &nbsp;
+            <label><input type="checkbox" id="sel" checked="" /> Selection</label> &nbsp;
+            <label><input type="checkbox" id="rev" /> Reversed motors</label>
+          </p>
+          <button onclick="run(1)">+1 generation</button
+          ><button onclick="run(25)">+25 generations</button
+          ><button onclick="restart()">Reset population</button
+          ><output id="stats" aria-live="polite"></output
+          ><label>Inherited p · population count</label>
+          <div id="bars"></div>
+          <p>
+            Each bar shows a share of all 80. Settings apply to the next generation. Reset keeps the
+            switches and restarts the selected seed.
+          </p>
+        </div>
+        <script>
+          const $ = (s) => document.getElementById(s);
+          let seed, pop, g, meals;
+          function rand() {
+            seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+            return seed / 4294967296;
+          }
+          function forage(gene) {
+            let x = 0,
+              food = 0;
+            for (let step = 0; step < 12; step++) {
+              let sensor = Math.sign(3 - x);
+              let command = rand() < gene / 10 ? sensor : -sensor;
+              x += $("rev").checked ? -command : command;
+              if (x === 3) {
+                food++;
+                x = 0;
+              }
+            }
+            return food;
+          }
+          function restart() {
+            seed = +$("seed").value;
+            pop = Array(80).fill(5);
+            g = 0;
+            meals = null;
+            show();
+          }
+          function run(n) {
+            while (n--) {
+              let tickets = [];
+              meals = 0;
+              for (let gene of pop) {
+                let f = forage(gene);
+                meals += f;
+                for (let j = 0; j <= ($("sel").checked ? f : 0); j++) tickets.push(gene);
+              }
+              pop = pop.map(() => {
+                let copy = tickets[Math.floor(rand() * tickets.length)],
+                  r = rand();
+                let delta = r < 0.2 ? -1 : r < 0.4 ? 1 : 0;
+                return Math.max(0, Math.min(10, copy + ($("mut").checked ? delta : 0)));
+              });
+              g++;
+            }
+            show();
+          }
+          function show() {
+            let avg = pop.reduce((a, b) => a + b, 0) / 800;
+            $("stats").textContent =
+              `Generation ${g} · mean p = ${avg.toFixed(3)}\nMeals per parent in last round: ${meals === null ? "—" : (meals / 80).toFixed(2)} of 4`;
+            $("bars").innerHTML = Array.from({ length: 11 }, (_, i) => {
+              let n = pop.filter((a) => a === i).length;
+              return `<div style="display:grid;grid-template-columns:45px auto 32px;gap:10px;font:14px monospace">${(i / 10).toFixed(1)}<div class="bar"><i style="width:${n * 1.25}%"></i></div>${n}</div>`;
+            }).join("");
+          }
+          restart();
+        </script>
+        <h3>Three tests that could prove you wrong</h3>
+        <p>
+          <b>A · No variation.</b> Reset with normal motors, selection on and mutation off. Predict
+          the mean p after 25 generations. Even if some parents get lucky, every parent has the same
+          gene. If the mean changes, something is wrong with the program.
+        </p>
+        <p>
+          <b>B · Selection versus luck.</b> Turn mutation on. Reset and run 25 generations with
+          selection, then reset and run 25 without. Record both means for each seed. A seed is a
+          starting number for a repeatable stream of random choices. Using the same seed for each
+          pair makes comparisons easier to reproduce.
+        </p>
+        <p>
+          <b>C · Change the body.</b> Reset with selection and mutation on, normal motors. Run 25
+          generations. Reverse the motors without resetting. Advance one generation and record meals
+          per parent, then advance another 25. Did the population recover? Inspect the bars: two
+          groups at opposite extremes can have the same mean as one group in the middle.
+        </p>
+        <details>
+          <summary>Why might p never settle at precisely 1 with normal motors?</summary>
+          Mutation keeps producing lower values, even from parents at 1. Selection is also noisy:
+          parents with fewer meals still have tickets. A high average is a trend, not a guarantee of
+          perfection.
+        </details>
+        <aside>
+          <b>Read the display carefully.</b> Meals describe the parents that just acted. The
+          histogram describes their children, who have not acted yet. Do not claim a child learned
+          from its own meals. There is no within-life learning code here.
+        </aside>
+        <h3>One generation by hand</h3>
+        <p>
+          There are two parents, P and Q. P finds two meals, Q finds none. They receive three
+          tickets and one ticket respectively. Each child has a 3/4 chance of copying P before
+          mutation. The expected number of P copies in a new population of two is 2 × 3/4 = 1.5. No
+          child is half a creature. The average describes what happens over many repetitions.
+        </p>
+        <p>
+          If the two draws are independent, the chance of getting two Q copies is 1/4 × 1/4 = 1/16.
+          A useful trait can disappear by bad luck, especially in a small population.
+        </p>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >05.1 &nbsp; One parent gets 4 tickets and all others together get 16. What percentage
+            chance does this parent have per draw?</b
+          >
+          <form class="answer" data-key="20">
+            <input
+              aria-label="Answer for 05.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Include its own tickets in the total.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            4 ÷ (4 + 16) × 100 = 20%.
+          </details>
+        </article>
+        <article>
+          <b
+            >05.2 &nbsp; With mutation enabled and p already at 1, does a mutation attempt always
+            change the value?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            Examine the upper boundary.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            An attempted increase stops at 1. Only a decrease changes the value there. The chance of
+            an actual change is 20%, not 40%.
+          </details>
+        </article>
+        <article>
+          <b>05.3 &nbsp; How can an easy environment make evolution hard to detect?</b>
+          <details>
+            <summary>Hint</summary>
+            Suppose everyone eats four meals.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Everyone receives the same number of tickets. Mutation and random sampling can still
+            change the population, but meals do not favour one gene over another.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="ecology" class="chapter">
+        <b class="label">Chapter 06 / Resources and limits</b>
+        <h2>Why can’t a population double forever?</h2>
+        <p>
+          The forager lab fixes the population at 80. That is a design choice, not a result of food
+          scarcity. To study competition for limited resources, build a model in which the number of
+          creatures can change.
+        </p>
+        <p>
+          Imagine a digital pond containing ten creatures. Each consumes one energy token per turn.
+          The pond supplies 30 tokens per turn. With perfect sharing, 30 creatures could just meet
+          basic costs. Reproduction, unequal access and repairs can lower the sustainable number.
+          Call an estimated long-run support level K, the carrying capacity.
+        </p>
+        <h3>A simple growth model</h3>
+        <div class="math">
+          <strong>Change = r × N × (1 − N/K)</strong>
+          <div>
+            N is current population, r is a growth setting per turn, and the last bracket reduces
+            growth as the pond fills. Next population is N plus this change.
+          </div>
+        </div>
+        <p>
+          With r = 0.4, N = 10 and K = 50, the change is 0.4 × 10 × (1 − 0.2) = 3.2. The new
+          estimate is 13.2. A fraction is fine for an average across worlds. If you want individual
+          creatures, use explicit birth events instead of silently rounding down each turn.
+        </p>
+        <p>
+          At N = K the change is zero. Above K it becomes negative. This particular update is a
+          rough model, not a law: a very large population or growth setting can even produce
+          impossible negative counts. If that happens, check the assumptions and time step before
+          patching the answer.
+        </p>
+        <h3>Cooperation or a programming accident?</h3>
+        <p>
+          Suppose creatures can leave food for others. If the first creature in a list always eats
+          before all others, list order may determine survival. Compare an unchanged world with one
+          whose turn order is shuffled each round. Use the same starting locations. Check whether
+          apparent cooperation survives the change.
+        </p>
+        <aside>
+          <b>Try it · </b>Draw a world with two agents, one token between them and identical
+          movement rules. Try simultaneous claims, then first-come-first-served. Specify a fair tie
+          rule and explain who pays for failed attempts.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b>06.1 &nbsp; For r = 0.5, N = 20 and K = 40, what is the next population estimate?</b>
+          <form class="answer" data-key="25">
+            <input
+              aria-label="Answer for 06.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Remember to add the change to N.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            Change = 0.5 × 20 × 0.5 = 5. Next estimate = 25.
+          </details>
+        </article>
+        <article>
+          <b
+            >06.2 &nbsp; If each creature needs 3 tokens and the world renews 72 per turn, what is
+            the largest population supported by that flow alone?</b
+          >
+          <form class="answer" data-key="24">
+            <input
+              aria-label="Answer for 06.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Divide the flow by the cost per creature.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            72 ÷ 3 = 24 if sharing is perfect and nothing else consumes tokens.
+          </details>
+        </article>
+        <article>
+          <b
+            >06.3 &nbsp; What could cause a crash even when average token production seems
+            sufficient?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            Compare supply timing with demand.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Several empty turns can arrive together. Without storage, an average surplus later
+            cannot save creatures that disappeared earlier.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="learns" class="chapter">
+        <b class="label">Chapter 07 / Learning from rewards</b>
+        <h2>Can one creature improve before it reproduces?</h2>
+        <p>
+          A creature reaches a fork. Blue sometimes gives food; orange sometimes gives more. The
+          creature starts with an estimate for each choice. After trying a path it compares the
+          reward with its prediction. A surprise changes the estimate. No offspring are required.
+        </p>
+        <div class="math">
+          <strong>New estimate = old estimate + α × (reward − old estimate)</strong>
+          <div>
+            The Greek letter α, pronounced alpha, is the learning rate. It controls how much of the
+            surprise to absorb. Here it lies between zero and one.
+          </div>
+        </div>
+        <p>
+          Start blue at 2. A reward of 6 surprises the creature by 4. With α = 0.25 it adds 1,
+          giving 3. If the next reward is 1, surprise is −2. The new estimate becomes 2.5. A reward
+          can be positive but still lower an expectation.
+        </p>
+        <h3>Exploration has a cost</h3>
+        <p>
+          Choosing the highest estimate uses what the agent knows. Trying a less promising option
+          can reveal something new. This is the trade-off between <b>exploitation</b> and
+          <b>exploration</b>. A lucky first reward can keep a greedy agent on the wrong path.
+        </p>
+        <p>
+          Imagine both estimates start at zero. Ties choose blue. Blue always pays 2, orange always
+          pays 5. With α = 1, after one turn the estimates are 2 and 0. The greedy agent will never
+          discover orange. A single forced visit to each path solves this simple world, but not a
+          world where rewards later swap.
+        </p>
+        <h3>What exactly are we rewarding?</h3>
+        <p>
+          If the system gives one point for touching food, a creature may touch the same item
+          repeatedly. If the real goal was to collect different items, the score rewards the wrong
+          thing. Test the highest-scoring strategy yourself. Record a second measure such as
+          distinct items gathered.
+        </p>
+        <aside>
+          <b>Try it · </b>Use a coin to decide whether to try the less familiar path. Before turn
+          six, swap the payouts. Compare ten-turn totals with a controller that always chooses its
+          current favourite. Write down every coin flip so a friend can replay it.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >07.1 &nbsp; An estimate of 8 receives reward 2. With α = 0.5 what is the new
+            estimate?</b
+          >
+          <form class="answer" data-key="5">
+            <input
+              aria-label="Answer for 07.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Move halfway from your guess to the observation.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            8 + 0.5 × (2 − 8) = 5.
+          </details>
+        </article>
+        <article>
+          <b
+            >07.2 &nbsp; The agent chooses randomly on 20% of turns, picking either path equally.
+            Otherwise it chooses blue. What percentage of all choices are orange on average?</b
+          >
+          <form class="answer" data-key="10">
+            <input
+              aria-label="Answer for 07.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Only the random branch can pick orange.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            0.20 × 0.50 = 0.10, or 10%. Random exploration can pick blue too.
+          </details>
+        </article>
+        <article>
+          <b>07.3 &nbsp; Does a lower learning rate always improve a creature?</b>
+          <details>
+            <summary>Hint</summary>
+            Compare a stable world with a changing one.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Small updates smooth out noise in a stable world but can leave the agent trusting
+            outdated estimates after the world changes.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="s5" class="chapter">
+        <b class="label">Chapter 08 / Memory in action</b>
+        <h2>Give one creature a memory</h2>
+
+        <p>
+          Your next project is a creature that can cope with a motor reversal
+          <em>within one lifetime</em>. Use a fixed food target at +3. Give the creature one extra
+          sensor: after moving, it can tell whether its distance to food decreased. Make this sensor
+          available to both versions so that memory is the difference you are testing.
+        </p>
+        <pre>
+Start with mode = normal.
+For each step:
+  Measure old distance from food.
+  Read direction. Reverse it if mode is reversed.
+  Move through the actual motors.
+  Measure new distance BEFORE resetting for a meal.
+  If farther away, switch mode.
+  If at food, count a meal and return to zero.</pre>
+        <p>
+          <b>Trace it:</b> with reversed motors, the first move goes from 0 to −1. Distance grows
+          from 3 to 4. The controller switches mode, then the next four moves take it to 0, 1, 2, 3.
+          A normal controller that never switches would keep going left.
+        </p>
+        <p><b>Step 1:</b> trace both policies on paper.</p>
+        <p>
+          <b>Step 2:</b> find <code>forage</code> in a copy of the file. Replace its random choice
+          of direction with your rule, keeping mode outside the step loop but inside the function.
+          Disable mutation and selection; the p chart is now irrelevant. Compare meals for 12 steps
+          with and without the mode change.
+        </p>
+        <p>
+          <b>Step 3:</b> make the distance sensor give the opposite verdict on one in ten steps. Try
+          waiting for two consecutive failures before switching.
+        </p>
+        <p>
+          <b>Step 4:</b> run both versions with the same five seeds, plot meals for each version and
+          explain a case where memory was a disadvantage. Publish the rules and your negative
+          results, too.
+        </p>
+        <p>
+          For deeper work, learn loops and functions in JavaScript, then probability and feedback
+          control. You can connect this project to Mnemosyne by storing a cue, or to Exodus by
+          turning meals into opportunities to recharge a virtual probe.
+        </p>
+        <h3>One bit can change the future</h3>
+        <p>
+          The controller remembers whether to reverse the next command. There are only two
+          possibilities, so this memory takes one <b>bit</b>. The controller is a finite-state
+          machine: a finite list of modes, with rules for moving between them. A transition table
+          makes the hidden assumptions easier to spot.
+        </p>
+        <pre>
+Mode now    Last move helped?    Next mode
+normal      yes                  normal
+normal      no                   reverse
+reverse     yes                  reverse
+reverse     no                   normal</pre>
+        <p>
+          To wait for two failures in a row, you must also remember whether the last move failed.
+          There are now four combinations: normal or reverse, each with or without a warning. Decide
+          what happens to the warning after success or after a switch. Leaving it set by mistake
+          will change the policy.
+        </p>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b>08.1 &nbsp; How many combinations do three independent on/off memory bits allow?</b>
+          <form class="answer" data-key="8">
+            <input
+              aria-label="Answer for 08.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Each bit doubles the number of states.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            2 × 2 × 2 = 8. That is an upper limit on reachable combinations, not a guarantee the
+            controller uses all of them.
+          </details>
+        </article>
+        <article>
+          <b>08.2 &nbsp; Why measure progress before sending a successful creature back to zero?</b>
+          <details>
+            <summary>Hint</summary>
+            What would the distance become after collecting food?
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            A reset would look like a sudden jump away from food. The controller could reverse its
+            motors right after a correct move.
+          </details>
+        </article>
+        <article>
+          <b
+            >08.3 &nbsp; What should happen when the warning flag is set and the next move helps?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            Read “two consecutive failures” carefully.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Clear the warning and keep the mode. A failure after this success starts a new streak.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="networks" class="chapter">
+        <b class="label">Chapter 09 / Neural controllers</b>
+        <h2>Can a tiny network learn a decision?</h2>
+        <p>
+          Your first controllers had rules that you wrote directly. A different approach is to let
+          examples change numerical weights. Suppose a creature sees two binary signals: food nearby
+          (F) and a blocked path (B). It should move only when food is near and the path is clear.
+        </p>
+        <div class="math">
+          <strong>Score = wF × F + wB × B + bias</strong>
+          <div>
+            The two w values are weights, not products of letters. The bias is a constant added
+            every time. Output 1 for a score above 0; otherwise output 0.
+          </div>
+        </div>
+        <p>
+          Weights 2 and −3 with bias −1 work. For food and no block the score is 2 − 0 − 1 = 1. With
+          both signals on it is 2 − 3 − 1 = −2. A negative weight can say “stop” strongly enough to
+          override a positive signal.
+        </p>
+        <h3>Learn from a wrong answer</h3>
+        <p>
+          Start both weights and bias at zero. The desired answer for F = 1 and B = 0 is 1, but the
+          controller says 0. Error is desired minus actual, so the error is +1. With learning rate
+          1, change each weight by error times its input, and add the error to the bias. Now the
+          food weight is 1, the block weight is 0 and bias is 1.
+        </p>
+        <p>
+          It now moves even when both inputs are off. Correct that example: the error is −1, so
+          neither zero input changes a weight but bias drops back to zero. Revisit earlier examples
+          after every round. This is a <b>perceptron</b>, one of the simplest trainable decision
+          rules.
+        </p>
+        <h3>When one unit is not enough</h3>
+        <p>
+          Imagine a new rule: move if exactly one of two lights is on. Both off must give a
+          nonpositive bias. Each light on its own must overcome that bias. Turning on both would
+          then also give a positive result. That contradicts the requested rule. This is the XOR
+          problem. You can solve it by combining intermediate decisions: “at least one on” and “not
+          both on”, then require both decisions to be true.
+        </p>
+        <aside>
+          <b>Try it · </b>Write all four input pairs. Check the food controller with the original
+          weights, then write the two intermediate outputs for XOR. Explain the difference between
+          changing weights and adding a layer.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >09.1 &nbsp; Use food weight 2, block weight −3, bias −1. What score does a blocked path
+            with no food give?</b
+          >
+          <form class="answer" data-key="-4">
+            <input
+              aria-label="Answer for 09.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            The food input is zero.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            2 × 0 − 3 × 1 − 1 = −4. The output is 0, but the score is −4.
+          </details>
+        </article>
+        <article>
+          <b
+            >09.2 &nbsp; If a weight starts at 2, the input is 1, the error is −1 and the learning
+            rate is 0.5, what is the new weight?</b
+          >
+          <form class="answer" data-key="1.5">
+            <input
+              aria-label="Answer for 09.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Add learning rate × error × input.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            2 + 0.5 × (−1) × 1 = 1.5.
+          </details>
+        </article>
+        <article>
+          <b>09.3 &nbsp; Why test all four cases again after changing one weight?</b>
+          <details>
+            <summary>Hint</summary>
+            A weight appears in more than one calculation.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Fixing a blocked path may damage a previously correct decision. Training accuracy on
+            just the latest example hides that.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="s4" class="chapter">
+        <b class="label">Chapter 10 / Machine consciousness</b>
+        <h2>Could anything be happening on the inside?</h2>
+
+        <p>
+          The foragers behave as if they want food. You can explain every movement by reading a
+          handful of rules. If you add a line that prints “I am hungry” when meals are zero, what
+          new evidence do you have? You have evidence that the reporting rule works.
+        </p>
+        <p>
+          <b>Intelligence:</b> Can the creature solve a problem, like finding a new route to food?
+        </p>
+        <p><b>Agency:</b> Can it choose actions to reach a goal?</p>
+        <p>
+          <b>Phenomenal consciousness:</b> Does it actually feel anything, like hunger? Watching it
+          find food can help answer the first two questions, but leaves the third open.
+        </p>
+        <p>
+          Researchers have proposed looking for mechanisms suggested by theories of consciousness.
+          The theories disagree; their indicators are evidence to debate, not a certified
+          consciousness detector. <a href="https://arxiv.org/abs/2308.08708">[4]</a> Here are three
+          deliberately simplified examples.
+        </p>
+        <h3>Look for a mechanism, then remove it</h3>
+        <p>
+          <b>Recurrent processing:</b> imagine trying to read a blurry sign. Your first guess about
+          the word might help you recognise a letter. That is the idea behind feedback: a later
+          guess can change how the system reads the original input. Test whether this helps more
+          than giving a model the same amount of computing time without feedback. An improvement may
+          show useful signal processing, not experience.
+        </p>
+        <p>
+          <b>Global workspace:</b> think of a noticeboard that different parts of a program can
+          read. Post a message like “food on the left” for the parts that steer, remember and report
+          what happened. Disconnect it from navigation alone. Does the creature still report the cue
+          but turn the wrong way? That tests information sharing.
+        </p>
+        <p>
+          <b>Higher-order accounts:</b> the creature might have a belief about its own judgement,
+          such as “I think food is on the left, but I might be wrong.” Ask it to estimate how
+          reliable its direction judgement is. When it claims 70% confidence, is it correct around
+          70 times in 100 comparable trials? A good match is called calibration. A simple statistics
+          program can be calibrated too.
+        </p>
+        <details>
+          <summary>Would a forager with feedback automatically satisfy a recurrent theory?</summary>
+          No. A loop through the outside world is not necessarily feedback within a perceptual
+          system. The location and function of a loop matter. Even a match to one proposed indicator
+          would leave the theory itself open to challenge.
+        </details>
+        <p>
+          Avoid two shortcuts: “it speaks, therefore it feels” and “it is software, therefore it
+          cannot feel”. If future designs give serious reasons for concern about welfare, pause and
+          seek independent ethical review. There is no need to simulate suffering to study
+          navigation.
+        </p>
+        <h3>Evidence that could change your mind</h3>
+        <p>
+          Suppose a program prints an uncertainty estimate before every turn. Does it really use
+          that estimate? Hide the printed number while leaving internal calculations alone. Then do
+          the reverse: keep printing it but remove it from the decision process. Compare how often
+          the agent requests another look when the direction is unclear.
+        </p>
+        <p>
+          This removal experiment is called an <b>ablation</b>. If performance changes, the removed
+          part mattered for that task. If it does not, there might be a backup path. Neither result
+          by itself answers whether the system feels anything.
+        </p>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >10.1 &nbsp; An agent says “80% sure” on 50 trials. If exactly calibrated on that group,
+            how many should be correct?</b
+          >
+          <form class="answer" data-key="40">
+            <input
+              aria-label="Answer for 10.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Convert percent to a fraction.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            0.8 × 50 = 40. Real samples fluctuate; one group alone is weak evidence.
+          </details>
+        </article>
+        <article>
+          <b>10.2 &nbsp; Could a poorly performing agent still be well calibrated?</b>
+          <details>
+            <summary>Hint</summary>
+            Think of a coin flip.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Yes. On balanced binary guesses, an agent that consistently reports 50% confidence and
+            gets half right may be calibrated but not very useful.
+          </details>
+        </article>
+        <article>
+          <b
+            >10.3 &nbsp; Why would removing a shared message be hard to interpret if you also halved
+            the available computation?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            Which change caused the effect?
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            The performance loss could be due to less computation. Compare with a control using the
+            same amount of computation but no shared message.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="audit" class="chapter">
+        <b class="label">Chapter 11 / Reliable experiments</b>
+        <h2>Did the better creature just get lucky?</h2>
+        <p>
+          Two researchers run the same simulator and get different winners. One tests normal motors
+          only. The other reverses the motors on half the tests. Their answers might both be right
+          for their chosen worlds. Write down what counts as a fair test before looking at scores.
+        </p>
+        <p>
+          Use the same five worlds for both controllers. That creates <b>paired</b> observations.
+          Subtract the old score from the new score inside each pair. The following invented counts
+          are total meals across a group of animals, not meals for a single 12-step animal.
+        </p>
+        <pre>
+World             A    B    C    D    E
+Old controller    8    4    7    9    2
+New controller    9    6    7    8   10
+Difference       +1   +2    0   −1   +8</pre>
+        <div class="math">
+          <strong>Mean improvement = sum of differences ÷ number of pairs</strong>
+          <div>
+            The total improvement is 10 over five worlds, so the average gain is 2 meals. That
+            number hides a big win on world E.
+          </div>
+        </div>
+        <p>
+          Sort the differences: −1, 0, 1, 2, 8. The middle value, or <b>median</b>, is 1. The new
+          controller won three times, tied once and lost once. An extreme case can be important; do
+          not quietly delete it. Report what changes with and without it and ask what made it
+          different.
+        </p>
+        <h3>Randomness has a history</h3>
+        <p>
+          A seed restarts a stream of choices. If one controller asks for an extra random choice,
+          later choices can shift. For a strict comparison, save the environment’s random events in
+          advance and replay them for both controllers. Generate the controller’s own random choices
+          separately. Use fresh events for the final test.
+        </p>
+        <aside>
+          <b>Try it · </b>Invent a sixth world where the new controller loses badly. Calculate the
+          new average. Decide which conclusion is still defensible and explain why a single showcase
+          run is dangerous.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b>11.1 &nbsp; Without world E, what is the mean paired improvement?</b>
+          <form class="answer" data-key="0.5">
+            <input
+              aria-label="Answer for 11.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Use four differences, not five.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            (1 + 2 + 0 − 1) ÷ 4 = 0.5. The result still favours the new controller on average, but
+            by less.
+          </details>
+        </article>
+        <article>
+          <b
+            >11.2 &nbsp; In what percentage of all five worlds did the new controller strictly
+            win?</b
+          >
+          <form class="answer" data-key="60">
+            <input
+              aria-label="Answer for 11.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Do not count the tie as a win.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            Three wins divided by five trials = 60%.
+          </details>
+        </article>
+        <article>
+          <b
+            >11.3 &nbsp; Why not pick the most impressive seed for a final demonstration and call it
+            typical?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            How was the example selected?
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Selection depended on success. A demo can illustrate a behaviour, but a claim about
+            typical performance needs a declared set of tests and all their outcomes.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="final" class="chapter">
+        <b class="label">Chapter 12 / Final investigation</b>
+        <h2>Design a creature that survives a misleading signal</h2>
+        <p>
+          Your task is to compare a quick-switching controller with a cautious one. Quick switches
+          mode after one reported failure. Cautious waits for two in a row, then clears its warning.
+          Both start at position zero in normal mode. Food is at +3, and you reset position to zero
+          after every meal without resetting memory.
+        </p>
+        <p>
+          Use the four trials below. The motors stay in the stated orientation for all 12 steps. A
+          false report means the sensor tells the opposite of what really happened. The error
+          happens after movement and before resetting position. Never use the actual motor
+          orientation directly in the controller.
+        </p>
+        <pre>
+Trial   Motors     False reports on steps
+A       normal     none
+B       reversed   none
+C       normal     2, 6, 10
+D       reversed   3, 7, 11</pre>
+        <h3>Check one trace before comparing</h3>
+        <p>
+          On B, Quick moves to −1 on step 1, changes mode and reaches food on step 5. Its later
+          meals are on steps 8 and 11. Cautious moves to −1 then −2 before changing mode. Its first
+          meal is on step 7 and the next on step 10. This is the cost of waiting when reports are
+          reliable.
+        </p>
+        <p>
+          On C, Cautious never sees two failures together and takes a meal every three steps. Quick
+          reverses on each bad report, then spends a step moving away before switching back. Noise
+          changes which design you prefer.
+        </p>
+        <aside>
+          <b>Try it · </b>Record step, position before reset, reported result, next mode, warning
+          and meals. Hand in a table for all four trials. Add a fifth test with two bad reports in a
+          row, predict the winner and then run it. Explain whether your answer concerns learning,
+          evolution or experience.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b>12.1 &nbsp; How many meals does Quick get in trial C?</b>
+          <form class="answer" data-key="2">
+            <input
+              aria-label="Answer for 12.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            It takes a wrong step at 3, 7 and 11. Count only exact arrivals.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            Positions before each reset: 1, 2, 1, 2, 3, 1, 0, 1, 2, 3, −1, 0. Meals arrive on steps
+            5 and 10.
+          </details>
+        </article>
+        <article>
+          <b
+            >12.2 &nbsp; Compare the full four-trial results. Which design should you take into a
+            noisy world?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            For D, the first false report arrives after Cautious has already switched.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Quick scores 4, 3, 2, 1. Cautious scores 4, 2, 4, 2. Cautious wins both noisy cases
+            here, but Quick adapts sooner on clean reversed motors. Test more noise patterns before
+            generalising.
+          </details>
+        </article>
+        <article>
+          <b>12.3 &nbsp; Would the winning controller have evolved during these trials?</b>
+          <details>
+            <summary>Hint</summary>
+            Look for reproduction and inherited variation.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            No. A mode changes within a lifetime. There is no population turnover here. The task
+            also provides no test of subjective experience.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="workshop">
+        <b class="label">Optional workshop</b>
+        <h2>Your first code edit</h2>
+        <p>
+          Make a copy of this file. Open the copy in a plain-text editor, not a word processor. The
+          HTML describes the page, the CSS inside &lt;style&gt; controls its appearance and the
+          JavaScript inside &lt;script&gt; runs the experiment. Find the script by searching for
+          <code>function </code>.
+        </p>
+        <pre>
+let points = 0;
+for (let i = 0; i &lt; 3; i++) {
+  points += 2;
+}</pre>
+        <p>
+          <code>let</code> creates a named value. The loop starts its counter at 0, runs while the
+          counter is below 3, and adds one to the counter after each turn. So
+          <code>points</code> goes 0 → 2 → 4 → 6. A <code>function</code> groups instructions under
+          a name; <code>return</code> hands back an answer. The symbol <code>*</code> means
+          multiply.
+        </p>
+        <aside>
+          <b>Try one change.</b> In forage, change step &lt; 12 to step &lt; 9. Now a perfect
+          forager has time for only three meals. Update the display label “of 4” and the rules too.
+          The genes run from 0 to 10 in the code, so dividing by 10 gives p.
+        </aside>
+        <p>
+          Save, open the copy in your browser and check your prediction. If the display goes blank,
+          undo the change and reload. Keep the original as your comparison. For more practice, try
+          <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
+            >MDN’s JavaScript lessons</a
+          >.
+        </p>
+      </section>
+      <section id="terms">
+        <b class="label">Quick reference</b>
+        <h2>Glossary</h2>
+        <dl>
+          <dt><a href="#s4">Ablation · 10</a></dt>
+          <dd>Disabling a part of a system to test what difference it makes.</dd>
+          <dt><a href="#networks">Bias · 09</a></dt>
+          <dd>A constant that shifts a decision score even when inputs are zero.</dd>
+          <dt><a href="#s4">Calibration · 10</a></dt>
+          <dd>Agreement between stated confidence and observed success across comparable cases.</dd>
+          <dt><a href="#ecology">Carrying capacity · 06</a></dt>
+          <dd>A population size an environment can support under stated assumptions.</dd>
+          <dt><a href="#s1">Cellular automaton · 01</a></dt>
+          <dd>A grid whose sites change according to local rules.</dd>
+          <dt><a href="#s3">Drift · 05</a></dt>
+          <dd>Chance changes in inherited traits due to random sampling.</dd>
+          <dt><a href="#s2">Embodiment · 03</a></dt>
+          <dd>How a body’s sensors and movements shape what its controller can do.</dd>
+          <dt><a href="#patterns">Emergence · 02</a></dt>
+          <dd>A large-scale pattern produced by interactions among smaller parts.</dd>
+          <dt><a href="#control">Feedback · 04</a></dt>
+          <dd>Using the effects of past actions to guide the next action.</dd>
+          <dt><a href="#s5">Finite-state machine · 08</a></dt>
+          <dd>A controller with named modes and rules for switching between them.</dd>
+          <dt><a href="#s3">Fitness · 05</a></dt>
+          <dd>Expected contribution to later generations under particular conditions.</dd>
+          <dt><a href="#control">Gain · 04</a></dt>
+          <dd>The multiplier that turns a measured error into a command.</dd>
+          <dt><a href="#learns">Learning rate · 07</a></dt>
+          <dd>The fraction of a prediction error used to change an estimate.</dd>
+          <dt><a href="#audit">Median · 11</a></dt>
+          <dd>Middle value after sorting, or the average of the middle two for an even count.</dd>
+          <dt><a href="#final">Noise · 12</a></dt>
+          <dd>Unwanted variation or error in a signal.</dd>
+          <dt><a href="#audit">Paired test · 11</a></dt>
+          <dd>Comparing two methods in matching situations and looking at their differences.</dd>
+          <dt><a href="#networks">Perceptron · 09</a></dt>
+          <dd>A trainable rule that decides using a weighted sum and a cutoff.</dd>
+          <dt><a href="#patterns">Period · 02</a></dt>
+          <dd>How many steps it takes for the same state to return for the first time.</dd>
+          <dt><a href="#s2">Policy · 03</a></dt>
+          <dd>A rule for choosing an action based on what the agent knows.</dd>
+          <dt><a href="#ecology">Resource budget · 06</a></dt>
+          <dd>An account of what enters, what is used and what remains.</dd>
+          <dt><a href="#learns">Reward · 07</a></dt>
+          <dd>A number the designer uses to tell an agent how an outcome scored.</dd>
+          <dt><a href="#final">Robustness · 12</a></dt>
+          <dd>Keeping useful performance when conditions change or inputs are imperfect.</dd>
+          <dt><a href="#s1">State · 01</a></dt>
+          <dd>The information a model keeps about what is true now.</dd>
+          <dt><a href="#s5">Transition · 08</a></dt>
+          <dd>A move from one state to the next, possibly back to the same state.</dd>
+        </dl>
+        <a href="#contents">Contents ↑</a>
+      </section>
+      <section id="refs">
+        <b class="label">Reading trail</b>
+        <h2>Follow the evidence</h2>
+        <ol>
+          <li>
+            <a href="https://golly.sourceforge.io/">Golly · Cellular automata simulator</a> —
+            Explore patterns beyond the blinker.
+          </li>
+          <li>
+            <a href="https://doi.org/10.1126/science.1145803"
+              >Pfeifer, Lungarella &amp; Iida · Self-organization, embodiment, and biologically
+              inspired robotics (2007)</a
+            >
+            — Look for ways physical form can simplify control.
+          </li>
+          <li>
+            <a href="https://www.nature.com/articles/nature01568"
+              >Lenski et al. · The evolutionary origin of complex features (2003)</a
+            >
+            — Compare their evolving programs with our one-number creatures.
+          </li>
+          <li>
+            <a href="https://arxiv.org/abs/2308.08708"
+              >Butlin et al. · Consciousness in Artificial Intelligence (2023)</a
+            >
+            — A theoretical report, not a consensus test. Read the summary and choose one indicator
+            to critique.
+          </li>
+        </ol>
+        <h3>Go deeper</h3>
+        <p>
+          <a
+            href="https://www.nature.com/scitable/knowledge/library/population-limiting-factors-17059572/"
+            >Nature Education · Population limiting factors</a
+          >
+          — look for the assumptions behind carrying capacity.
+        </p>
+        <p>
+          <a href="http://incompleteideas.net/book/the-book-2nd.html"
+            >Sutton and Barto · Reinforcement Learning</a
+          >
+          — chapter 2 explains the reward-estimate problem.
+        </p>
+        <p>
+          <a href="https://neuralnetworksanddeeplearning.com/chap1.html"
+            >Nielsen · Neural Networks and Deep Learning</a
+          >
+          — compare perceptrons and networks of many units.
+        </p>
+        <p>
+          <a href="https://fbsbook.org/">Åström and Murray · Feedback Systems</a> — start with the
+          first chapter’s examples of control.
+        </p>
+      </section>
+      <footer>
+        Project Genesis • December 2026 &nbsp; / &nbsp; <a href="#">Back to top ↑</a><br />To
+        inspect the experiment, open this file in a text editor and find &lt;script&gt;. Edit a
+        copy, save it as .html and reload it in a browser. Reloading resets the lab; record your
+        results separately.
+      </footer>
+      <script>
+        (() => {
+          const sections = [...document.querySelectorAll(".chapter")],
+            key = "masterbook2",
+            get = (id) => document.getElementById(id);
+          let state = { done: [], mark: null },
+            available = true;
+          try {
+            let stored = JSON.parse(localStorage.getItem(key));
+            if (Array.isArray(stored?.done)) state = stored;
+            localStorage.setItem(key, JSON.stringify(state));
+          } catch {
+            available = false;
+          }
+          function refresh() {
+            try {
+              if (available) localStorage.setItem(key, JSON.stringify(state));
+            } catch {
+              available = false;
+            }
+            get("progress").textContent =
+              `${sections.filter((s) => state.done.includes(s.id)).length} / ${sections.length} chapters marked complete · ${available ? "Saved in this browser" : "Session only — storage unavailable"}`;
+            get("saved").replaceChildren();
+            for (const s of sections) {
+              let done = state.done.includes(s.id),
+                marked = state.mark === s.id;
+              s.querySelector(".finish input").checked = done;
+              s.querySelector(".finish button").textContent = marked
+                ? "Clear bookmark"
+                : "Bookmark";
+              let link = document.querySelector(`nav a[href="#${s.id}"]`);
+              link.querySelector("span").textContent =
+                (done ? "✓ " : "") + s.querySelector("b.label").textContent.slice(8, 10);
+              if (marked) {
+                let a = document.createElement("a");
+                a.href = "#" + s.id;
+                a.textContent = "Resume → " + link.textContent;
+                get("saved").append(a);
+              }
+            }
+          }
+          for (const s of sections) {
+            s.querySelector(".finish input").onchange = (e) => {
+              state.done = state.done.filter((v) => v !== s.id);
+              if (e.target.checked) state.done.push(s.id);
+              refresh();
+            };
+            s.querySelector(".finish button").onclick = () => {
+              state.mark = state.mark === s.id ? null : s.id;
+              refresh();
+            };
+          }
+          refresh();
+          for (const form of document.querySelectorAll(".answer")) {
+            let field = form.querySelector("input"),
+              out = form.querySelector("output");
+            field.oninput = () => (out.textContent = "");
+            form.onsubmit = (e) => {
+              e.preventDefault();
+              let t = field.value.trim().replace("−", "-"),
+                [target, tol = 0] = form.dataset.key.split(",").map(Number),
+                valid = /^[+-]?(?:\d*\.)?\d+(?:e[+-]?\d+)?$/i.test(t),
+                pass = valid && Math.abs(Number(t) - target) <= tol + 1e-10;
+              out.classList.toggle("bad", !pass);
+              out.textContent = !valid
+                ? "Use a number, without units. Example: 0.25"
+                : pass
+                  ? "Correct. Can you explain each step?"
+                  : "Not yet. Check the units and try the hint.";
+            };
+          }
+          let closed = [];
+          addEventListener("beforeprint", () => {
+            closed = [...document.querySelectorAll("details:not([open])")];
+            closed.forEach((el) => (el.open = true));
+          });
+          addEventListener("afterprint", () => closed.forEach((el) => (el.open = false)));
+        })();
+      </script>
+    </main>
+  </body>
+</html>
