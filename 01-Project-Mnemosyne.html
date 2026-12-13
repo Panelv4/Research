@@ -1,0 +1,2595 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Project Mnemosyne • Masterbook 1</title>
+    <style>
+      :root {
+        --c: #82e2dc;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        background: #f8f7f0;
+        color: #152e37;
+        font:
+          18px/1.64 system-ui,
+          sans-serif;
+      }
+      header,
+      .lab {
+        background: #102431;
+        color: #f8f7f0;
+      }
+      main,
+      nav,
+      .head {
+        max-width: 840px;
+        margin: auto;
+        padding: 0 6%;
+      }
+      @media (min-width: 950px) {
+        main,
+        nav,
+        .head {
+          padding: 0 40px;
+        }
+      }
+      .head {
+        display: flex;
+        align-items: center;
+        padding-block: 42px;
+        gap: 10px;
+      }
+      .head div {
+        flex: 1;
+      }
+      svg {
+        width: 31%;
+        color: var(--c);
+      }
+      small,
+      b.label,
+      nav,
+      label,
+      button,
+      output {
+        font: bold 14px/1.6 monospace;
+      }
+      small,
+      .label {
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+      }
+      small,
+      output,
+      header b {
+        color: var(--c);
+      }
+      h1,
+      h2 {
+        font:
+          normal clamp(36px, 6vw, 60px)/1.07 Georgia,
+          serif;
+        letter-spacing: -1.5px;
+        margin: 16px 0;
+      }
+      h2 {
+        font-size: clamp(30px, 5vw, 42px);
+      }
+      h3 {
+        font-size: 21px;
+        line-height: 1.35;
+        margin: 28px 0 6px;
+      }
+      p {
+        margin: 10px 0 17px;
+      }
+      nav {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-block: 18px;
+        border-bottom: 1px solid #bcc7c6;
+      }
+      a {
+        color: #006660;
+        text-underline-offset: 4px;
+      }
+      section {
+        margin: 42px 0;
+      }
+      .label {
+        color: #50686e;
+      }
+      aside,
+      details {
+        background: #e6ede8;
+        padding: 15px 21px;
+        border-left: 4px solid #227971;
+        margin: 20px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .lab {
+        padding: 24px;
+        border-radius: 12px;
+        margin: 28px 0;
+      }
+      .lab h3 {
+        margin-top: 4px;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: var(--c);
+        color: #102431;
+        padding: 9px 16px;
+        border-radius: 5px;
+        margin: 5px 6px 5px 0;
+      }
+      input[type="range"] {
+        display: block;
+        width: 100%;
+        accent-color: var(--c);
+      }
+      output {
+        display: block;
+        font-size: 16px;
+        margin: 16px 0;
+        white-space: pre-wrap;
+      }
+      pre {
+        background: #e5ebe8;
+        padding: 16px;
+        font: 15px/1.6 monospace;
+        overflow: auto;
+      }
+      li {
+        margin: 10px 0;
+      }
+      .row {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        width: 130px;
+        gap: 3px;
+        margin: 8px 0;
+      }
+      .grid > * {
+        background: #37505e;
+        border-radius: 2px;
+        aspect-ratio: 1;
+        margin: 0;
+        padding: 0;
+      }
+      .grid .on {
+        background: var(--c);
+      }
+      .bar {
+        height: 14px;
+        background: #37505e;
+        margin-bottom: 10px;
+      }
+      .bar i {
+        display: block;
+        background: var(--c);
+        height: 100%;
+      }
+      footer {
+        padding: 30px 0;
+        border-top: 1px solid #bcc7c6;
+        font-size: 15px;
+      }
+      @media (max-width: 620px) {
+        .head {
+          display: block;
+          padding-block: 25px;
+        }
+        svg {
+          width: 145px;
+          display: block;
+          margin: auto;
+        }
+        body {
+          font-size: 17px;
+        }
+        .lab {
+          padding: 16px;
+        }
+      }
+      @media print {
+        body {
+          font-size: 11pt;
+        }
+        header,
+        .lab {
+          background: white;
+          color: black;
+        }
+        small,
+        output,
+        header b {
+          color: #145;
+        }
+        svg,
+        nav,
+        button,
+        input {
+          display: none;
+        }
+        details > * {
+          display: block !important;
+        }
+        pre,
+        .lab,
+        aside,
+        h2,
+        h3 {
+          break-inside: avoid;
+        }
+        h2,
+        h3 {
+          break-after: avoid;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+      }
+      nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 18px;
+        padding-block: 26px;
+      }
+      nav span {
+        color: #51696d;
+      }
+      nav a {
+        text-decoration: none;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      .wide {
+        grid-column: 1/-1;
+      }
+      .links,
+      #progress {
+        margin-top: 10px;
+      }
+      .chapter {
+        border-top: 2px solid #9fb8b7;
+        padding-top: 30px;
+        scroll-margin-top: 12px;
+      }
+      h2 {
+        line-height: 1.14;
+      }
+      .math {
+        padding: 14px 18px;
+        background: #153642;
+        color: white;
+        border-radius: 7px;
+        margin: 20px 0;
+        overflow-wrap: anywhere;
+      }
+      .math strong {
+        color: var(--c);
+        font-size: 1.1em;
+      }
+      .math div {
+        margin-top: 6px;
+        font-size: 0.94em;
+      }
+      article {
+        padding: 18px 0;
+        border-top: 1px solid #bfc9c6;
+      }
+      article details {
+        margin: 7px 0;
+        padding: 8px 14px;
+        font-size: 16px;
+      }
+      form input {
+        max-width: 56%;
+        padding: 10px;
+        border: 1px solid #587678;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+      .answer {
+        margin-top: 6px;
+      }
+      .answer output {
+        color: #00584a;
+        margin: 0;
+        white-space: normal;
+      }
+      .answer output.bad {
+        color: #913f13;
+      }
+      .finish {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 15px;
+      }
+      .finish a {
+        margin-left: auto;
+      }
+      .finish label,
+      .finish input {
+        cursor: pointer;
+      }
+      .practice {
+        font: bold 15px monospace;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #006660;
+        margin-top: 38px;
+      }
+      dt {
+        font-weight: bold;
+      }
+      dd {
+        margin: 2px 0 13px;
+      }
+      select {
+        padding: 5px;
+      }
+      pre {
+        line-height: 1.5;
+      }
+      .lab input[type="checkbox"] {
+        width: 17px;
+        height: 17px;
+      }
+      output {
+        overflow-wrap: anywhere;
+      }
+      summary {
+        line-height: 1.45;
+      }
+      .chapter > p {
+        overflow-wrap: anywhere;
+      }
+      button:hover {
+        filter: brightness(0.94);
+      }
+      :focus-visible {
+        outline: 3px solid #d37326;
+        outline-offset: 3px;
+      }
+      @media (max-width: 530px) {
+        nav {
+          font-size: 13px;
+          gap: 10px;
+        }
+        h1 {
+          font-size: 34px;
+        }
+        .finish {
+          gap: 5px;
+        }
+        .grid {
+          width: 110px;
+        }
+      }
+      @media print {
+        .chapter {
+          break-before: page;
+        }
+        nav {
+          display: grid;
+        }
+        .finish,
+        .answer,
+        #progress,
+        #saved {
+          display: none;
+        }
+        article {
+          break-inside: avoid;
+        }
+        pre {
+          white-space: pre-wrap;
+        }
+        details {
+          break-inside: avoid;
+        }
+        .grid button {
+          display: block;
+        }
+        .lab {
+          break-inside: auto;
+        }
+        a {
+          color: inherit;
+        }
+        .math {
+          background: #eee;
+          color: black;
+        }
+        .math strong {
+          color: black;
+        }
+        main {
+          padding: 0;
+        }
+        body {
+          background: white;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="head">
+        <div>
+          <small>Research masterbook / 01 of 03</small>
+          <h1>Project<br />Mnemosyne</h1>
+          <b>What would it take to preserve a mind?</b>
+          <p>
+            Build a network that remembers a shape. Then work out which parts of that network you
+            could lose and still get the memory back.
+          </p>
+        </div>
+        <svg viewBox="0 0 280 240" aria-hidden="true" fill="none" stroke="currentColor">
+          <path d="M140.0 120.0L149.3 110.2" opacity="0.43"></path>
+          <path d="M140.0 120.0L159.0 134.0" opacity="0.43"></path>
+          <path d="M140.0 120.0L172.6 111.5" opacity="0.43"></path>
+          <path d="M140.0 120.0L153.4 155.3" opacity="0.43"></path>
+          <path d="M140.0 120.0L155.8 83.1" opacity="0.43"></path>
+          <path d="M140.0 120.0L183.6 133.2" opacity="0.43"></path>
+          <circle cx="140.0" cy="120.0" r="1" fill="currentColor"></circle>
+          <path d="M149.3 110.2L159.0 134.0" opacity="0.43"></path>
+          <path d="M149.3 110.2L172.6 111.5" opacity="0.43"></path>
+          <path d="M149.3 110.2L153.4 155.3" opacity="0.43"></path>
+          <path d="M149.3 110.2L155.8 83.1" opacity="0.43"></path>
+          <path d="M149.3 110.2L183.6 133.2" opacity="0.43"></path>
+          <path d="M149.3 110.2L182.2 91.4" opacity="0.43"></path>
+          <circle cx="149.3" cy="110.2" r="2" fill="currentColor"></circle>
+          <path d="M120.6 121.6L140.0 120.0" opacity="0.43"></path>
+          <path d="M120.6 121.6L149.3 110.2" opacity="0.43"></path>
+          <path d="M120.6 121.6L159.0 134.0" opacity="0.43"></path>
+          <path d="M120.6 121.6L135.2 93.8" opacity="0.43"></path>
+          <path d="M120.6 121.6L123.5 145.1" opacity="0.43"></path>
+          <path d="M120.6 121.6L153.4 155.3" opacity="0.43"></path>
+          <path d="M120.6 121.6L129.4 166.8" opacity="0.43"></path>
+          <circle cx="120.6" cy="121.6" r="2" fill="currentColor"></circle>
+          <path d="M159.0 134.0L172.6 111.5" opacity="0.43"></path>
+          <path d="M159.0 134.0L183.6 133.2" opacity="0.43"></path>
+          <path d="M159.0 134.0L175.6 160.6" opacity="0.43"></path>
+          <path d="M159.0 134.0L200.0 117.3" opacity="0.43"></path>
+          <path d="M159.0 134.0L198.6 152.3" opacity="0.43"></path>
+          <circle cx="159.0" cy="134.0" r="4" fill="currentColor"></circle>
+          <path d="M135.2 93.8L140.0 120.0" opacity="0.43"></path>
+          <path d="M135.2 93.8L149.3 110.2" opacity="0.43"></path>
+          <path d="M135.2 93.8L159.0 134.0" opacity="0.43"></path>
+          <path d="M135.2 93.8L172.6 111.5" opacity="0.43"></path>
+          <path d="M135.2 93.8L155.8 83.1" opacity="0.43"></path>
+          <path d="M135.2 93.8L182.2 91.4" opacity="0.43"></path>
+          <path d="M135.2 93.8L142.3 65.2" opacity="0.43"></path>
+          <circle cx="135.2" cy="93.8" r="4" fill="currentColor"></circle>
+          <path d="M123.5 145.1L140.0 120.0" opacity="0.43"></path>
+          <path d="M123.5 145.1L149.3 110.2" opacity="0.43"></path>
+          <path d="M123.5 145.1L159.0 134.0" opacity="0.43"></path>
+          <path d="M123.5 145.1L153.4 155.3" opacity="0.43"></path>
+          <path d="M123.5 145.1L129.4 166.8" opacity="0.43"></path>
+          <path d="M123.5 145.1L148.5 180.4" opacity="0.43"></path>
+          <circle cx="123.5" cy="145.1" r="4" fill="currentColor"></circle>
+          <path d="M172.6 111.5L183.6 133.2" opacity="0.43"></path>
+          <path d="M172.6 111.5L182.2 91.4" opacity="0.43"></path>
+          <path d="M172.6 111.5L200.0 117.3" opacity="0.43"></path>
+          <path d="M172.6 111.5L176.9 68.8" opacity="0.43"></path>
+          <path d="M172.6 111.5L206.1 93.3" opacity="0.43"></path>
+          <circle cx="172.6" cy="111.5" r="4" fill="currentColor"></circle>
+          <path d="M107.6 103.8L140.0 120.0" opacity="0.43"></path>
+          <path d="M107.6 103.8L149.3 110.2" opacity="0.43"></path>
+          <path d="M107.6 103.8L120.6 121.6" opacity="0.43"></path>
+          <path d="M107.6 103.8L135.2 93.8" opacity="0.43"></path>
+          <path d="M107.6 103.8L123.5 145.1" opacity="0.43"></path>
+          <path d="M107.6 103.8L116.0 80.2" opacity="0.43"></path>
+          <circle cx="107.6" cy="103.8" r="4" fill="currentColor"></circle>
+          <path d="M153.4 155.3L159.0 134.0" opacity="0.43"></path>
+          <path d="M153.4 155.3L172.6 111.5" opacity="0.43"></path>
+          <path d="M153.4 155.3L183.6 133.2" opacity="0.43"></path>
+          <path d="M153.4 155.3L175.6 160.6" opacity="0.43"></path>
+          <path d="M153.4 155.3L198.6 152.3" opacity="0.43"></path>
+          <path d="M153.4 155.3L174.6 183.3" opacity="0.43"></path>
+          <circle cx="153.4" cy="155.3" r="3" fill="currentColor"></circle>
+          <path d="M155.8 83.1L172.6 111.5" opacity="0.43"></path>
+          <path d="M155.8 83.1L182.2 91.4" opacity="0.43"></path>
+          <path d="M155.8 83.1L176.9 68.8" opacity="0.43"></path>
+          <path d="M155.8 83.1L159.2 49.6" opacity="0.43"></path>
+          <path d="M155.8 83.1L199.8 66.5" opacity="0.43"></path>
+          <circle cx="155.8" cy="83.1" r="2" fill="currentColor"></circle>
+          <path d="M100.5 137.8L140.0 120.0" opacity="0.43"></path>
+          <path d="M100.5 137.8L120.6 121.6" opacity="0.43"></path>
+          <path d="M100.5 137.8L123.5 145.1" opacity="0.43"></path>
+          <path d="M100.5 137.8L107.6 103.8" opacity="0.43"></path>
+          <path d="M100.5 137.8L129.4 166.8" opacity="0.43"></path>
+          <path d="M100.5 137.8L110.6 181.6" opacity="0.43"></path>
+          <circle cx="100.5" cy="137.8" r="2" fill="currentColor"></circle>
+          <path d="M183.6 133.2L200.0 117.3" opacity="0.43"></path>
+          <path d="M183.6 133.2L198.6 152.3" opacity="0.43"></path>
+          <path d="M183.6 133.2L206.1 93.3" opacity="0.43"></path>
+          <path d="M183.6 133.2L216.9 132.7" opacity="0.43"></path>
+          <path d="M183.6 133.2L202.2 174.2" opacity="0.43"></path>
+          <path d="M183.6 133.2L225.7 153.5" opacity="0.43"></path>
+          <circle cx="183.6" cy="133.2" r="3" fill="currentColor"></circle>
+          <path d="M116.0 80.2L140.0 120.0" opacity="0.43"></path>
+          <path d="M116.0 80.2L149.3 110.2" opacity="0.43"></path>
+          <path d="M116.0 80.2L120.6 121.6" opacity="0.43"></path>
+          <path d="M116.0 80.2L135.2 93.8" opacity="0.43"></path>
+          <path d="M116.0 80.2L155.8 83.1" opacity="0.43"></path>
+          <path d="M116.0 80.2L142.3 65.2" opacity="0.43"></path>
+          <path d="M116.0 80.2L119.0 56.7" opacity="0.43"></path>
+          <path d="M116.0 80.2L132.0 38.4" opacity="0.43"></path>
+          <circle cx="116.0" cy="80.2" r="4" fill="currentColor"></circle>
+          <path d="M129.4 166.8L159.0 134.0" opacity="0.43"></path>
+          <path d="M129.4 166.8L153.4 155.3" opacity="0.43"></path>
+          <path d="M129.4 166.8L175.6 160.6" opacity="0.43"></path>
+          <path d="M129.4 166.8L148.5 180.4" opacity="0.43"></path>
+          <path d="M129.4 166.8L133.5 197.3" opacity="0.43"></path>
+          <circle cx="129.4" cy="166.8" r="2" fill="currentColor"></circle>
+          <path d="M182.2 91.4L183.6 133.2" opacity="0.43"></path>
+          <path d="M182.2 91.4L200.0 117.3" opacity="0.43"></path>
+          <path d="M182.2 91.4L206.1 93.3" opacity="0.43"></path>
+          <path d="M182.2 91.4L199.8 66.5" opacity="0.43"></path>
+          <path d="M182.2 91.4L225.8 104.8" opacity="0.43"></path>
+          <path d="M182.2 91.4L222.3 73.3" opacity="0.43"></path>
+          <circle cx="182.2" cy="91.4" r="2" fill="currentColor"></circle>
+          <path d="M87.0 113.4L120.6 121.6" opacity="0.43"></path>
+          <path d="M87.0 113.4L107.6 103.8" opacity="0.43"></path>
+          <path d="M87.0 113.4L100.5 137.8" opacity="0.43"></path>
+          <path d="M87.0 113.4L116.0 80.2" opacity="0.43"></path>
+          <path d="M87.0 113.4L92.6 81.9" opacity="0.43"></path>
+          <circle cx="87.0" cy="113.4" r="4" fill="currentColor"></circle>
+          <path d="M175.6 160.6L183.6 133.2" opacity="0.43"></path>
+          <path d="M175.6 160.6L198.6 152.3" opacity="0.43"></path>
+          <path d="M175.6 160.6L202.2 174.2" opacity="0.43"></path>
+          <path d="M175.6 160.6L196.6 196.5" opacity="0.43"></path>
+          <circle cx="175.6" cy="160.6" r="1" fill="currentColor"></circle>
+          <path d="M142.3 65.2L149.3 110.2" opacity="0.43"></path>
+          <path d="M142.3 65.2L155.8 83.1" opacity="0.43"></path>
+          <path d="M142.3 65.2L182.2 91.4" opacity="0.43"></path>
+          <path d="M142.3 65.2L176.9 68.8" opacity="0.43"></path>
+          <path d="M142.3 65.2L159.2 49.6" opacity="0.43"></path>
+          <path d="M142.3 65.2L181.1 42.4" opacity="0.43"></path>
+          <path d="M142.3 65.2L152.0 25.8" opacity="0.43"></path>
+          <circle cx="142.3" cy="65.2" r="1" fill="currentColor"></circle>
+          <path d="M98.8 160.0L120.6 121.6" opacity="0.43"></path>
+          <path d="M98.8 160.0L123.5 145.1" opacity="0.43"></path>
+          <path d="M98.8 160.0L100.5 137.8" opacity="0.43"></path>
+          <path d="M98.8 160.0L129.4 166.8" opacity="0.43"></path>
+          <path d="M98.8 160.0L110.6 181.6" opacity="0.43"></path>
+          <circle cx="98.8" cy="160.0" r="4" fill="currentColor"></circle>
+          <path d="M200.0 117.3L206.1 93.3" opacity="0.43"></path>
+          <path d="M200.0 117.3L216.9 132.7" opacity="0.43"></path>
+          <path d="M200.0 117.3L225.8 104.8" opacity="0.43"></path>
+          <path d="M200.0 117.3L225.7 153.5" opacity="0.43"></path>
+          <path d="M200.0 117.3L240.3 123.3" opacity="0.43"></path>
+          <circle cx="200.0" cy="117.3" r="3" fill="currentColor"></circle>
+          <path d="M92.6 81.9L135.2 93.8" opacity="0.43"></path>
+          <path d="M92.6 81.9L107.6 103.8" opacity="0.43"></path>
+          <path d="M92.6 81.9L116.0 80.2" opacity="0.43"></path>
+          <path d="M92.6 81.9L119.0 56.7" opacity="0.43"></path>
+          <path d="M92.6 81.9L99.8 38.6" opacity="0.43"></path>
+          <circle cx="92.6" cy="81.9" r="4" fill="currentColor"></circle>
+          <path d="M148.5 180.4L159.0 134.0" opacity="0.43"></path>
+          <path d="M148.5 180.4L153.4 155.3" opacity="0.43"></path>
+          <path d="M148.5 180.4L175.6 160.6" opacity="0.43"></path>
+          <path d="M148.5 180.4L174.6 183.3" opacity="0.43"></path>
+          <path d="M148.5 180.4L163.7 203.1" opacity="0.43"></path>
+          <circle cx="148.5" cy="180.4" r="3" fill="currentColor"></circle>
+          <path d="M176.9 68.8L182.2 91.4" opacity="0.43"></path>
+          <path d="M176.9 68.8L206.1 93.3" opacity="0.43"></path>
+          <path d="M176.9 68.8L199.8 66.5" opacity="0.43"></path>
+          <path d="M176.9 68.8L181.1 42.4" opacity="0.43"></path>
+          <path d="M176.9 68.8L222.3 73.3" opacity="0.43"></path>
+          <path d="M176.9 68.8L205.5 43.2" opacity="0.43"></path>
+          <circle cx="176.9" cy="68.8" r="4" fill="currentColor"></circle>
+          <path d="M75.5 134.0L120.6 121.6" opacity="0.43"></path>
+          <path d="M75.5 134.0L107.6 103.8" opacity="0.43"></path>
+          <path d="M75.5 134.0L100.5 137.8" opacity="0.43"></path>
+          <path d="M75.5 134.0L87.0 113.4" opacity="0.43"></path>
+          <path d="M75.5 134.0L98.8 160.0" opacity="0.43"></path>
+          <circle cx="75.5" cy="134.0" r="4" fill="currentColor"></circle>
+          <path d="M198.6 152.3L200.0 117.3" opacity="0.43"></path>
+          <path d="M198.6 152.3L216.9 132.7" opacity="0.43"></path>
+          <path d="M198.6 152.3L202.2 174.2" opacity="0.43"></path>
+          <path d="M198.6 152.3L225.7 153.5" opacity="0.43"></path>
+          <path d="M198.6 152.3L226.6 177.2" opacity="0.43"></path>
+          <circle cx="198.6" cy="152.3" r="2" fill="currentColor"></circle>
+          <path d="M119.0 56.7L135.2 93.8" opacity="0.43"></path>
+          <path d="M119.0 56.7L155.8 83.1" opacity="0.43"></path>
+          <path d="M119.0 56.7L142.3 65.2" opacity="0.43"></path>
+          <path d="M119.0 56.7L159.2 49.6" opacity="0.43"></path>
+          <path d="M119.0 56.7L132.0 38.4" opacity="0.43"></path>
+          <path d="M119.0 56.7L152.0 25.8" opacity="0.43"></path>
+          <circle cx="119.0" cy="56.7" r="3" fill="currentColor"></circle>
+          <path d="M110.6 181.6L123.5 145.1" opacity="0.43"></path>
+          <path d="M110.6 181.6L129.4 166.8" opacity="0.43"></path>
+          <path d="M110.6 181.6L148.5 180.4" opacity="0.43"></path>
+          <path d="M110.6 181.6L133.5 197.3" opacity="0.43"></path>
+          <path d="M110.6 181.6L112.3 207.1" opacity="0.43"></path>
+          <circle cx="110.6" cy="181.6" r="2" fill="currentColor"></circle>
+          <path d="M206.1 93.3L216.9 132.7" opacity="0.43"></path>
+          <path d="M206.1 93.3L225.8 104.8" opacity="0.43"></path>
+          <path d="M206.1 93.3L222.3 73.3" opacity="0.43"></path>
+          <path d="M206.1 93.3L240.3 123.3" opacity="0.43"></path>
+          <path d="M206.1 93.3L242.3 87.7" opacity="0.43"></path>
+          <circle cx="206.1" cy="93.3" r="4" fill="currentColor"></circle>
+          <path d="M71.3 96.3L107.6 103.8" opacity="0.43"></path>
+          <path d="M71.3 96.3L116.0 80.2" opacity="0.43"></path>
+          <path d="M71.3 96.3L87.0 113.4" opacity="0.43"></path>
+          <path d="M71.3 96.3L92.6 81.9" opacity="0.43"></path>
+          <path d="M71.3 96.3L75.5 134.0" opacity="0.43"></path>
+          <path d="M71.3 96.3L91.4 59.7" opacity="0.43"></path>
+          <circle cx="71.3" cy="96.3" r="3" fill="currentColor"></circle>
+          <path d="M174.6 183.3L175.6 160.6" opacity="0.43"></path>
+          <path d="M174.6 183.3L198.6 152.3" opacity="0.43"></path>
+          <path d="M174.6 183.3L202.2 174.2" opacity="0.43"></path>
+          <path d="M174.6 183.3L196.6 196.5" opacity="0.43"></path>
+          <path d="M174.6 183.3L183.0 217.0" opacity="0.43"></path>
+          <circle cx="174.6" cy="183.3" r="2" fill="currentColor"></circle>
+          <path d="M159.2 49.6L182.2 91.4" opacity="0.43"></path>
+          <path d="M159.2 49.6L176.9 68.8" opacity="0.43"></path>
+          <path d="M159.2 49.6L199.8 66.5" opacity="0.43"></path>
+          <path d="M159.2 49.6L181.1 42.4" opacity="0.43"></path>
+          <path d="M159.2 49.6L205.5 43.2" opacity="0.43"></path>
+          <path d="M159.2 49.6L176.6 19.7" opacity="0.43"></path>
+          <circle cx="159.2" cy="49.6" r="3" fill="currentColor"></circle>
+          <path d="M75.5 160.1L100.5 137.8" opacity="0.43"></path>
+          <path d="M75.5 160.1L98.8 160.0" opacity="0.43"></path>
+          <path d="M75.5 160.1L75.5 134.0" opacity="0.43"></path>
+          <path d="M75.5 160.1L110.6 181.6" opacity="0.43"></path>
+          <path d="M75.5 160.1L88.0 186.2" opacity="0.43"></path>
+          <circle cx="75.5" cy="160.1" r="1" fill="currentColor"></circle>
+          <path d="M216.9 132.7L225.8 104.8" opacity="0.43"></path>
+          <path d="M216.9 132.7L225.7 153.5" opacity="0.43"></path>
+          <path d="M216.9 132.7L240.3 123.3" opacity="0.43"></path>
+          <path d="M216.9 132.7L226.6 177.2" opacity="0.43"></path>
+          <circle cx="216.9" cy="132.7" r="1" fill="currentColor"></circle>
+          <path d="M91.4 59.7L107.6 103.8" opacity="0.43"></path>
+          <path d="M91.4 59.7L116.0 80.2" opacity="0.43"></path>
+          <path d="M91.4 59.7L92.6 81.9" opacity="0.43"></path>
+          <path d="M91.4 59.7L119.0 56.7" opacity="0.43"></path>
+          <path d="M91.4 59.7L132.0 38.4" opacity="0.43"></path>
+          <path d="M91.4 59.7L99.8 38.6" opacity="0.43"></path>
+          <path d="M91.4 59.7L116.0 20.5" opacity="0.43"></path>
+          <circle cx="91.4" cy="59.7" r="4" fill="currentColor"></circle>
+          <path d="M133.5 197.3L153.4 155.3" opacity="0.43"></path>
+          <path d="M133.5 197.3L148.5 180.4" opacity="0.43"></path>
+          <path d="M133.5 197.3L174.6 183.3" opacity="0.43"></path>
+          <path d="M133.5 197.3L163.7 203.1" opacity="0.43"></path>
+          <path d="M133.5 197.3L145.4 218.5" opacity="0.43"></path>
+          <circle cx="133.5" cy="197.3" r="4" fill="currentColor"></circle>
+          <path d="M199.8 66.5L206.1 93.3" opacity="0.43"></path>
+          <path d="M199.8 66.5L225.8 104.8" opacity="0.43"></path>
+          <path d="M199.8 66.5L222.3 73.3" opacity="0.43"></path>
+          <path d="M199.8 66.5L205.5 43.2" opacity="0.43"></path>
+          <path d="M199.8 66.5L242.3 87.7" opacity="0.43"></path>
+          <circle cx="199.8" cy="66.5" r="2" fill="currentColor"></circle>
+          <path d="M57.3 120.5L100.5 137.8" opacity="0.43"></path>
+          <path d="M57.3 120.5L87.0 113.4" opacity="0.43"></path>
+          <path d="M57.3 120.5L75.5 134.0" opacity="0.43"></path>
+          <path d="M57.3 120.5L71.3 96.3" opacity="0.43"></path>
+          <path d="M57.3 120.5L75.5 160.1" opacity="0.43"></path>
+          <path d="M57.3 120.5L65.2 74.8" opacity="0.43"></path>
+          <circle cx="57.3" cy="120.5" r="2" fill="currentColor"></circle>
+          <path d="M202.2 174.2L216.9 132.7" opacity="0.43"></path>
+          <path d="M202.2 174.2L225.7 153.5" opacity="0.43"></path>
+          <path d="M202.2 174.2L226.6 177.2" opacity="0.43"></path>
+          <circle cx="202.2" cy="174.2" r="1" fill="currentColor"></circle>
+          <path d="M132.0 38.4L142.3 65.2" opacity="0.43"></path>
+          <path d="M132.0 38.4L159.2 49.6" opacity="0.43"></path>
+          <path d="M132.0 38.4L152.0 25.8" opacity="0.43"></path>
+          <circle cx="132.0" cy="38.4" r="4" fill="currentColor"></circle>
+          <path d="M88.0 186.2L129.4 166.8" opacity="0.43"></path>
+          <path d="M88.0 186.2L98.8 160.0" opacity="0.43"></path>
+          <path d="M88.0 186.2L110.6 181.6" opacity="0.43"></path>
+          <path d="M88.0 186.2L133.5 197.3" opacity="0.43"></path>
+          <path d="M88.0 186.2L112.3 207.1" opacity="0.43"></path>
+          <circle cx="88.0" cy="186.2" r="4" fill="currentColor"></circle>
+          <path d="M225.8 104.8L240.3 123.3" opacity="0.43"></path>
+          <path d="M225.8 104.8L242.3 87.7" opacity="0.43"></path>
+          <circle cx="225.8" cy="104.8" r="3" fill="currentColor"></circle>
+          <path d="M65.2 74.8L87.0 113.4" opacity="0.43"></path>
+          <path d="M65.2 74.8L92.6 81.9" opacity="0.43"></path>
+          <path d="M65.2 74.8L71.3 96.3" opacity="0.43"></path>
+          <path d="M65.2 74.8L91.4 59.7" opacity="0.43"></path>
+          <path d="M65.2 74.8L67.7 51.6" opacity="0.43"></path>
+          <circle cx="65.2" cy="74.8" r="3" fill="currentColor"></circle>
+          <path d="M163.7 203.1L175.6 160.6" opacity="0.43"></path>
+          <path d="M163.7 203.1L174.6 183.3" opacity="0.43"></path>
+          <path d="M163.7 203.1L196.6 196.5" opacity="0.43"></path>
+          <path d="M163.7 203.1L183.0 217.0" opacity="0.43"></path>
+          <circle cx="163.7" cy="203.1" r="2" fill="currentColor"></circle>
+          <path d="M181.1 42.4L199.8 66.5" opacity="0.43"></path>
+          <path d="M181.1 42.4L205.5 43.2" opacity="0.43"></path>
+          <circle cx="181.1" cy="42.4" r="4" fill="currentColor"></circle>
+          <path d="M54.3 150.8L100.5 137.8" opacity="0.43"></path>
+          <path d="M54.3 150.8L98.8 160.0" opacity="0.43"></path>
+          <path d="M54.3 150.8L75.5 134.0" opacity="0.43"></path>
+          <path d="M54.3 150.8L75.5 160.1" opacity="0.43"></path>
+          <path d="M54.3 150.8L57.3 120.5" opacity="0.43"></path>
+          <path d="M54.3 150.8L64.4 182.3" opacity="0.43"></path>
+          <circle cx="54.3" cy="150.8" r="3" fill="currentColor"></circle>
+          <path d="M225.7 153.5L240.3 123.3" opacity="0.43"></path>
+          <path d="M225.7 153.5L226.6 177.2" opacity="0.43"></path>
+          <circle cx="225.7" cy="153.5" r="4" fill="currentColor"></circle>
+          <path d="M99.8 38.6L116.0 80.2" opacity="0.43"></path>
+          <path d="M99.8 38.6L119.0 56.7" opacity="0.43"></path>
+          <path d="M99.8 38.6L132.0 38.4" opacity="0.43"></path>
+          <path d="M99.8 38.6L116.0 20.5" opacity="0.43"></path>
+          <circle cx="99.8" cy="38.6" r="2" fill="currentColor"></circle>
+          <path d="M112.3 207.1L129.4 166.8" opacity="0.43"></path>
+          <path d="M112.3 207.1L148.5 180.4" opacity="0.43"></path>
+          <path d="M112.3 207.1L133.5 197.3" opacity="0.43"></path>
+          <path d="M112.3 207.1L145.4 218.5" opacity="0.43"></path>
+          <circle cx="112.3" cy="207.1" r="3" fill="currentColor"></circle>
+          <path d="M222.3 73.3L225.8 104.8" opacity="0.43"></path>
+          <path d="M222.3 73.3L242.3 87.7" opacity="0.43"></path>
+          <circle cx="222.3" cy="73.3" r="4" fill="currentColor"></circle>
+          <path d="M45.6 100.6L87.0 113.4" opacity="0.43"></path>
+          <path d="M45.6 100.6L75.5 134.0" opacity="0.43"></path>
+          <path d="M45.6 100.6L71.3 96.3" opacity="0.43"></path>
+          <path d="M45.6 100.6L57.3 120.5" opacity="0.43"></path>
+          <path d="M45.6 100.6L65.2 74.8" opacity="0.43"></path>
+          <circle cx="45.6" cy="100.6" r="3" fill="currentColor"></circle>
+          <path d="M196.6 196.5L198.6 152.3" opacity="0.43"></path>
+          <path d="M196.6 196.5L202.2 174.2" opacity="0.43"></path>
+          <path d="M196.6 196.5L226.6 177.2" opacity="0.43"></path>
+          <circle cx="196.6" cy="196.5" r="1" fill="currentColor"></circle>
+          <path d="M152.0 25.8L159.2 49.6" opacity="0.43"></path>
+          <path d="M152.0 25.8L181.1 42.4" opacity="0.43"></path>
+          <path d="M152.0 25.8L176.6 19.7" opacity="0.43"></path>
+          <circle cx="152.0" cy="25.8" r="4" fill="currentColor"></circle>
+          <path d="M64.4 182.3L98.8 160.0" opacity="0.43"></path>
+          <path d="M64.4 182.3L110.6 181.6" opacity="0.43"></path>
+          <path d="M64.4 182.3L75.5 160.1" opacity="0.43"></path>
+          <path d="M64.4 182.3L88.0 186.2" opacity="0.43"></path>
+          <path d="M64.4 182.3L87.6 209.7" opacity="0.43"></path>
+          <circle cx="64.4" cy="182.3" r="2" fill="currentColor"></circle>
+          <path d="M240.3 123.3L242.3 87.7" opacity="0.43"></path>
+          <circle cx="240.3" cy="123.3" r="3" fill="currentColor"></circle>
+          <path d="M67.7 51.6L92.6 81.9" opacity="0.43"></path>
+          <path d="M67.7 51.6L71.3 96.3" opacity="0.43"></path>
+          <path d="M67.7 51.6L91.4 59.7" opacity="0.43"></path>
+          <path d="M67.7 51.6L99.8 38.6" opacity="0.43"></path>
+          <circle cx="67.7" cy="51.6" r="2" fill="currentColor"></circle>
+          <path d="M145.4 218.5L148.5 180.4" opacity="0.43"></path>
+          <path d="M145.4 218.5L174.6 183.3" opacity="0.43"></path>
+          <path d="M145.4 218.5L163.7 203.1" opacity="0.43"></path>
+          <path d="M145.4 218.5L183.0 217.0" opacity="0.43"></path>
+          <circle cx="145.4" cy="218.5" r="2" fill="currentColor"></circle>
+          <path d="M205.5 43.2L222.3 73.3" opacity="0.43"></path>
+          <circle cx="205.5" cy="43.2" r="1" fill="currentColor"></circle>
+          <path d="M36.9 134.1L75.5 134.0" opacity="0.43"></path>
+          <path d="M36.9 134.1L75.5 160.1" opacity="0.43"></path>
+          <path d="M36.9 134.1L57.3 120.5" opacity="0.43"></path>
+          <path d="M36.9 134.1L54.3 150.8" opacity="0.43"></path>
+          <path d="M36.9 134.1L45.6 100.6" opacity="0.43"></path>
+          <path d="M36.9 134.1L42.0 170.6" opacity="0.43"></path>
+          <circle cx="36.9" cy="134.1" r="4" fill="currentColor"></circle>
+          <circle cx="226.6" cy="177.2" r="1" fill="currentColor"></circle>
+          <path d="M116.0 20.5L119.0 56.7" opacity="0.43"></path>
+          <path d="M116.0 20.5L132.0 38.4" opacity="0.43"></path>
+          <path d="M116.0 20.5L152.0 25.8" opacity="0.43"></path>
+          <circle cx="116.0" cy="20.5" r="1" fill="currentColor"></circle>
+          <path d="M87.6 209.7L110.6 181.6" opacity="0.43"></path>
+          <path d="M87.6 209.7L133.5 197.3" opacity="0.43"></path>
+          <path d="M87.6 209.7L88.0 186.2" opacity="0.43"></path>
+          <path d="M87.6 209.7L112.3 207.1" opacity="0.43"></path>
+          <circle cx="87.6" cy="209.7" r="3" fill="currentColor"></circle>
+          <circle cx="242.3" cy="87.7" r="2" fill="currentColor"></circle>
+          <path d="M41.1 76.8L71.3 96.3" opacity="0.43"></path>
+          <path d="M41.1 76.8L57.3 120.5" opacity="0.43"></path>
+          <path d="M41.1 76.8L65.2 74.8" opacity="0.43"></path>
+          <path d="M41.1 76.8L45.6 100.6" opacity="0.43"></path>
+          <path d="M41.1 76.8L67.7 51.6" opacity="0.43"></path>
+          <circle cx="41.1" cy="76.8" r="1" fill="currentColor"></circle>
+          <path d="M183.0 217.0L202.2 174.2" opacity="0.43"></path>
+          <path d="M183.0 217.0L196.6 196.5" opacity="0.43"></path>
+          <circle cx="183.0" cy="217.0" r="4" fill="currentColor"></circle>
+          <path d="M176.6 19.7L181.1 42.4" opacity="0.43"></path>
+          <path d="M176.6 19.7L205.5 43.2" opacity="0.43"></path>
+          <circle cx="176.6" cy="19.7" r="1" fill="currentColor"></circle>
+          <path d="M42.0 170.6L75.5 160.1" opacity="0.43"></path>
+          <path d="M42.0 170.6L54.3 150.8" opacity="0.43"></path>
+          <path d="M42.0 170.6L64.4 182.3" opacity="0.43"></path>
+          <circle cx="42.0" cy="170.6" r="3" fill="currentColor"></circle>
+        </svg>
+      </div>
+    </header>
+    <nav id="contents" aria-label="Book contents">
+      <div class="wide">
+        <b class="label">Contents · choose any chapter</b>
+        <div id="progress"></div>
+        <div id="saved"></div>
+      </div>
+      <a href="#s1"><span>01</span> Memory traces</a
+      ><a href="#anatomy"><span>02</span> Brain systems</a
+      ><a href="#s2"><span>03</span> Neural signals</a
+      ><a href="#leak"><span>04</span> Time and spikes</a
+      ><a href="#weights"><span>05</span> Learning rules</a
+      ><a href="#s3"><span>06</span> Recall laboratory</a
+      ><a href="#archive"><span>07</span> Preservation</a
+      ><a href="#s4"><span>08</span> Whole-brain models</a
+      ><a href="#decode"><span>09</span> Decoding signals</a
+      ><a href="#infer"><span>10</span> Evidence and errors</a
+      ><a href="#s5"><span>11</span> Personal identity</a
+      ><a href="#final"><span>12</span> Final investigation</a>
+      <div class="wide links">
+        <a href="#workshop">Coding basics</a> · <a href="#terms">Glossary</a> ·
+        <a href="#refs">Sources</a>
+      </div>
+    </nav>
+    <main>
+      <aside>
+        <b>Try it first:</b> <a href="#s3">Damage a letter</a> and see if the network can put it
+        back together. Then try keeping the same connections but changing their strengths. The
+        experiments work offline.
+      </aside>
+      <details>
+        <summary>How to use this book</summary>
+        <p>
+          Start anywhere. If a word slows you down, the <a href="#terms">glossary</a> links back to
+          the lesson. All practice data are invented unless a source is given. No lab equipment or
+          coding background needed.
+        </p>
+        <p>
+          For a calculation, write down the units first. Enter a number using a decimal point,
+          without units or commas. Check your answer or open the worked solution. For open
+          questions, several answers may be good; compare the reasoning.
+        </p>
+        <p>
+          Mark chapters you’ve finished or bookmark one to return to. This page tries to save those
+          choices in this browser only. Local file storage depends on browser settings. Your answers
+          and experiment states reset on reload. Keep your own notebook for results. Print from the
+          browser to include the worked solutions.
+        </p>
+      </details>
+
+      <section id="s1" class="chapter">
+        <b class="label">Chapter 01 / Memory traces</b>
+        <h2>What did the song bring back?</h2>
+
+        <p>
+          Imagine hearing the first two seconds of a song. Suddenly you remember a bus ride, the
+          seat you were in and the person next to you. Almost none of that information was in the
+          sound. The sound was a <b>cue</b>. The puzzle is how a small cue can bring back a much
+          larger pattern.
+        </p>
+        <p>
+          You can already preserve a recording of the song. You could also write down a description
+          of the trip. Neither contains your ability to recognise the tune in a noisy room or your
+          feelings about the person next to you. When someone promises to “save memories”, ask which
+          of those things they mean.
+        </p>
+        <h3>Three kinds of remembering</h3>
+        <p>
+          Remembering that specific trip is <b>episodic</b> memory. Knowing the name of the city is
+          <b>semantic</b> memory. Knowing how to balance on a moving bus draws on learned skills, or
+          <b>procedural</b> memory. A system that answers questions about your past might still have
+          no idea how to ride your bicycle.
+        </p>
+        <p>
+          A lasting physical change left by learning is called a memory trace, or <b>engram</b>.
+          Research in rodents links particular memories to groups of cells across brain regions.
+          Learning can change both how strongly cells influence each other and how easily a cell
+          fires. Under some experimental conditions a trace may remain even when an ordinary cue
+          fails to trigger recall.
+          <a href="https://picower.mit.edu/news/engrams-emerging-basic-unit-memory">[1]</a>
+        </p>
+        <aside>
+          <b>Storage and access can come apart.</b> If you forget a name but recognise it
+          immediately from a list, the list supplied a better cue. That observation alone cannot
+          tell you which cells changed.
+        </aside>
+        <h3>A preservation ladder</h3>
+        <p>
+          <b>Archive:</b> store a story, recording or drawing. Test by restoring a backup and
+          opening it. Try this today with a fictional diary entry. Keep a date and a note explaining
+          the context. Never publish someone else’s memories without permission.
+        </p>
+        <p>
+          <b>Structure:</b> can you trace the cells and connections in images? A review of 97
+          studies found that preservation quality varies with sample size and technique. Its outcome
+          was microscopic structure, not a recovered person’s memories.
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11753176/">[2]</a>
+        </p>
+        <p>
+          <b>Function:</b> can a model reproduce learned responses to cues it has never been tested
+          on?
+        </p>
+        <p>
+          <b>Identity:</b> would such a model actually be the original individual? Each step needs
+          its own argument. Human mind uploading and personal survival through preservation remain
+          unproven. Keep experiments computational; you need no biological samples.
+        </p>
+        <h3>How does a memory change over time?</h3>
+        <p>
+          <b>Encoding</b> is the first change caused by an experience. <b>Consolidation</b> is the
+          process by which a memory becomes more stable or reorganised over time.
+          <b>Retrieval</b> is using that stored information later. These are useful labels for
+          processes that can overlap. Recalling the trip can also change what you remember next
+          time.
+        </p>
+        <p>
+          Imagine a friend says the seat was red. Later you remember a red seat vividly. Where did
+          that detail come from? You may have kept the detail but lost track of its source. That is
+          why a preservation experiment needs a record made before the test. Confidence alone cannot
+          grade the result.
+        </p>
+        <div class="math">
+          <strong>Recall percentage = correct items ÷ original items × 100</strong>
+          <div>
+            If 6 of 8 details match a record, recall by this rule is 6 ÷ 8 × 100 = 75%. It says
+            nothing about extra details you invented.
+          </div>
+        </div>
+        <aside>
+          <b>Try it · </b>Sketch a fictional room with ten objects. Hide it and draw it again. Use a
+          different colour for objects you added by mistake. You now have two kinds of error:
+          missing objects and extra ones.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b>01.1 &nbsp; You recover 9 of 12 original objects. What percentage did you recover?</b>
+          <form class="answer" data-key="75">
+            <input
+              aria-label="Answer for 01.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Divide before multiplying by 100.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            9/12 = 3/4 = 0.75, so 75%. Extra objects do not enter this particular score.
+          </details>
+        </article>
+        <article>
+          <b>01.2 &nbsp; Two drawings each recover nine objects. Are they equally faithful?</b>
+          <details>
+            <summary>Hint</summary>
+            Check for extra objects and misplaced ones.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            One could add a dozen objects and put the door on the ceiling. Define separate scores
+            for correct objects, additions and position.
+          </details>
+        </article>
+        <article>
+          <b
+            >01.3 &nbsp; A song restores a memory that seemed gone. Which process did the song most
+            clearly help?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            Which part happened while you heard the cue?
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Retrieval. You cannot tell from this alone whether the original trace also changed.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="anatomy" class="chapter">
+        <b class="label">Chapter 02 / Brain systems</b>
+        <h2>Where did you park your bicycle?</h2>
+        <p>
+          You remember the gate, the smell of rain and the person who borrowed your lock. Colour,
+          smell, location and faces need not be processed in the same place. How could they become
+          one event?
+        </p>
+        <p>
+          The <b>hippocampus</b>, a curved structure deep in each half of the brain, helps bind
+          together the parts of new events. An index in a book is a useful analogy. It can point to
+          several pages without containing every sentence on those pages. The <b>cortex</b> is the
+          folded outer layer of the cerebral hemispheres. Different parts contribute different kinds
+          of information. The index analogy breaks down if you imagine one permanent entry with an
+          exact address for every event.
+        </p>
+        <h3>Two routes to the same correct turn</h3>
+        <p>
+          Suppose you turn right at the gate. You may remember a map of the school and where the
+          bike is. Or you may have practised that turn so many times that it has become a habit.
+          Networks involving the <b>basal ganglia</b>, groups of structures deeper in the brain,
+          contribute to learning habits. The <b>cerebellum</b> helps fine-tune movements using
+          errors. These systems cooperate; a correct turn does not tell us which one did the work.
+        </p>
+        <p>
+          Change the starting gate. A map can suggest a different turn. A rigid rule like “always
+          turn right” may fail. A test that makes two explanations predict different results is much
+          more useful than another ten turns from the same gate.
+        </p>
+        <pre>
+Training gate → right → bicycle
+Other gate    → left  → bicycle
+Other gate    → right → empty yard</pre>
+        <h3>How long do you need to hold the information?</h3>
+        <p>
+          Keeping a locker number in mind until you open the door uses <b>working memory</b>.
+          Knowing your home address after years away draws on long-term memory. A program with a
+          temporary register and a saved file can imitate this difference. The brain need not
+          literally work like either device.
+        </p>
+        <aside>
+          <b>Try it · </b>Draw two routes with different starting points. Write down the choices of
+          a map reader and a habitual right-turner before looking at the destination.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >02.1 &nbsp; On 8 familiar routes both rules win. On 4 new routes the habit wins only
+            once. What is its overall success percentage?</b
+          >
+          <form class="answer" data-key="75">
+            <input
+              aria-label="Answer for 02.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Combine the trial counts before dividing.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            9 successes out of 12 = 75%. The new-route score alone is only 25%.
+          </details>
+        </article>
+        <article>
+          <b>02.2 &nbsp; Why might the overall score hide the weakness?</b>
+          <details>
+            <summary>Hint</summary>
+            Look at which routes appear most often.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Familiar routes dominate. Report familiar and new scores separately, especially if the
+            model must adapt.
+          </details>
+        </article>
+        <article>
+          <b>02.3 &nbsp; What else could explain a failure from a new gate?</b>
+          <details>
+            <summary>Hint</summary>
+            Consider the inputs.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            The landmark might be invisible from there. Give both models the same readable map cue
+            before blaming memory.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="s2" class="chapter">
+        <b class="label">Chapter 03 / Neural signals</b>
+        <h2>How a connection becomes a calculation</h2>
+
+        <p>
+          A neuron is a cell that receives signals and can send brief electrical pulses called
+          spikes. A <b>synapse</b> is a junction where one cell influences another. Imagine two
+          signals arriving together: one pushes the receiving neuron closer to firing, the other
+          pushes it away. A model can represent those effects with positive and negative numbers
+          called <b>weights</b>.
+        </p>
+        <p>
+          In a simple threshold model, multiply each input by its weight, add the products and
+          compare the sum with a cutoff. With inputs 1, 1, 0 and weights 3, −2, 4 the score is 3 − 2
+          + 0 = 1. If the rule is “fire at 2 or above”, the neuron stays quiet.
+        </p>
+        <details>
+          <summary>What if the second input switches off?</summary>
+          The score rises to 3. Removing an inhibitory input can increase activity. Counting
+          connections alone would miss this.
+        </details>
+        <p>
+          Real neurons also care about timing. Try a leaky model: keep half of yesterday’s score,
+          add today’s input, and reset to zero if the total reaches 3. Starting at zero, two
+          consecutive inputs of 2 give 2, then 3, then a reset. Put a zero between them and the
+          totals are 2, 1, 2.5. The same two pulses no longer trigger a spike. Here a “day” just
+          means one update, not a biological timescale.
+          <a href="https://neuronaldynamics.epfl.ch/online/Ch1.html">[3]</a>
+        </p>
+        <h3>Make the output feed back</h3>
+        <p>
+          Connect cells in loops so their outputs become one another’s next inputs. This is a
+          <b>recurrent network</b>. Some patterns settle down: after a full round of updates,
+          nothing changes. A stable pattern that pulls nearby starting patterns towards it is an
+          <b>attractor</b>. Imagine a marble rolling down a valley. Several starting points lead to
+          the same bottom. A different valley could give the wrong answer with equal stability.
+        </p>
+        <h3>What actually travels down a neuron?</h3>
+        <p>
+          The cell membrane separates charged particles called ions. A difference in electric charge
+          across it produces a voltage. When an incoming signal changes that voltage enough,
+          channels open and a brief change travels along the cell’s long output fibre, the
+          <b>axon</b>. This is an action potential, or spike. At many synapses a chemical messenger
+          crosses a tiny gap and changes how the receiving cell responds.
+        </p>
+        <p>
+          A stronger input can change the number and timing of spikes rather than simply making each
+          spike taller. A rate is a count divided by time. Five spikes in a quarter of a second give
+          a rate of 20 per second, written 20 Hz. Five evenly spaced spikes and five in a burst can
+          share that rate.
+        </p>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b>03.1 &nbsp; Eight spikes arrive in 200 milliseconds. What is the rate in Hz?</b>
+          <form class="answer" data-key="40">
+            <input
+              aria-label="Answer for 03.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            1,000 milliseconds make a second.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            200 ms = 0.2 s. Divide 8 by 0.2 to get 40 spikes per second.
+          </details>
+        </article>
+        <article>
+          <b
+            >03.2 &nbsp; Inputs are 1, 0, 1 and weights are 4, 9, −3. Find the score before applying
+            any cutoff.</b
+          >
+          <form class="answer" data-key="1">
+            <input
+              aria-label="Answer for 03.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Pair each input with its own weight.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            1 × 4 + 0 × 9 + 1 × (−3) = 1. The largest weight was attached to a silent input.
+          </details>
+        </article>
+        <article>
+          <b>03.3 &nbsp; Does doubling the spike count always double the effect on a target?</b>
+          <details>
+            <summary>Hint</summary>
+            Think about thresholds and timing.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            No. The target could already be firing as fast as this model permits. Spacing,
+            inhibition and recovery time also matter.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="leak" class="chapter">
+        <b class="label">Chapter 04 / Time and spikes</b>
+        <h2>Build a neuron that forgets</h2>
+        <p>
+          A bucket has a small hole. Add a cupful every second. Whether the bucket overflows depends
+          on how much leaks out between pours. Our computer neuron works the same way, but holds a
+          score rather than water.
+        </p>
+        <div class="math">
+          <strong>Next score = retention × old score + input</strong>
+          <div>
+            Retention is the fraction kept. A value of 0 means no history. A value of 1 means no
+            leak. In this model, crossing or reaching the threshold produces a spike and resets the
+            score to 0.
+          </div>
+        </div>
+        <p>
+          Start with 0, keep 0.5, add 2 each step and set the threshold at 3.5. The scores before
+          reset are 2, then 3, then 3.5. At step three the output is a single spike, not 3.5 spikes.
+          The score carried into step four is zero.
+        </p>
+        <h3>What if the threshold is never reached?</h3>
+        <p>
+          Suppose the input is always 2 and retention is 0.5. A score that stopped changing would
+          satisfy S = 0.5S + 2. Subtract 0.5S from both sides. Then 0.5S = 2, so S = 4. Starting
+          below 4, the gap halves on every step. In exact arithmetic you approach 4 without reaching
+          it in a finite number of steps. A threshold of 5 would keep the neuron quiet forever.
+        </p>
+        <div class="lab">
+          <small>Neuron simulator · six steps</small>
+          <p>Each row shows the score before reset. A star marks a spike.</p>
+          <label
+            >Fraction kept
+            <input type="range" id="keep" min="0" max="1" step="0.05" value="0.5" /></label
+          ><label
+            >Threshold <input type="range" id="cut" min="1" max="6" step="0.5" value="3" /></label
+          ><output id="trace" aria-live="polite"></output>
+        </div>
+        <script>
+          (() => {
+            const keep = document.getElementById("keep"),
+              cut = document.getElementById("cut");
+            function update() {
+              let log = `Keep ${keep.value} · threshold ${cut.value}\n`;
+              for (const seq of [
+                [2, 2, 2, 0, 0, 0],
+                [2, 0, 2, 0, 2, 0],
+              ]) {
+                let v = 0,
+                  count = 0;
+                let scores = seq.map((x) => {
+                  v = v * keep.value + x;
+                  let label = v.toFixed(2);
+                  if (v >= +cut.value) {
+                    count++;
+                    v = 0;
+                    label += "★";
+                  }
+                  return label;
+                });
+                log += `\nInputs: ${seq.join(" ")}\n${scores.join(" · ")}\nSpikes: ${count}\n`;
+              }
+              document.getElementById("trace").textContent = log;
+            }
+            keep.oninput = cut.oninput = update;
+            update();
+          })();
+        </script>
+        <aside>
+          <b>Try it · </b>Predict which of the two input patterns produces more spikes. Move
+          retention to zero. Explain why the order of the inputs stops mattering for the count.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >04.1 &nbsp; Keep 0.8 of a score of 5, then add −1. What score do you get before
+            reset?</b
+          >
+          <form class="answer" data-key="3">
+            <input
+              aria-label="Answer for 04.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Apply the leak first.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            0.8 × 5 − 1 = 3. The negative input subtracts one after the leak.
+          </details>
+        </article>
+        <article>
+          <b
+            >04.2 &nbsp; With retention 0.75 and constant input 2, what score would stay unchanged
+            without reset?</b
+          >
+          <form class="answer" data-key="8">
+            <input
+              aria-label="Answer for 04.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Write S = 0.75S + 2.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            0.25S = 2, so S = 8. This is a fixed point of the no-reset rule.
+          </details>
+        </article>
+        <article>
+          <b>04.3 &nbsp; Why specify the length of a step?</b>
+          <details>
+            <summary>Hint</summary>
+            Imagine losing half the score each second versus each minute.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Keeping half per step represents much faster decay if each step lasts a second. Changing
+            time resolution while keeping the same fraction changes the physical model.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="weights" class="chapter">
+        <b class="label">Chapter 05 / Learning rules</b>
+        <h2>How can a network write its own weights?</h2>
+        <p>
+          A program could store every letter as a separate picture. Another possibility is to record
+          relationships between squares. Does the top left corner tend to agree with the centre?
+          That relationship is useful even when a corner has been damaged.
+        </p>
+        <p>
+          A <b>vector</b> is an ordered list. Here a three-square picture becomes [+1, −1, +1]. A
+          <b>matrix</b> is a rectangular table. Let each row describe the votes arriving at one
+          square and each column name a sender. Multiply the two squares’ values to set each
+          connection. Matching signs give +1. Different signs give −1. Set the diagonal to zero so
+          no square can vote for itself.
+        </p>
+        <pre>
+        from A   B   C
+to A         0  −1  +1
+to B        −1   0  −1
+to C        +1  −1   0</pre>
+        <h3>Read a damaged picture</h3>
+        <p>
+          The input [−1, −1, +1] has a damaged A. A’s row gives 0 × (−1) + (−1) × (−1) + 1 × 1 = 2.
+          The positive total turns A back on. Use its new value immediately: B then gets −2 and C
+          gets +2. All three now match the original.
+        </p>
+        <div class="math">
+          <strong>New weight = old weight + value here × value there</strong>
+          <div>
+            This simplified Hebbian rule strengthens agreement. A biological synapse can change with
+            timing, chemical signals and the history of both cells. The formula is a modelling
+            choice.
+          </div>
+        </div>
+        <h3>When memories interfere</h3>
+        <p>
+          Add [+1, +1, −1]. The A–B vote changes from −1 to 0. So does A–C, while B–C becomes −2. A
+          has lost all its clues even though the two pictures are still present in the sum. This is
+          interference. It explains why counting storage slots is a poor description of this memory.
+        </p>
+        <aside>
+          <b>Try it · </b>Draw the new table and try recovering A with a rule that leaves ties
+          unchanged. Then store the exact opposite of the first picture instead. Look at which
+          products change.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >05.1 &nbsp; Two squares agree in 7 pictures and disagree in 3. Starting at zero, what
+            is their weight?</b
+          >
+          <form class="answer" data-key="4">
+            <input
+              aria-label="Answer for 05.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Agreement contributes +1 and disagreement −1.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            7 − 3 = 4. Ten observations are compressed to one sum.
+          </details>
+        </article>
+        <article>
+          <b
+            >05.2 &nbsp; How many different unordered pairs are there among 5 squares, excluding
+            self-pairs?</b
+          >
+          <form class="answer" data-key="10">
+            <input
+              aria-label="Answer for 05.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Count 4 partners for each square, then remove double counting.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            5 × 4 ÷ 2 = 10. A–B and B–A represent one shared weight here.
+          </details>
+        </article>
+        <article>
+          <b>05.3 &nbsp; Why can the opposite of a stored picture be stable too?</b>
+          <details>
+            <summary>Hint</summary>
+            Multiply both ends of each connection by −1.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Every product stays unchanged. With no bias and the same tie rule, reversing every sign
+            also reverses the votes, so the opposite of a fixed pattern is fixed too.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="s3" class="chapter">
+        <b class="label">Chapter 06 / Recall laboratory</b>
+        <h2>Rebuild a damaged letter</h2>
+
+        <p>
+          This experiment uses a small Hopfield network, a mathematical model of associative memory.
+          <a href="https://doi.org/10.1073/pnas.79.8.2554">[4]</a> Each square is a unit. Lit means
+          +1; dark means −1. The three stored patterns are T, X and L. Unlike the spike example, a
+          dark square here is a negative vote, not silence.
+        </p>
+        <p>
+          <b>Write:</b> for every pair of different squares, multiply their values in each stored
+          letter and add the three products. That sum is their weight. Squares that agree in all
+          three get +3. Two agreements and a disagreement give +1. No square votes for itself.
+        </p>
+        <p>
+          <b>Read:</b>
+          each square collects votes from the other 24. Multiply each neighbour’s current value by
+          the connecting weight, then add. A positive total turns the square on, a negative one
+          turns it off, and a tie leaves it alone. Update in reading order, using each change
+          immediately. One pass over all squares is a sweep.
+        </p>
+        <div class="lab">
+          <small>Experiment 01 / associative recall</small>
+          <h3>Choose a target, then flip some cue squares.</h3>
+          <button onclick="pick(0)">T</button><button onclick="pick(1)">X</button
+          ><button onclick="pick(2)">L</button>
+          <div class="row">
+            <div>
+              Target
+              <div class="grid" id="goal"></div>
+            </div>
+            <div>
+              Editable cue
+              <div class="grid" id="cue"></div>
+            </div>
+            <div>
+              Recall
+              <div class="grid" id="result"></div>
+            </div>
+          </div>
+          <label
+            ><input
+              style="display: inline; width: auto"
+              type="checkbox"
+              id="erase"
+              onchange="
+                if (this.checked) document.getElementById('signOnly').checked = false;
+                draw();
+              "
+            />
+            Keep connections but set all weights to +1</label
+          ><br /><label
+            ><input
+              id="signOnly"
+              type="checkbox"
+              onchange="
+                if (this.checked) document.getElementById('erase').checked = false;
+                draw();
+              "
+            />
+            Keep signs only (−1 or +1)</label
+          ><br /><button onclick="flip()">Flip 5 random squares</button
+          ><button onclick="resetCue()">Clean cue</button
+          ><output id="score" aria-live="polite"></output>Recall updates automatically. A score of
+          25/25 means exact recovery.
+        </div>
+        <script>
+          const $ = (s) => document.getElementById(s),
+            P = [
+              "1111100100001000010000100",
+              "1000101010001000101010001",
+              "1000010000100001000011111",
+            ].map((s) => [...s].map((x) => 2 * x - 1));
+          let target, cueBits;
+          function pick(k) {
+            target = P[k];
+            resetCue();
+          }
+          function resetCue() {
+            cueBits = target.slice();
+            draw();
+          }
+          function flip() {
+            resetCue();
+            let ids = target.map((_, i) => i);
+            for (let i = 0; i < 5; i++)
+              cueBits[ids.splice(Math.floor(Math.random() * ids.length), 1)[0]] *= -1;
+            draw();
+          }
+          function recall(x) {
+            for (let pass = 1; pass <= 100; pass++) {
+              let changed = false;
+              for (let i = 0; i < 25; i++) {
+                let sum = 0;
+                for (let j = 0; j < 25; j++)
+                  if (i !== j) {
+                    let w = $("erase").checked ? 1 : P.reduce((s, p) => s + p[i] * p[j], 0);
+                    sum += ($("signOnly").checked ? Math.sign(w) : w) * x[j];
+                  }
+                if (sum * x[i] < 0) {
+                  x[i] *= -1;
+                  changed = true;
+                }
+              }
+              if (!changed) return pass;
+            }
+            return null;
+          }
+          function draw() {
+            let x = cueBits.slice(),
+              pass = recall(x);
+            for (let [id, bits] of [
+              ["goal", target],
+              ["cue", cueBits],
+              ["result", x],
+            ]) {
+              let box = $(id);
+              bits.forEach((v, i) => {
+                let b = box.children[i];
+                if (!b) {
+                  b = document.createElement(id === "cue" ? "button" : "span");
+                  box.append(b);
+                  if (id === "cue") {
+                    b.onclick = () => {
+                      cueBits[i] *= -1;
+                      draw();
+                    };
+                    b.setAttribute("aria-label", "Square " + (i + 1));
+                  }
+                }
+                b.className = v > 0 ? "on" : "";
+                if (id === "cue") b.setAttribute("aria-pressed", v > 0);
+              });
+            }
+            let hits = (a) => a.filter((v, i) => v === target[i]).length;
+            $("score").textContent =
+              "Cue " +
+              hits(cueBits) +
+              "/25 → Recall " +
+              hits(x) +
+              "/25\n" +
+              (pass
+                ? "Stable after " +
+                  pass +
+                  (pass === 1 ? " sweep" : " sweeps") +
+                  " (includes final check)"
+                : "Stopped at 100 sweeps");
+          }
+          pick(0);
+          cueBits[1] *= -1;
+          cueBits[12] *= -1;
+          draw();
+        </script>
+        <h3>Run a fair comparison</h3>
+        <p>
+          Choose T. Try the clean cue, then five random errors. Before changing the cue again, check
+          the box to erase weight differences. Record both scores for that <em>same</em> cue.
+          Uncheck and repeat ten times. The random button always starts from the clean target. Count
+          exact recoveries, not just squares correct.
+        </p>
+        <pre>
+Trial  Target  Flips  Learned /25  Uniform /25
+01     T       5      ___          ___</pre>
+        <p>
+          If 8 of 10 trials recover exactly, your estimated success rate is 80% for that condition.
+          Repeat with X and L. Does the easiest letter stay easiest? Ten trials give a noisy
+          estimate. For a stronger test, record the flipped square numbers so a friend can repeat
+          each trial.
+        </p>
+        <details>
+          <summary>Why compare against uniform weights instead of no network?</summary>
+          It holds the wiring and update rule fixed. If the two versions differ, the weight values
+          mattered here. This does not establish which details a real brain needs. Even this toy
+          stores the original letters separately to construct weights and grade the result; the
+          update itself sees only weights and cue values.
+        </details>
+        <h3>Why does this network settle?</h3>
+        <p>
+          For each pair, multiply the weight by both current square values. Add these pair scores
+          once each. Call the result agreement. Turning one square against a losing vote into a
+          winner increases agreement. If its vote total was −3 while it was lit, its contribution
+          changes from −3 to +3, a gain of 6. Other pairs stay unchanged.
+        </p>
+        <p>
+          There are only finitely many pictures. With symmetric connections, one change at a time
+          and no change on a tie, agreement cannot keep increasing forever. The network settles.
+          Some books call negative agreement the network’s “energy”. It is a way to rank patterns,
+          not electricity measured in joules.
+        </p>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b>06.1 &nbsp; Before recovery 19 of 25 squares match. How many differ?</b>
+          <form class="answer" data-key="6">
+            <input
+              aria-label="Answer for 06.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Count each position once.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            25 − 19 = 6. This count is called Hamming distance.
+          </details>
+        </article>
+        <article>
+          <b
+            >06.2 &nbsp; If a losing contribution of −5 becomes +5, by how much does agreement
+            rise?</b
+          >
+          <form class="answer" data-key="10">
+            <input
+              aria-label="Answer for 06.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Final minus initial.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            5 − (−5) = 10. Only pairs involving the flipped square changed.
+          </details>
+        </article>
+        <article>
+          <b>06.3 &nbsp; Does the proof guarantee the correct memory?</b>
+          <details>
+            <summary>Hint</summary>
+            A hill can have more than one peak.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            No. The network can reach a pattern where no single change helps, even if another
+            pattern has higher agreement. Try starting from a mostly inverted T.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="archive" class="chapter">
+        <b class="label">Chapter 07 / Preservation</b>
+        <h2>How would you know a backup worked?</h2>
+        <p>
+          Imagine saving a game of chess. A photo preserves piece locations, but can you tell
+          whether a king moved earlier and returned? That history affects whether castling is legal.
+          Even a perfect image of the board can miss information needed to continue the game.
+        </p>
+        <p>
+          A neural model has the same problem. Its <b>structure</b> says what connects. Its
+          <b>parameters</b> say how strong each connection is and how cells respond. Its
+          <b>state</b> includes present activity and signals still travelling. Its <b>rules</b> say
+          what changes next. If the world influences future input, a restart may also require the
+          body, surroundings and the state of any random number generator.
+        </p>
+        <h3>Three different kinds of preservation</h3>
+        <p>
+          A diary preserves a description. An anatomical image preserves visible structure at some
+          level of detail. A runnable computer snapshot can preserve an artificial system well
+          enough to replay it. None of these achievements shows that a human being could be restored
+          from a scan. We do not know the full set of details such a restoration would require.
+        </p>
+        <div class="math">
+          <strong>Raw image bytes = width × height × layers × bytes per sample</strong>
+          <div>
+            A stack of 100 pictures, each 1,000 by 1,000 samples at 2 bytes each, needs 200,000,000
+            bytes, or 200 decimal MB. This ignores compression and labels.
+          </div>
+        </div>
+        <h3>Resolution has a steep price</h3>
+        <p>
+          A voxel is a tiny box in a 3D image. If you halve the edge length of each box while
+          keeping the same field of view, you need twice as many boxes along each of three
+          directions. That makes eight times the data. Smaller boxes still cannot reveal a property
+          the imaging method does not measure.
+        </p>
+        <aside>
+          <b>Try it · </b>Save the leaky neuron just before a step with input 2. Try restarting once
+          with the stored score 3 and once with zero. Use retention 0.5 and threshold 3.5. Compare
+          the first output. This is a test of a missing state variable.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >07.1 &nbsp; The original stack needs 200 MB. With half-size voxel edges in all
+            directions, how many MB are needed?</b
+          >
+          <form class="answer" data-key="1600">
+            <input
+              aria-label="Answer for 07.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Double width, height and layer count.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            200 × 2 × 2 × 2 = 1,600 MB, assuming the same bytes per sample.
+          </details>
+        </article>
+        <article>
+          <b>07.2 &nbsp; A checksum matches after copying. What did you test?</b>
+          <details>
+            <summary>Hint</summary>
+            A checksum is a small number calculated from file contents.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            It is evidence the copied bytes survived. It cannot tell you whether the original
+            measurement omitted something important. Different files can also share a checksum.
+          </details>
+        </article>
+        <article>
+          <b>07.3 &nbsp; What makes a good restart test stronger than opening the file?</b>
+          <details>
+            <summary>Hint</summary>
+            Try predicting the next event.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Run the original and restored versions with the same fresh inputs. Compare outputs and
+            hidden states over time. Include a case near a firing threshold.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="s4" class="chapter">
+        <b class="label">Chapter 08 / Whole-brain models</b>
+        <h2>What can a wiring map tell us?</h2>
+
+        <p>
+          A <b>connectome</b> is a map of which brain cells connect to which others. Think of a road
+          map: it shows where cars can go, but not how much traffic there is right now. A
+          <b>whole-brain emulation</b> would use measurements of one particular brain to build a
+          computer model of how it works. A chatbot might copy your writing style without learning
+          or making decisions the way you do.
+        </p>
+        <p>
+          In 2024 researchers reported a wiring diagram with 139,255 neurons and about 54.5 million
+          chemical synapses between those reconstructed neurons in an adult female fruit fly.
+          <a href="https://www.nature.com/articles/s41586-024-07558-y">[5]</a> A separate model used
+          the map to predict responses in circuits involved in feeding and grooming. Researchers
+          could compare predictions with observations in flies.
+          <a
+            href="https://news.berkeley.edu/2024/10/02/researchers-simulate-an-entire-fly-brain-on-a-laptop-is-a-human-brain-next/"
+            >[6]</a
+          >
+          That is a much sharper test than asking whether a simulation looks lifelike.
+        </p>
+        <h3>Design the tests before building the model</h3>
+        <p>
+          <b>1 · Measure.</b> Pick a particular behaviour. For a virtual animal, record its turning
+          response to left and right cues. Keep some cue combinations hidden as a final test.
+        </p>
+        <p>
+          <b>2 · Reconstruct.</b> Represent cells as dots and directed connections as arrows. Add
+          guesses for signs, strengths, delays and starting activity. Mark which values were
+          measured and which were inferred. Different combinations may fit the same examples.
+        </p>
+        <p>
+          <b>3 · Run.</b> Choose a cell rule and time step. Connect sensors and muscles to a
+          simulated body. Turning changes what the sensors see next. A recording played back in a
+          loop cannot test that feedback.
+        </p>
+        <p>
+          <b>4 · Challenge.</b>
+          Predict the hidden turns before revealing them. Compare with a baseline that always
+          guesses the more frequent turn. Change one connection in the original virtual animal and
+          its reconstruction. Do both change in the same way? Matching ordinary behaviour but
+          failing this test suggests different internal causes.
+        </p>
+        <aside>
+          <b>Scale check.</b> Pretend each of 54.5 million synapses needs just 12 bytes for two
+          addresses and a weight. That is 654 million bytes, or 654 MB in decimal units. This
+          estimate excludes cell states, images, timing and all simulation overhead. Storage size
+          alone tells you neither runtime nor fidelity.
+        </aside>
+        <h3>Why the same behaviour can hide different circuits</h3>
+        <p>
+          Machine A fires if either of two switches is on. Machine B copies just the first switch.
+          In the cases 00, 10 and 11 they agree. A researcher who records only those cases might
+          announce a perfect match. The missing input 01 is the whole story: A fires and B stays
+          quiet.
+        </p>
+        <p>
+          This is a problem of <b>identifiability</b>: do your observations distinguish the possible
+          mechanisms? Recording a million copies of 00 does not solve it. You need a different kind
+          of observation.
+        </p>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >08.1 &nbsp; An imaginary network stores 2 million edges at 16 bytes each. How many
+            decimal MB is that?</b
+          >
+          <form class="answer" data-key="32">
+            <input
+              aria-label="Answer for 08.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            One decimal megabyte is one million bytes.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            2,000,000 × 16 ÷ 1,000,000 = 32 MB. This is just the edge table.
+          </details>
+        </article>
+        <article>
+          <b
+            >08.2 &nbsp; If machine B can be adjusted after seeing 01, is 01 still an independent
+            test?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            Ask what influenced the adjustment.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            No. It became part of model design. Reserve new cases, such as timing patterns, for the
+            next claim.
+          </details>
+        </article>
+        <article>
+          <b>08.3 &nbsp; Why include a body when studying a turn?</b>
+          <details>
+            <summary>Hint</summary>
+            What happens to the next view?
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            The turn changes the next sensory input. A fixed replay hides errors that build up when
+            the model controls its own view.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="decode" class="chapter">
+        <b class="label">Chapter 09 / Decoding signals</b>
+        <h2>Can you read a message from a firing pattern?</h2>
+        <p>
+          You are given a list of spike counts from two simulated neurons. During training the model
+          saw an arrow pointing left or right. A left arrow typically gave six spikes from A and two
+          from B. A right arrow typically gave two from A and six from B. Now the arrow is hidden.
+          All you see is the pair (5, 3). What would you guess?
+        </p>
+        <p>
+          <b>Encoding</b> asks how an input becomes a pattern of activity. <b>Decoding</b> goes in
+          the other direction: use activity to estimate something about the input. Think of guessing
+          what song is playing from the rhythm someone taps on a table. Even a good decoder may
+          confuse two songs with similar rhythms.
+        </p>
+        <h3>Choose the nearest example</h3>
+        <p>
+          One simple rule is to add up how far each count is from its expected value. Ignore the
+          signs of the differences. The distance from (5, 3) to the left pattern (6, 2) is 1 + 1 =
+          2. The distance to the right pattern (2, 6) is 3 + 3 = 6. The smaller distance wins, so
+          choose left. This is called Manhattan distance because it resembles moving along city
+          blocks.
+        </p>
+        <div class="math">
+          <strong>Distance = absolute difference in A + absolute difference in B</strong>
+          <div>
+            Absolute means ignore the minus sign. For example, the absolute value of −3 is 3.
+            Distances cannot cancel each other out.
+          </div>
+        </div>
+        <pre>
+Trial          A spikes   B spikes
+1                7          1
+2                3          6
+3                4          4
+4                5          4</pre>
+        <aside>
+          <b>Try it · </b>Classify all four trials without looking below. Use “unsure” on a tie.
+          Would the same rule work if neuron A’s counts doubled because you changed the recording
+          window for A only?
+        </aside>
+        <h3>A decoder can be right for the wrong reason</h3>
+        <p>
+          Suppose every left arrow in training is bright and every right arrow is dim. A model that
+          only measures brightness can appear to read direction perfectly. Test bright right arrows
+          and dim left arrows. If accuracy collapses, you have found a shortcut. This matters for
+          any claim to read a thought: researchers need to separate the information of interest from
+          other clues in the recording.
+        </p>
+        <p>
+          Even a perfect left-versus-right decoder only tells you how to choose between those two
+          labels in that experiment. It cannot turn two spike counts into the whole event, the
+          meaning of the arrow or the person’s private experience. Recordings and inferences about
+          people also raise privacy questions. Use these made-up counts rather than trying to
+          collect personal data.
+        </p>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b>09.1 &nbsp; What is the distance from trial 4 to the left pattern?</b>
+          <form class="answer" data-key="3">
+            <input
+              aria-label="Answer for 09.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Compare 5 with 6, and 4 with 2.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            The differences are 1 and 2, so the distance is 3. The right distance is 3 + 2 = 5.
+          </details>
+        </article>
+        <article>
+          <b>09.2 &nbsp; How many of the four trials produce an “unsure” result?</b>
+          <form class="answer" data-key="1">
+            <input
+              aria-label="Answer for 09.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Calculate both distances even if the direction seems obvious.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            Left/right distances: 2/10, 7/1, 4/4, 3/5. The labels are left, right, unsure, left.
+            Trial 3 alone is a tie.
+          </details>
+        </article>
+        <article>
+          <b>09.3 &nbsp; What could help on the tied trial without forcing an answer?</b>
+          <details>
+            <summary>Hint</summary>
+            Consider what the two counts throw away.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Record timing or another independent signal and check whether it helps on fresh trials.
+            If the observations really carry no distinguishing information, keep the uncertainty
+            instead of inventing a confident guess.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="infer" class="chapter">
+        <b class="label">Chapter 10 / Evidence and errors</b>
+        <h2>Could a useless detector score 95%?</h2>
+        <p>
+          A model guesses whether a particular neuron will spike in each short time window. In 100
+          windows there are only 5 spikes. A model that says “quiet” every time is correct 95 times
+          and misses every event we care about.
+        </p>
+        <p>
+          A better report separates two questions. When the model says spike, how often is it right?
+          This is <b>precision</b>. Of the real spikes, how many did it find? This is <b>recall</b>,
+          a measurement term here rather than autobiographical memory.
+        </p>
+        <pre>
+                       Real spike   Real quiet
+Predicted spike             4            6
+Predicted quiet             1           89</pre>
+        <div class="math">
+          <strong>Precision = correct alarms ÷ all alarms</strong>
+          <div>4 ÷ (4 + 6) = 40%. More than half the alarms are false.</div>
+        </div>
+        <div class="math">
+          <strong>Recall = detected events ÷ all real events</strong>
+          <div>4 ÷ (4 + 1) = 80%. The detector missed one real event.</div>
+        </div>
+        <p>
+          This detector has 93% overall accuracy, lower than the silent one. Which is better depends
+          on the cost of a miss and the cost of a false alarm. With no alarms at all, precision has
+          a zero denominator and is undefined unless you declare a convention.
+        </p>
+        <h3>When more trials do not mean more evidence</h3>
+        <p>
+          If every trial is a frame from the same short recording, nearby frames may be almost
+          identical. Randomly scattering them into training and test groups can make the test too
+          easy. Hold out a whole recording session, or a whole individual if your claim is about new
+          individuals.
+        </p>
+        <aside>
+          <b>Try it · </b>Invent a cost: 5 points per missed spike and 1 per false alarm. Compare
+          both detectors. Then make false alarms cost 5 points each. Which recommendation changes?
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b>10.1 &nbsp; Using the table, how many incorrect predictions were made?</b>
+          <form class="answer" data-key="7">
+            <input
+              aria-label="Answer for 10.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Use the two off-diagonal cells.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            6 false alarms + 1 missed spike = 7.
+          </details>
+        </article>
+        <article>
+          <b
+            >10.2 &nbsp; At 5 per miss and 1 per false alarm, what is the table detector’s total
+            cost?</b
+          >
+          <form class="answer" data-key="11">
+            <input
+              aria-label="Answer for 10.2"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Multiply each error count by its cost.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            1 × 5 + 6 × 1 = 11, compared with 25 for the silent detector.
+          </details>
+        </article>
+        <article>
+          <b
+            >10.3 &nbsp; If you widen the allowed timing error after seeing results, what must you
+            disclose?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            Which rule was chosen first?
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Report the original score and the changed rule. A wider window may be reasonable, but it
+            is a new test that should be checked on fresh data.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="s5" class="chapter">
+        <b class="label">Chapter 11 / Personal identity</b>
+        <h2>Two copies walk into different rooms</h2>
+
+        <p>
+          Suppose two perfect copies of yesterday’s you wake up today. One sees a green room, the
+          other a blue one. Both remember making a promise yesterday. Which one should keep it?
+        </p>
+        <p><b>Qualitative similarity</b> means sharing properties.</p>
+        <p>
+          <b>Numerical identity</b> means being one and the same individual. If A is literally
+          yesterday’s you and B is also literally yesterday’s you, then A and B must be one
+          individual. But now they can have different experiences. This is the branching problem.
+          <a href="https://plato.stanford.edu/entries/identity-personal/">[7]</a>
+        </p>
+        <p>
+          One view says you stay you as long as the same living body continues to live. Another says
+          what matters is how your past memories, plans and habits shape who you are now. Some
+          versions of that view require a single future you, not two copies. A third view asks: even
+          if neither copy is literally you, could it still matter that they remember your friends
+          and intend to keep your promises?
+          <a href="https://plato.stanford.edu/entries/identity-personal/">[7]</a>
+        </p>
+        <p>
+          Write three verdicts: one for ordinary sleep, one for a digital copy while the original
+          lives, and one for two copies. Apply the same rule in every case. Then give the strongest
+          objection to your own rule. Separate “who is the original?” from “who deserves care?” A
+          recall score cannot answer either question.
+        </p>
+        <h3>How small can a useful backup be?</h3>
+        <p><b>Step 1:</b> draw the three letters and calculate one pair’s weight by hand.</p>
+        <p><b>Step 2:</b> collect ten paired trials per letter.</p>
+        <p>
+          <b>Step 3:</b> select “Keep signs only” in the lab. This keeps positive versus negative
+          influence but discards magnitude. Replay your cues.
+        </p>
+        <p>
+          <b>Step 4:</b> graph exact recall rate against backup type. Report the trial count, a
+          failure case and one thing your test cannot show.
+        </p>
+        <p>
+          Go further by learning vectors (lists of numbers), matrices (tables of weights) and
+          probability, in that order. Then read the first figure of the fly paper. Ask what
+          information you would still need to turn those coloured paths into a prediction.
+        </p>
+        <h3>Put an argument under a microscope</h3>
+        <p>
+          Try this argument: “Every system that remembers my childhood is me. This program remembers
+          my childhood. Therefore the program is me.” An argument is <b>valid</b> if its conclusion
+          would follow assuming its starting claims were true. It is <b>sound</b> if it is valid and
+          those claims really are true. Here the structure works, but the first claim is exactly
+          what is in dispute. The second might confuse reciting a diary with remembering an
+          experience.
+        </p>
+        <p>
+          A useful habit is to replace vague words with tests. “It remembers me” could mean it names
+          ten facts, recognises a face in a new picture, or remembers sharing a holiday from its own
+          point of view. The first two have straightforward checks. The third raises the problem of
+          another mind’s experience.
+        </p>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b>11.1 &nbsp; Can a program’s perfect score on a diary quiz settle identity?</b>
+          <details>
+            <summary>Hint</summary>
+            Separate evidence of knowledge from the criterion of identity.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            No. A second program could receive the same diary. Perfect factual performance is
+            compatible with two different systems.
+          </details>
+        </article>
+        <article>
+          <b
+            >11.2 &nbsp; Does having a missing memory make someone a different individual on every
+            account?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            Apply the biological view.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            No. The living organism can continue. Even many psychological accounts require
+            overlapping links, not recall of every moment.
+          </details>
+        </article>
+        <article>
+          <b
+            >11.3 &nbsp; What permission should an archive owner ask for before training a public
+            imitation on private messages?</b
+          >
+          <details>
+            <summary>Hint</summary>
+            Whose words appear in a conversation?
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Seek clear, specific permission from the people whose material would be used. Explain
+            public access, withdrawal limits and risks. If consent is missing, leave the material
+            out. Use invented records for practice.
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="final" class="chapter">
+        <b class="label">Chapter 12 / Final investigation</b>
+        <h2>Which backup deserves to be called a memory?</h2>
+        <p>
+          You have room for one of two backup formats. One stores exact weights. The other keeps
+          only whether each weight is positive, zero or negative. Your task is to judge the smaller
+          format without confusing a storage saving with proof that it works.
+        </p>
+        <h3>Build a reproducible test</h3>
+        <p>
+          Use the letter network. Number squares 1–25 from top left across rows. Start each cue
+          clean and flip only the listed squares. Compare the original with the sign-only switch in
+          the recall lab. Leave uniform weights off. Record the target, flipped squares, output
+          matches out of 25, and whether the final picture is exactly right.
+        </p>
+        <pre>
+Development     T: 1, 3, 8       X: 4, 9, 15
+Unseen test     T: 2, 7, 11, 21  X: 1, 5, 13, 25
+Additional test L: 2, 6, 10, 24  L: 1, 5, 9, 13</pre>
+        <p>
+          Decide before testing: for this exercise, a smaller format passes only if it recovers
+          every held-out cue that the full model recovers. Do not edit the network after looking at
+          the held-out results. Keep a screenshot or drawing of a failure. Even four successes would
+          be weak evidence beyond these four tests. After grading those four, run a separate stress
+          test on T: flip squares 16 through 24 inclusive. Predict whether the two formats will
+          still agree.
+        </p>
+        <h3>Budget the storage honestly</h3>
+        <p>
+          There are 25 × 24 ÷ 2 = 300 distinct symmetric pairs. Suppose we store each full weight as
+          a signed byte and each sign as two bits. Eight bits make one byte. The first file uses 300
+          bytes; the second needs 600 bits or 75 bytes before headers. But the original three-letter
+          model has only four possible weight values: −3, −1, +1, +3. A clever two-bit code could
+          store the full values too. That changes the engineering decision!
+        </p>
+        <aside>
+          <b>Try it · </b>Write a one-page report: claim, rule, two output drawings, score table,
+          limitations and next experiment. Include a better encoding than the naive signed byte.
+          Finish by explaining why no result here establishes personal survival.
+        </aside>
+        <h3 class="practice">Check your understanding</h3>
+        <article>
+          <b
+            >12.1 &nbsp; What percentage of the original 300-byte table does the 75-byte table
+            save?</b
+          >
+          <form class="answer" data-key="75">
+            <input
+              aria-label="Answer for 12.1"
+              type="text"
+              placeholder="Your number"
+              autocomplete="off"
+              required=""
+            /><button>Check</button><output aria-live="polite"></output>
+          </form>
+          <details>
+            <summary>Hint</summary>
+            Savings = (old − new) ÷ old.
+          </details>
+          <details>
+            <summary>Worked solution</summary>
+            225 ÷ 300 = 0.75, or 75%. That comparison used the naive format.
+          </details>
+        </article>
+        <article>
+          <b>12.2 &nbsp; Give a lossless two-bit code for this three-letter case.</b>
+          <details>
+            <summary>Hint</summary>
+            Two bits give four possible symbols.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            00 → −3, 01 → −1, 10 → +1, 11 → +3. Store the decoding rule too. Adding more letters
+            might require more symbols.
+          </details>
+        </article>
+        <article>
+          <b>12.3 &nbsp; How did the four tests compare with the separate stress test?</b>
+          <details>
+            <summary>Hint</summary>
+            State the sample size and the assumption about encoding.
+          </details>
+          <details>
+            <summary>Compare your reasoning</summary>
+            Both scored 25/25 on all four. In the stress test, full weights recovered 25/25 but
+            signs alone recovered 13/25. So the simpler model passed the original rule, yet lost
+            detail under a specific kind of damage. “Both recovered these four held-out cues. The
+            sign-only table saved space relative to the byte table, but not relative to a packed
+            four-value table. I would keep the exact packed weights and test more damage patterns.”
+          </details>
+        </article>
+        <div class="finish">
+          <label><input type="checkbox" /> Chapter complete</label
+          ><button type="button">Bookmark</button><a href="#contents">Contents ↑</a>
+        </div>
+      </section>
+      <section id="workshop">
+        <b class="label">Optional workshop</b>
+        <h2>Your first code edit</h2>
+        <p>
+          Make a copy of this file. Open the copy in a plain-text editor, not a word processor. The
+          HTML describes the page, the CSS inside &lt;style&gt; controls its appearance and the
+          JavaScript inside &lt;script&gt; runs the experiment. Find the script by searching for
+          <code>function </code>.
+        </p>
+        <pre>
+let points = 0;
+for (let i = 0; i &lt; 3; i++) {
+  points += 2;
+}</pre>
+        <p>
+          <code>let</code> creates a named value. The loop starts its counter at 0, runs while the
+          counter is below 3, and adds one to the counter after each turn. So
+          <code>points</code> goes 0 → 2 → 4 → 6. A <code>function</code> groups instructions under
+          a name; <code>return</code> hands back an answer. The symbol <code>*</code> means
+          multiply.
+        </p>
+        <aside>
+          <b>Try one change.</b> In the flip function, change i &lt; 5 to i &lt; 3 to damage only
+          three squares. Predict the cue score before pressing the button. It should be 22/25. The
+          button label is separate text: update it too.
+        </aside>
+        <p>
+          Save, open the copy in your browser and check your prediction. If the display goes blank,
+          undo the change and reload. Keep the original as your comparison. For more practice, try
+          <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
+            >MDN’s JavaScript lessons</a
+          >.
+        </p>
+      </section>
+      <section id="terms">
+        <b class="label">Quick reference</b>
+        <h2>Glossary</h2>
+        <dl>
+          <dt><a href="#s3">Attractor · 06</a></dt>
+          <dd>A state or pattern that nearby starting states approach.</dd>
+          <dt><a href="#s2">Axon · 03</a></dt>
+          <dd>The fibre that carries a neuron’s outgoing signals.</dd>
+          <dt><a href="#infer">Baseline · 10</a></dt>
+          <dd>A simple comparison method that a new model should improve on.</dd>
+          <dt><a href="#final">Bit · 12</a></dt>
+          <dd>A single binary choice, usually written 0 or 1.</dd>
+          <dt><a href="#decode">Confound · 09</a></dt>
+          <dd>
+            A second factor that varies with the one you care about and can mislead your
+            explanation.
+          </dd>
+          <dt><a href="#s4">Connectome · 08</a></dt>
+          <dd>A map of connections between nerve cells.</dd>
+          <dt><a href="#decode">Decoder · 09</a></dt>
+          <dd>A rule that estimates an input or label from observed activity.</dd>
+          <dt><a href="#s4">Emulation · 08</a></dt>
+          <dd>Recreating how a particular system works closely enough to pass specified tests.</dd>
+          <dt><a href="#s1">Engram · 01</a></dt>
+          <dd>A lasting physical change linked to an experience.</dd>
+          <dt><a href="#leak">Fixed point · 04</a></dt>
+          <dd>A state that stays unchanged when the update rule runs again.</dd>
+          <dt><a href="#s3">Hamming distance · 06</a></dt>
+          <dd>The number of positions where two equal-length strings differ.</dd>
+          <dt><a href="#anatomy">Hippocampus · 02</a></dt>
+          <dd>A brain structure important for linking the parts of an event.</dd>
+          <dt><a href="#final">Lossless · 12</a></dt>
+          <dd>The original values can be reconstructed exactly.</dd>
+          <dt><a href="#weights">Matrix · 05</a></dt>
+          <dd>A table of numbers arranged in rows and columns.</dd>
+          <dt><a href="#s5">Numerical identity · 11</a></dt>
+          <dd>Being one and the same individual rather than two similar ones.</dd>
+          <dt><a href="#archive">Parameter · 07</a></dt>
+          <dd>A setting, such as retention, that controls how a model behaves.</dd>
+          <dt><a href="#infer">Precision · 10</a></dt>
+          <dd>The fraction of positive predictions that were correct.</dd>
+          <dt><a href="#s1">Retrieval · 01</a></dt>
+          <dd>Using stored information, often with help from a cue.</dd>
+          <dt><a href="#s2">Synapse · 03</a></dt>
+          <dd>A junction where one cell influences another.</dd>
+          <dt><a href="#leak">Threshold · 04</a></dt>
+          <dd>The value at which a rule switches its output.</dd>
+          <dt><a href="#s5">Validity · 11</a></dt>
+          <dd>An argument’s conclusion follows if its starting claims hold.</dd>
+          <dt><a href="#archive">Voxel · 07</a></dt>
+          <dd>One little box of measured data in a 3D image.</dd>
+          <dt><a href="#weights">Weight · 05</a></dt>
+          <dd>How strongly, and in which direction, an input affects a calculation.</dd>
+          <dt><a href="#anatomy">Working memory · 02</a></dt>
+          <dd>Keeping information available briefly while using it.</dd>
+        </dl>
+        <a href="#contents">Contents ↑</a>
+      </section>
+      <section id="refs">
+        <b class="label">Reading trail</b>
+        <h2>Follow the evidence</h2>
+        <ol>
+          <li>
+            <a href="https://picower.mit.edu/news/engrams-emerging-basic-unit-memory"
+              >MIT Picower Institute · Engrams and memory (2020)</a
+            >
+            — Start with the difference between a silent trace and a lost one.
+          </li>
+          <li>
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11753176/"
+              >Cryopreservation of brain cell structure (2024)</a
+            >
+            — Read the abstract and list what was actually measured.
+          </li>
+          <li>
+            <a href="https://neuronaldynamics.epfl.ch/online/Ch1.html"
+              >Gerstner et al. · Neuronal Dynamics, chapter 1</a
+            >
+            — For timing, spikes and more realistic equations.
+          </li>
+          <li>
+            <a href="https://doi.org/10.1073/pnas.79.8.2554"
+              >Hopfield · Neural networks and physical systems (1982)</a
+            >
+            — The original attractor-memory paper; start with its abstract.
+          </li>
+          <li>
+            <a href="https://www.nature.com/articles/s41586-024-07558-y"
+              >Dorkenwald et al. · Neuronal wiring diagram of an adult brain (2024)</a
+            >
+            — Inspect figure 1 and the reconstruction limitations.
+          </li>
+          <li>
+            <a
+              href="https://news.berkeley.edu/2024/10/02/researchers-simulate-an-entire-fly-brain-on-a-laptop-is-a-human-brain-next/"
+              >UC Berkeley · Simulating a fly brain (2024)</a
+            >
+            — Find a prediction that was tested in a fly.
+          </li>
+          <li>
+            <a href="https://plato.stanford.edu/entries/identity-personal/"
+              >Stanford Encyclopedia of Philosophy · Personal identity</a
+            >
+            — Look for the discussion of fission.
+          </li>
+        </ol>
+        <h3>Go deeper</h3>
+        <p>
+          <a
+            href="https://openstax.org/books/psychology-2e/pages/8-2-parts-of-the-brain-involved-with-memory"
+            >OpenStax Psychology · Brain systems and memory</a
+          >
+          — compare brain regions and cases of memory loss.
+        </p>
+        <p>
+          <a href="https://neuronaldynamics.epfl.ch/online/Ch1.S3.html"
+            >Neuronal Dynamics · Integrate-and-fire models</a
+          >
+          — the continuous-time version of the bucket model.
+        </p>
+        <p>
+          <a
+            href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+            >Google ML course · Classification metrics</a
+          >
+          — check how changing the decision threshold affects errors.
+        </p>
+      </section>
+      <footer>
+        Project Mnemosyne • December 2026 &nbsp; / &nbsp; <a href="#">Back to top ↑</a><br />To
+        inspect the experiment, open this file in a text editor and find &lt;script&gt;. Edit a
+        copy, save it as .html and reload it in a browser. Reloading resets the lab; record your
+        results separately.
+      </footer>
+      <script>
+        (() => {
+          const sections = [...document.querySelectorAll(".chapter")],
+            key = "masterbook1",
+            get = (id) => document.getElementById(id);
+          let state = { done: [], mark: null },
+            available = true;
+          try {
+            let stored = JSON.parse(localStorage.getItem(key));
+            if (Array.isArray(stored?.done)) state = stored;
+            localStorage.setItem(key, JSON.stringify(state));
+          } catch {
+            available = false;
+          }
+          function refresh() {
+            try {
+              if (available) localStorage.setItem(key, JSON.stringify(state));
+            } catch {
+              available = false;
+            }
+            get("progress").textContent =
+              `${sections.filter((s) => state.done.includes(s.id)).length} / ${sections.length} chapters marked complete · ${available ? "Saved in this browser" : "Session only — storage unavailable"}`;
+            get("saved").replaceChildren();
+            for (const s of sections) {
+              let done = state.done.includes(s.id),
+                marked = state.mark === s.id;
+              s.querySelector(".finish input").checked = done;
+              s.querySelector(".finish button").textContent = marked
+                ? "Clear bookmark"
+                : "Bookmark";
+              let link = document.querySelector(`nav a[href="#${s.id}"]`);
+              link.querySelector("span").textContent =
+                (done ? "✓ " : "") + s.querySelector("b.label").textContent.slice(8, 10);
+              if (marked) {
+                let a = document.createElement("a");
+                a.href = "#" + s.id;
+                a.textContent = "Resume → " + link.textContent;
+                get("saved").append(a);
+              }
+            }
+          }
+          for (const s of sections) {
+            s.querySelector(".finish input").onchange = (e) => {
+              state.done = state.done.filter((v) => v !== s.id);
+              if (e.target.checked) state.done.push(s.id);
+              refresh();
+            };
+            s.querySelector(".finish button").onclick = () => {
+              state.mark = state.mark === s.id ? null : s.id;
+              refresh();
+            };
+          }
+          refresh();
+          for (const form of document.querySelectorAll(".answer")) {
+            let field = form.querySelector("input"),
+              out = form.querySelector("output");
+            field.oninput = () => (out.textContent = "");
+            form.onsubmit = (e) => {
+              e.preventDefault();
+              let t = field.value.trim().replace("−", "-"),
+                [target, tol = 0] = form.dataset.key.split(",").map(Number),
+                valid = /^[+-]?(?:\d*\.)?\d+(?:e[+-]?\d+)?$/i.test(t),
+                pass = valid && Math.abs(Number(t) - target) <= tol + 1e-10;
+              out.classList.toggle("bad", !pass);
+              out.textContent = !valid
+                ? "Use a number, without units. Example: 0.25"
+                : pass
+                  ? "Correct. Can you explain each step?"
+                  : "Not yet. Check the units and try the hint.";
+            };
+          }
+          let closed = [];
+          addEventListener("beforeprint", () => {
+            closed = [...document.querySelectorAll("details:not([open])")];
+            closed.forEach((el) => (el.open = true));
+          });
+          addEventListener("afterprint", () => closed.forEach((el) => (el.open = false)));
+        })();
+      </script>
+    </main>
+  </body>
+</html>
